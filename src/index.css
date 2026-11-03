@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    /* 1. DULL BASE: Clean, crisp enterprise white canvas with subtle slate borders */
+    --bg-main: #ffffff;
+    --bg-secondary: #f8fafc;
+    --card-surface: #ffffff;
+    --border-subtle: #e2e8f0;
+    --border-defined: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    /* 2. BRAND COLOR: Numberwale Signature Orange */
+    --brand-orange: #ea580c;
+    --brand-orange-light: #fff7ed;
+    --brand-orange-border: #fed7aa;
+
+    /* 3. HIGHLIGHT COLOR: WhatsApp / Signal Green */
+    --highlight-green: #16a34a;
+    --highlight-green-light: #f0fdf4;
+    --highlight-green-border: #bbf7d0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Completely hide native browser scrollbar so custom floating scrollbar hovers in mid-air with zero gutter */
+  html {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE and Edge */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+}
+
+/* Crisp Sovereign Enterprise Card Surface */
+.saas-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saas-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.02);
+}
+
+/* Base Canvas Utility */
+.bg-tech-grid {
+  background-color: #ffffff;
+}
+
+/* Clean Glass Surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid #e2e8f0;
+}
+
+/* Fluid Moving Gradient Keyframes */
+@keyframes fluidBlob1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(80px, -60px) scale(1.22) rotate(15deg);
+  }
+  66% {
+    transform: translate(-50px, 40px) scale(0.92) rotate(-10deg);
+  }
+}
+
+@keyframes fluidBlob2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-90px, 60px) scale(1.18) rotate(-15deg);
+  }
+  66% {
+    transform: translate(60px, -70px) scale(0.9) rotate(12deg);
+  }
+}
+
+@keyframes fluidBlob3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(90px, -75px) scale(1.28);
+  }
+}
+
+@keyframes fluidBlob4 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-70px, 65px) scale(0.85);
+  }
+}
+
+.animate-fluid-1 {
+  animation: fluidBlob1 14s ease-in-out infinite alternate;
+}
+
+.animate-fluid-2 {
+  animation: fluidBlob2 18s ease-in-out infinite alternate;
+}
+
+.animate-fluid-3 {
+  animation: fluidBlob3 20s ease-in-out infinite alternate;
+}
+
+.animate-fluid-4 {
+  animation: fluidBlob4 16s ease-in-out infinite alternate;
+}
