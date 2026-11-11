@@ -1,16 +1,16 @@
 import React, { useState } from "react";
-import { Project } from "@/data/projects";
+import {
+  Project,
+} from "@/data/projects";
 import {
   X,
   ExternalLink,
   ChevronLeft,
   ChevronRight,
-  Layers,
-  Clock,
-  User,
-  Calendar
 } from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
+import {
+  GithubIcon,
+} from "@/components/Icons";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -40,11 +40,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl bg-white border border-black/[0.08] rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.18)] my-8 overflow-hidden max-h-[90vh] flex flex-col text-[#1d1d1f]">
+      <div className="relative w-full max-w-4xl bg-white border border-black/[0.08] rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.18)] my-8 overflow-hidden max-h-[90vh] flex flex-col text-[#1d1d1f]">
         {/* Top Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.06] bg-white/90 sticky top-0 z-20 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-700">
+            <span className="px-3 py-1 rounded-lg text-[10px] font-semibold bg-emerald-50 text-emerald-700">
               {project.category}
             </span>
             <span className="text-xs text-[#86868b] font-mono hidden sm:inline">
@@ -76,7 +76,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-black text-white hover:bg-zinc-800 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-black text-white hover:bg-zinc-800 transition-colors shadow-sm"
                   >
                     <span>Live Platform</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] transition-colors border border-black/[0.08]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] transition-colors border border-black/[0.08]"
                   >
                     <GithubIcon className="w-3.5 h-3.5" />
                     <span>Source</span>
@@ -145,10 +145,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
                     className={`relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border-2 transition-all ${
-                      activeImageIndex === idx
-                        ? "border-black shadow-sm"
-                        : "border-black/[0.08] opacity-50 hover:opacity-100"
-                    }`}
+ activeImageIndex === idx
+ ? "border-black shadow-sm"
+ : "border-black/[0.08] opacity-50 hover:opacity-100"
+ }`}
                   >
                     <img src={img} alt="thumb" className="w-full h-full object-cover" />
                   </button>
@@ -167,7 +167,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 <div className="text-xl sm:text-2xl font-bold text-[#1d1d1f] font-mono">
                   {stat.value}
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#86868b] mt-1">
+                <div className="text-[10px] text-[#86868b] mt-1">
                   {stat.label}
                 </div>
               </div>
@@ -191,9 +191,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
 
           {/* Problem vs Solution */}
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-[#fbfbfd] border border-black/[0.08] space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">
+              <span className="text-[10px] text-emerald-700 font-semibold">
                 The Bottleneck
               </span>
               <h4 className="text-base font-bold text-[#1d1d1f]">Challenge</h4>
@@ -203,7 +203,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
 
             <div className="p-6 rounded-2xl bg-[#fbfbfd] border border-black/[0.08] space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-semibold">
+              <span className="text-[10px] text-orange-600 font-semibold">
                 TechWale Engineering
               </span>
               <h4 className="text-base font-bold text-[#1d1d1f]">Solution</h4>
@@ -219,7 +219,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <h4 className="text-sm font-bold text-[#1d1d1f] uppercase tracking-wider">
                 Engineered Capabilities
               </h4>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.features.map((feat, i) => (
                   <div key={i} className="p-4 rounded-xl bg-[#fbfbfd] border border-black/[0.06] space-y-1">
                     <div className="text-xs font-semibold text-[#1d1d1f]">{feat.title}</div>
@@ -232,7 +232,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Outcome */}
           <div className="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-1.5">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-800 font-semibold">
+            <div className="text-[10px] text-emerald-800 font-semibold">
               Business Outcome
             </div>
             <p className="text-sm text-[#1d1d1f] leading-relaxed font-medium">
@@ -242,7 +242,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Tech Stack */}
           <div className="space-y-2 pt-2 border-t border-black/[0.06]">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#86868b]">
+            <div className="text-[10px] text-[#86868b]">
               Technology Stack
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -265,7 +265,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-full text-xs font-medium uppercase tracking-wider bg-black hover:bg-zinc-800 text-white transition-colors"
+            className="px-5 py-2 rounded-lg text-xs font-medium bg-black hover:bg-zinc-800 text-white transition-colors"
           >
             Close
           </button>

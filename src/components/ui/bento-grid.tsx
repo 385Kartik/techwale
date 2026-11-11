@@ -78,7 +78,7 @@ export const BentoGridItem = ({
           <div className="flex items-center justify-between gap-2">
             {badge}
             {price && (
-              <span className="text-xs font-mono font-bold text-slate-800 bg-white/95 px-2.5 py-0.5 rounded-md border border-slate-200/90 shadow-2xs">
+              <span className="text-xs font-mono font-bold text-slate-800 bg-white/95 px-2.5 py-0.5 rounded-md border border-slate-200/90 ">
                 {price}
               </span>
             )}
@@ -87,7 +87,7 @@ export const BentoGridItem = ({
           {/* Title */}
           <div className="flex items-center gap-2 pt-0.5">
             {icon}
-            <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl tracking-tight leading-snug group-hover/bento:text-orange-600 transition-colors">
+            <h3 className="font-semibold text-slate-900 text-lg sm:text-xl tracking-tight leading-snug group-hover/bento:text-orange-600 transition-colors">
               {title}
             </h3>
           </div>
@@ -113,7 +113,7 @@ export const BentoGridItem = ({
               {chips.map((chip, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 bg-white/90 px-2.5 py-1 rounded-md border border-slate-200/80 shadow-2xs group-hover/bento:border-orange-200/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 bg-white/90 px-2.5 py-1 rounded-md border border-slate-200/80 group-hover/bento:border-orange-200/90 transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                   <span>{chip}</span>
@@ -136,7 +136,7 @@ export const BentoGridItem = ({
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/90 hover:bg-white px-2.5 py-1 rounded-md border border-slate-200/80 hover:border-slate-300 shadow-2xs transition-all"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/90 hover:bg-white px-2.5 py-1 rounded-md border border-slate-200/80 hover:border-slate-300 transition-all"
               title="Open Live Console"
             >
               <span>Live Console</span>

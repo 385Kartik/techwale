@@ -20,49 +20,22 @@ export const LegalPage: React.FC = () => {
   return (
     <div className="w-full text-slate-900 bg-white">
       {/* ─── 1. SIGNATURE CURVED HERO WITH ORANGE FLUID GRADIENT ─── */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] pt-24 sm:pt-28 pb-14 sm:pb-18 px-4 sm:px-8 text-center w-full overflow-hidden bg-white">
+      <section className="relative -mt-[68px] sm:-mt-[72px] pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 text-center w-full overflow-hidden bg-white">
         <FluidGradientBackground />
 
         <div className="relative z-10 space-y-4 max-w-3xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xs text-xs font-semibold text-slate-800">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-            <span>Legal Framework & Data Sovereignty</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-[-0.03em] leading-[1.08]">
             Compliance &{" "}
-            <span className="inline-block bg-orange-600 text-white px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xs sm:rounded-sm shadow-xs">
+            <span className="font-display-serif text-[1.1em] text-orange-600">
               Policies
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto">
             Transparent commercial terms, privacy standards, and service level agreements governing all Numberwale Tech deployments.
           </p>
         </div>
 
-        {/* ─── Architectural Curved Bottom Border Divider ─── */}
-        <div className="absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none z-10">
-          <svg
-            viewBox="0 0 1440 90"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-7 sm:h-10 lg:h-14 block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,25 C480,90 960,90 1440,25"
-              stroke="#fb923c"
-              strokeWidth="2"
-              fill="none"
-              className="opacity-75"
-            />
-            <path
-              d="M0,25 C480,90 960,90 1440,25 L1440,90 L0,90 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
       </section>
 
       {/* ─── 2. LEGAL PAGE BODY ─── */}
@@ -70,18 +43,18 @@ export const LegalPage: React.FC = () => {
         <div>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase text-slate-500 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Sticky Sidebar */}
           <div className="lg:col-span-4 sticky top-24 space-y-4">
-            <div className="bg-white border border-slate-200 shadow-xs p-6 rounded-xl space-y-3">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold">
+            <div className="bg-white ring-1 ring-black/5 p-6 rounded-xl space-y-3">
+              <h3 className="text-xs text-slate-400 font-semibold">
                 Policy Documents
               </h3>
 
@@ -93,10 +66,10 @@ export const LegalPage: React.FC = () => {
                       key={item.slug}
                       to={`/legal/${item.slug}`}
                       className={`px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors ${
-                        isActive
-                          ? "bg-slate-900 text-white font-semibold shadow-xs"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                      }`}
+ isActive
+ ? "bg-slate-900 text-white font-semibold "
+ : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+ }`}
                     >
                       {item.title}
                     </Link>
@@ -114,12 +87,12 @@ export const LegalPage: React.FC = () => {
           </div>
 
           {/* Legal Document Content */}
-          <div className="lg:col-span-8 bg-white border border-slate-200 shadow-xs p-8 sm:p-12 rounded-xl space-y-8">
+          <div className="lg:col-span-8 bg-white ring-1 ring-black/5 p-8 sm:p-12 rounded-xl space-y-8">
             <div className="border-b border-slate-200 pb-6 space-y-2">
               <div className="text-xs font-mono text-orange-600 font-semibold">
                 Last Updated: {doc.lastUpdated}
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 {doc.title}
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed pt-1">

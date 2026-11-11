@@ -1,17 +1,26 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { teamMembers } from "@/data/team";
-import { companyContact } from "@/data/company";
-import { FluidGradientBackground } from "@/components/FluidGradientBackground";
+import {
+  Link,
+} from "react-router-dom";
+import {
+  teamMembers,
+} from "@/data/team";
+import {
+  companyContact,
+} from "@/data/company";
+import {
+  FluidGradientBackground,
+} from "@/components/FluidGradientBackground";
 import {
   ArrowRight,
-  Shield,
-  Target,
-  Award,
   CheckCircle2,
-  Mail
+  Mail,
 } from "lucide-react";
-import { LinkedinIcon, GithubIcon, InstagramIcon } from "@/components/Icons";
+import {
+  LinkedinIcon,
+  GithubIcon,
+  InstagramIcon,
+} from "@/components/Icons";
 
 export const AboutPage: React.FC = () => {
   const deliverySteps = [
@@ -38,61 +47,32 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="w-full text-slate-900 bg-white">
       {/* ─── 1. SIGNATURE CURVED HERO WITH ORANGE FLUID GRADIENT ─── */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] pt-24 sm:pt-28 pb-14 sm:pb-18 px-4 sm:px-8 text-center w-full overflow-hidden bg-gradient-to-b from-orange-50/20 via-amber-50/20 to-orange-100/40">
+      <section className="relative -mt-[68px] sm:-mt-[72px] pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 text-center w-full overflow-hidden bg-[#fff6ea]">
         <FluidGradientBackground />
 
         <div className="relative z-10 space-y-4 max-w-3xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xs text-xs font-semibold text-slate-800">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-            <span>Engineering & Innovation Hub</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-[-0.03em] leading-[1.08]">
             About{" "}
-            <span className="inline-block bg-orange-600 text-white px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xs sm:rounded-sm shadow-xs">
+            <span className="font-display-serif text-[1.1em] text-orange-600">
               TechWale
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto">
             Founded in Mumbai by the core engineering minds behind Numberwale.com. We design and deploy sovereign business software, autonomous WhatsApp bots, and enterprise distribution systems that operate reliably at scale.
           </p>
         </div>
 
-        {/* ─── Architectural Curved Bottom Border Divider ─── */}
-        <div className="absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none z-10">
-          <svg
-            viewBox="0 0 1440 90"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-7 sm:h-10 lg:h-14 block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,25 C480,90 960,90 1440,25"
-              stroke="#fb923c"
-              strokeWidth="2"
-              fill="none"
-              className="opacity-75"
-            />
-            <path
-              d="M0,25 C480,90 960,90 1440,25 L1440,90 L0,90 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
       </section>
 
       {/* ─── 2. ABOUT PAGE BODY (WITH SUBTLE AMBIENT TOUCHES) ─── */}
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 py-16 space-y-20 overflow-hidden">
         {/* Soft Ambient Warm Glow Orbs in Background */}
-        <div className="absolute top-1/4 -right-32 w-[650px] h-[650px] bg-gradient-to-bl from-orange-400/8 via-amber-300/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
-        <div className="absolute bottom-1/3 -left-32 w-[650px] h-[650px] bg-gradient-to-tr from-amber-400/8 via-orange-400/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
 
         {/* Mission & Philosophy */}
-        <div className="grid md:grid-cols-2 gap-8 relative z-10">
-          <div className="bg-white border border-slate-200 shadow-xs p-8 sm:p-10 rounded-xl space-y-4 hover:border-orange-300 hover:shadow-lg transition-all">
-            <div className="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+          <div className="bg-white ring-1 ring-black/5 p-8 sm:p-10 rounded-xl space-y-4 hover:border-orange-300 hover:shadow-lg transition-all">
+            <div className="text-xs text-slate-400 font-semibold">
               Our Purpose
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Mission</h2>
@@ -115,8 +95,8 @@ export const AboutPage: React.FC = () => {
             </ul>
           </div>
 
-          <div className="bg-white border border-slate-200 shadow-xs p-8 sm:p-10 rounded-xl space-y-4 hover:border-orange-300 hover:shadow-lg transition-all">
-            <div className="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold">
+          <div className="bg-white ring-1 ring-black/5 p-8 sm:p-10 rounded-xl space-y-4 hover:border-orange-300 hover:shadow-lg transition-all">
+            <div className="text-xs text-slate-400 font-semibold">
               Engineering Standard
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Philosophy</h2>
@@ -132,17 +112,17 @@ export const AboutPage: React.FC = () => {
         {/* Leadership Team Profiles */}
         <div className="space-y-12 relative z-10">
           <div className="border-b border-slate-200 pb-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold block mb-1">
+            <span className="text-xs text-slate-500 font-semibold block mb-1">
               Founders
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">The Minds Behind TechWale</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">The Minds Behind TechWale</h2>
           </div>
 
           <div className="space-y-8">
             {teamMembers.map((member) => (
               <div
                 key={member.id}
-                className="bg-white border border-slate-200 shadow-xs hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 p-8 sm:p-10 rounded-xl grid md:grid-cols-12 gap-8 items-start transition-all"
+                className="bg-white ring-1 ring-black/5 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 p-8 sm:p-10 rounded-xl grid md:grid-cols-12 gap-8 items-start transition-all"
               >
                 {/* Photo & Socials */}
                 <div className="md:col-span-4 space-y-4">
@@ -217,7 +197,7 @@ export const AboutPage: React.FC = () => {
                   </div>
 
                   <div className="pt-4 border-t border-slate-100">
-                    <span className="text-xs font-mono uppercase tracking-wider text-slate-500 block mb-2 font-semibold">
+                    <span className="text-xs text-slate-500 block mb-2 font-semibold">
                       Core Specializations
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -240,19 +220,19 @@ export const AboutPage: React.FC = () => {
         {/* 7-Step Delivery Process */}
         <div className="space-y-10">
           <div className="border-b border-slate-200 pb-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold block mb-1">
+            <span className="text-xs text-slate-500 font-semibold block mb-1">
               Methodology
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Our 7-Step Delivery Process</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">Our 7-Step Delivery Process</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {deliverySteps.map((step, idx) => (
               <div
                 key={idx}
-                className={`bg-white border border-slate-200 shadow-xs hover:border-slate-300 p-6 rounded-xl space-y-3 transition-all ${
-                  idx === 6 ? "sm:col-span-2 lg:col-span-2" : ""
-                }`}
+                className={`bg-white ring-1 ring-black/5 hover:border-slate-300 p-6 rounded-xl space-y-3 transition-all ${
+ idx === 6 ? "sm:col-span-2 lg:col-span-2" : ""
+ }`}
               >
                 <div className="text-2xl font-bold font-mono text-orange-600">
                   {step.num}
@@ -265,7 +245,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Industries Served */}
-        <div className="bg-white border border-slate-200 shadow-xs p-8 sm:p-12 rounded-xl space-y-6">
+        <div className="bg-white ring-1 ring-black/5 p-8 sm:p-12 rounded-xl space-y-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Industries Served</h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -277,7 +257,7 @@ export const AboutPage: React.FC = () => {
             {industries.map((ind, i) => (
               <span
                 key={i}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-50 border border-slate-200 text-slate-800"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-50 text-slate-800"
               >
                 {ind}
               </span>
@@ -286,7 +266,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* CTA */}
-        <div className="bg-white border border-slate-200 shadow-xs p-10 sm:p-14 rounded-xl text-center space-y-4">
+        <div className="bg-white ring-1 ring-black/5 p-10 sm:p-14 rounded-xl text-center space-y-4">
           <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Ready to Partner with TechWale?
           </h3>
@@ -296,7 +276,7 @@ export const AboutPage: React.FC = () => {
           <div className="pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-md shadow-orange-500/25 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-md shadow-orange-500/25 transition-all cursor-pointer"
             >
               <span>Start a Conversation</span>
               <ArrowRight className="w-4 h-4" />

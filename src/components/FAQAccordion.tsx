@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-interface FAQItem {
+export interface FAQItem {
   question: string;
   answer: string;
   category?: string;
@@ -45,7 +45,8 @@ const faqs: FAQItem[] = [
   }
 ];
 
-export const FAQAccordion: React.FC = () => {
+export const FAQAccordion: React.FC<{ items?: FAQItem[] }> = ({ items }) => {
+  const list = items ?? faqs;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -53,42 +54,22 @@ export const FAQAccordion: React.FC = () => {
   };
 
   return (
-    <div className="space-y-3">
-      {faqs.map((faq, idx) => {
+    <div className="divide-y divide-stone-200 border-y border-stone-200">
+      {list.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div
-            key={idx}
-            className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-              isOpen
-                ? "bg-white border-black/[0.12] shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
-                : "bg-[#fbfbfd] border-black/[0.06] hover:border-black/[0.12] hover:bg-white"
-            }`}
-          >
+          <div key={idx}>
             <button
               type="button"
               onClick={() => toggle(idx)}
-              className="w-full flex items-center justify-between p-5 text-left gap-4"
+              className="w-full flex items-center justify-between py-6 text-left gap-6 cursor-pointer"
               aria-expanded={isOpen}
             >
-              <span className="text-sm font-semibold text-[#1d1d1f]">
-                {faq.question}
-              </span>
-              <span
-                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                  isOpen
-                    ? "bg-black text-white rotate-180"
-                    : "bg-[#f5f5f7] text-[#86868b]"
-                }`}
-              >
-                <ChevronDown className="w-3.5 h-3.5" />
-              </span>
+              <span className="text-base sm:text-lg font-semibold text-slate-900">{faq.question}</span>
+              <ChevronDown className={`w-5 h-5 shrink-0 text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-slate-900" : ""}`} />
             </button>
-
             {isOpen && (
-              <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#515154] leading-relaxed border-t border-black/[0.04]">
-                {faq.answer}
-              </div>
+              <p className="pb-6 pr-12 text-slate-500 leading-relaxed">{faq.answer}</p>
             )}
           </div>
         );

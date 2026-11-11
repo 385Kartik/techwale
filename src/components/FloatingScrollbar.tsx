@@ -151,16 +151,16 @@ export const FloatingScrollbar: React.FC = () => {
           transform: `translateY(${thumbTranslateY}px)`,
         }}
         className={`relative transition-all duration-150 ease-out flex items-center justify-center cursor-grab active:cursor-grabbing ${
-          isActive ? "w-1.5" : "w-1"
-        }`}
+ isActive ? "w-1.5" : "w-1"
+ }`}
       >
         {/* Clean, professional precision pill with zero messy halo */}
         <div
           className={`w-full h-full rounded-full transition-all duration-200 ${
-            isActive
-              ? "bg-orange-600 opacity-90 shadow-2xs"
-              : "bg-slate-400/40 hover:bg-orange-600/75 opacity-60 group-hover:opacity-100"
-          }`}
+ isActive
+ ? "bg-orange-600 opacity-90 "
+ : "bg-slate-400/40 hover:bg-orange-600/75 opacity-60 group-hover:opacity-100"
+ }`}
         />
       </div>
     </div>

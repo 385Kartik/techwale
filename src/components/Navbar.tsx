@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { WhatsAppIcon } from "@/components/Icons";
+import {
+  Link,
+  useLocation,
+} from "react-router-dom";
 import {
   Menu,
   X,
   ExternalLink,
   ChevronDown,
-  MessageSquare,
-  Users,
   Workflow,
   Database,
   Globe,
@@ -14,10 +16,13 @@ import {
   Zap,
   ArrowRight,
   Layers,
-  ArrowUpRight
 } from "lucide-react";
-import { servicesData } from "@/data/services";
-import { companyContact } from "@/data/company";
+import {
+  servicesData,
+} from "@/data/services";
+import {
+  companyContact,
+} from "@/data/company";
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -108,30 +113,40 @@ export const Navbar: React.FC = () => {
     { name: "Contact", path: "/contact" }
   ];
 
+  const onDark = false;
+  const linkCls = (active: boolean) =>
+    active
+      ? onDark
+        ? "text-white bg-white/10"
+        : "text-orange-700 bg-orange-50"
+      : onDark
+      ? "text-white/70 hover:text-white hover:bg-white/10"
+      : "text-slate-600 hover:text-slate-900 hover:bg-stone-100";
+
   const isServicesActive =
     location.pathname === "/services" || location.pathname.startsWith("/services/");
 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 w-full ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs py-3"
+        isScrolled || mobileMenuOpen
+          ? "bg-white/90 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_1px_0_rgba(15,23,42,0.02)] py-2.5"
           : "bg-transparent border-b border-transparent py-4"
       }`}
     >
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24">
-        <div className="flex items-center justify-between">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div className="flex items-center justify-between gap-6">
           {/* Logo */}
           <Link to="/" className="flex items-center group shrink-0 py-1" aria-label="TechWale Home">
             <img
-              src="/brand/logo.png"
+              src={onDark ? "/brand/logo-dark.png" : "/brand/logo.png"}
               alt="TechWale — Building Business with Technology"
-              className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-9 sm:h-10 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
             {/* Platforms Mega Dropdown */}
             <div
               className="relative py-2"
@@ -140,9 +155,7 @@ export const Navbar: React.FC = () => {
             >
               <button
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                className={`text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
-                  isServicesActive ? "text-orange-600 font-bold" : "text-slate-700 hover:text-orange-600"
-                }`}
+                className={`text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer px-3 py-2 rounded-lg ${linkCls(isServicesActive)}`}
               >
                 <span>Platforms & Services</span>
                 <ChevronDown
@@ -161,7 +174,7 @@ export const Navbar: React.FC = () => {
                   {/* Header */}
                   <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-orange-500" />
                       <span className="text-xs font-mono font-bold text-slate-800 uppercase tracking-wider">
                         7 Sovereign Business Platforms
                       </span>
@@ -261,9 +274,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-semibold transition-colors ${
-                    isActive ? "text-orange-600 font-bold" : "text-slate-700 hover:text-orange-600"
-                  }`}
+                  className={`text-sm font-medium transition-colors px-3 py-2 rounded-lg ${linkCls(isActive)}`}
                 >
                   {link.name}
                 </Link>
@@ -272,12 +283,12 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
+          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
             <a
               href="https://chat.wavesandwires.in"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-semibold text-xs transition-colors"
+              className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium text-sm transition-colors ${linkCls(false)}`}
             >
               <span>Live Console</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -289,9 +300,9 @@ export const Navbar: React.FC = () => {
               )}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition-all hover:scale-[1.02]"
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors ${onDark ? "bg-white text-slate-900 hover:bg-orange-400" : "bg-slate-900 text-white hover:bg-orange-600"}`}
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>
@@ -299,7 +310,7 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-800 hover:bg-slate-100 transition-colors"
+            className={`lg:hidden w-10 h-10 rounded-xl border flex items-center justify-center transition-colors ${onDark ? "border-white/20 text-white hover:bg-white/10" : "border-slate-200 text-slate-800 hover:bg-slate-100"}`}
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -312,15 +323,15 @@ export const Navbar: React.FC = () => {
         <div className="lg:hidden bg-white border-b border-slate-200 px-5 py-6 space-y-5 animate-in slide-in-from-top-2 duration-150 max-h-[85vh] overflow-y-auto">
           {/* Services Section */}
           <div className="space-y-2">
-            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-[0.14em] block">
               Platforms & Services
             </span>
-            <div className="grid grid-cols-1 gap-1.5">
+            <div className="grid grid-cols-1">
               {servicesData.map((s) => (
                 <Link
                   key={s.id}
                   to={`/services/${s.id}`}
-                  className="p-3 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200/80 flex items-center justify-between text-slate-900"
+                  className="py-2.5 px-1 border-b border-stone-100 flex items-center justify-between text-slate-900 hover:text-orange-600"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border overflow-hidden ${getServiceBadgeStyle(s.id)}`}>
@@ -342,7 +353,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="block text-sm font-bold text-slate-800 hover:text-orange-600 py-1"
+                className="block text-base font-semibold text-slate-800 hover:text-orange-600 py-1.5"
               >
                 {link.name}
               </Link>
@@ -355,7 +366,7 @@ export const Navbar: React.FC = () => {
               href={`https://wa.me/${companyContact.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 rounded-xl bg-orange-600 text-white font-bold text-sm text-center block shadow-sm"
+              className="w-full py-3.5 rounded-full bg-slate-900 text-white font-semibold text-sm text-center block"
             >
               Contact on WhatsApp
             </a>
@@ -363,7 +374,7 @@ export const Navbar: React.FC = () => {
               href="https://chat.wavesandwires.in"
               target="_blank"
               rel="noreferrer"
-              className="w-full py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold text-xs text-center flex items-center justify-center gap-1.5"
+              className="w-full py-3 rounded-full border border-stone-300 text-slate-800 font-semibold text-sm text-center flex items-center justify-center gap-1.5"
             >
               <span>Launch Live Console</span>
               <ExternalLink className="w-3.5 h-3.5" />

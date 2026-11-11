@@ -1,63 +1,42 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { integrationsData } from "@/data/integrations";
-import { FluidGradientBackground } from "@/components/FluidGradientBackground";
-import { ArrowRight, ShieldCheck, Cloud, Layers } from "lucide-react";
+
+import {
+  integrationsData,
+} from "@/data/integrations";
+import {
+  FluidGradientBackground,
+} from "@/components/FluidGradientBackground";
+import {
+  ShieldCheck,
+  Cloud,
+  Layers,
+} from "lucide-react";
 
 export const IntegrationsPage: React.FC = () => {
   return (
     <div className="w-full text-slate-900 bg-white">
       {/* ─── 1. SIGNATURE CURVED HERO WITH ORANGE FLUID GRADIENT ─── */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] pt-24 sm:pt-28 pb-14 sm:pb-18 px-4 sm:px-8 text-center w-full overflow-hidden bg-gradient-to-b from-orange-50/20 via-amber-50/20 to-orange-100/40">
+      <section className="relative -mt-[68px] sm:-mt-[72px] pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 text-center w-full overflow-hidden bg-[#fff6ea]">
         <FluidGradientBackground />
 
         <div className="relative z-10 space-y-4 max-w-3xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xs text-xs font-semibold text-slate-800">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-            <span>Architecture Ecosystem</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-[-0.03em] leading-[1.08]">
             Standardized{" "}
-            <span className="inline-block bg-orange-600 text-white px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xs sm:rounded-sm shadow-xs">
+            <span className="font-display-serif text-[1.1em] text-orange-600">
               Tech Stack
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto">
             We don't experiment on client budgets with unproven dependencies. We standardize on battle-tested frameworks, transactional databases, and scalable cloud APIs.
           </p>
         </div>
 
-        {/* ─── Architectural Curved Bottom Border Divider ─── */}
-        <div className="absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none z-10">
-          <svg
-            viewBox="0 0 1440 90"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-7 sm:h-10 lg:h-14 block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,25 C480,90 960,90 1440,25"
-              stroke="#fb923c"
-              strokeWidth="2"
-              fill="none"
-              className="opacity-75"
-            />
-            <path
-              d="M0,25 C480,90 960,90 1440,25 L1440,90 L0,90 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
       </section>
 
       {/* ─── 2. INTEGRATIONS BODY (WITH SUBTLE AMBIENT TOUCHES) ─── */}
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 py-16 space-y-20 overflow-hidden">
         {/* Soft Ambient Warm Glow Orbs in Background */}
-        <div className="absolute top-1/4 -right-32 w-[650px] h-[650px] bg-gradient-to-bl from-orange-400/8 via-amber-300/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
-        <div className="absolute bottom-1/3 -left-32 w-[650px] h-[650px] bg-gradient-to-tr from-amber-400/8 via-orange-400/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
 
         {/* Categories */}
         <div className="space-y-16 relative z-10">
@@ -75,11 +54,11 @@ export const IntegrationsPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {category.tools.map((tool, idx) => (
                   <div
                     key={idx}
-                    className="bg-white border border-slate-200 shadow-xs hover:border-orange-300 hover:shadow-lg transition-all duration-300 p-6 rounded-xl space-y-3 group"
+                    className="bg-white ring-1 ring-black/5 hover:border-orange-300 hover:shadow-lg transition-all duration-300 p-6 rounded-xl space-y-3 group"
                   >
                     <div className="flex items-center justify-between">
                       <h3 className="text-base sm:text-lg font-bold text-slate-900">{tool.name}</h3>
@@ -99,7 +78,7 @@ export const IntegrationsPage: React.FC = () => {
         </div>
 
         {/* Cloud & Security Standards Banner */}
-        <div className="p-8 sm:p-12 rounded-xl grid md:grid-cols-3 gap-8 bg-slate-50 border border-slate-200 shadow-2xs">
+        <div className="p-8 sm:p-12 rounded-xl grid md:grid-cols-3 gap-8 bg-slate-50 border border-slate-200 ">
           <div className="space-y-2">
             <ShieldCheck className="w-5 h-5 text-orange-600" />
             <h4 className="text-sm font-bold text-slate-900">Row-Level Security (RLS)</h4>

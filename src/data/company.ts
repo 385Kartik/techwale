@@ -87,8 +87,8 @@ export const companyContact = {
   name: "TechWale",
   tagline: "Building Business with Technology",
   email: "tech@numberwale.com",
-  phonePrimary: "+91 98200 00000",
-  whatsappNumber: "919820000000",
+  phonePrimary: "+91 74174 84184",
+  whatsappNumber: "917417484184",
   location: "Mumbai, Maharashtra, India",
   hours: "Mon – Sat: 10:00 AM – 8:00 PM IST (24/7 Automated Monitoring)",
   demoUrls: {
@@ -100,6 +100,6 @@ export const companyContact = {
   socials: {
     github: "https://github.com",
     linkedin: "https://linkedin.com",
-    whatsapp: "https://wa.me/919820000000"
+    whatsapp: "https://wa.me/917417484184"
   }
 };

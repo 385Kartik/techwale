@@ -1,33 +1,21 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+
 import {
   MessageSquare,
   Users,
   Zap,
-  Shield,
   CheckCircle2,
   ArrowRight,
-  ArrowUpRight,
   Sparkles,
-  Lock,
-  Globe,
-  Bot,
   Workflow,
   ShoppingBag,
   GraduationCap,
   Building2,
   Stethoscope,
   Truck,
-  HelpCircle,
   MessageCircle,
-  AlertTriangle,
-  Clock,
   Check,
-  Send,
   ExternalLink,
-  Layers,
-  BarChart3,
-  FileText,
   Database,
   ShieldCheck,
   Search,
@@ -35,10 +23,14 @@ import {
   Target,
   Briefcase,
   Car,
-  Coins
+  Coins,
 } from "lucide-react";
-import { companyContact } from "@/data/company";
-import { FluidGradientBackground } from "@/components/FluidGradientBackground";
+import {
+  companyContact,
+} from "@/data/company";
+import {
+  FluidGradientBackground,
+} from "@/components/FluidGradientBackground";
 
 export const WaveConnectPage: React.FC = () => {
   // ─── STATE FOR GALLABOX-STYLE LIFECYCLE TABS ───
@@ -630,17 +622,14 @@ export const WaveConnectPage: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-white text-slate-900 selection:bg-orange-500 selection:text-white font-sans pb-32 overflow-hidden">
       {/* ─── AMBIENT WARM ORANGE GLOWS ─── */}
-      <div className="absolute top-1/4 -left-40 w-[500px] h-[500px] bg-orange-500/[0.06] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-amber-500/[0.06] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-3/4 left-1/3 w-[600px] h-[600px] bg-orange-500/[0.04] rounded-full blur-3xl pointer-events-none" />
 
       {/* ─── 1. SIGNATURE CURVED HERO WITH ORANGE FLUID GRADIENT ─── */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] pt-24 sm:pt-28 pb-14 sm:pb-18 px-4 sm:px-8 text-center w-full overflow-hidden bg-gradient-to-b from-orange-50/30 via-amber-50/20 to-orange-100/40">
+      <section className="relative -mt-[68px] sm:-mt-[72px] pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 text-center w-full overflow-hidden bg-gradient-to-b from-orange-50/30 via-amber-50/20 to-orange-100/40">
         <FluidGradientBackground />
 
         <div className="relative z-10 space-y-6 max-w-4xl mx-auto flex flex-col items-center">
           {/* Eyebrow Pill with Official WaveConnect Logo */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-orange-200/90 shadow-2xs text-xs font-semibold text-slate-800">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/95 backdrop-blur-md border border-orange-200/90 text-xs font-semibold text-slate-800">
             <img
               src="/brand/waveconnect-logo.png"
               alt="WaveConnect"
@@ -652,16 +641,16 @@ export const WaveConnectPage: React.FC = () => {
           </div>
 
           {/* Master Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]">
             Turn{" "}
-            <span className="inline-block bg-orange-600 text-white px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-sm shadow-xs">
+            <span className="font-display-serif text-[1.1em] text-orange-600">
               WhatsApp
             </span>{" "}
             Conversations Into Revenue & Pipeline
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">
             The sovereign conversational commerce platform for growing teams. Shared multi-agent inbox, automated routing, targeted broadcasts, built-in team collaboration, and real-time CRM webhooks —{" "}
             <span className="text-slate-900 font-semibold">
               with transparent, lower per-seat and per-message rates
@@ -683,7 +672,7 @@ export const WaveConnectPage: React.FC = () => {
               href={`https://wa.me/${companyContact.whatsappNumber}?text=Hi%20Kartik%2C%20I%20want%20to%20deploy%20WaveConnect%20for%20my%20team`}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-white/90 backdrop-blur-md hover:bg-white border border-slate-200 text-slate-800 font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 shadow-2xs"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-white/90 backdrop-blur-md hover:bg-white border border-slate-200 text-slate-800 font-semibold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 "
             >
               <Sparkles className="w-4 h-4 text-orange-600" />
               <span>Book 1-on-1 Walkthrough</span>
@@ -692,7 +681,7 @@ export const WaveConnectPage: React.FC = () => {
 
           {/* Quick Pillar Badges */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 max-w-3xl w-full mx-auto">
-            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-center space-y-0.5 shadow-2xs">
+            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md ring-1 ring-black/5 text-center space-y-0.5 ">
               <div className="text-orange-600 font-mono font-bold text-xs">
                 1,000 FREE / Mo
               </div>
@@ -700,7 +689,7 @@ export const WaveConnectPage: React.FC = () => {
                 Meta Service Conversations
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-center space-y-0.5 shadow-2xs">
+            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md ring-1 ring-black/5 text-center space-y-0.5 ">
               <div className="text-slate-900 font-mono font-bold text-xs">
                 50+ AGENTS
               </div>
@@ -708,7 +697,7 @@ export const WaveConnectPage: React.FC = () => {
                 Simultaneous Web Access
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-center space-y-0.5 shadow-2xs">
+            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md ring-1 ring-black/5 text-center space-y-0.5 ">
               <div className="text-orange-600 font-mono font-bold text-xs">
                 100% PRIVATE DATA
               </div>
@@ -716,7 +705,7 @@ export const WaveConnectPage: React.FC = () => {
                 Dedicated Docker Stack
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-center space-y-0.5 shadow-2xs">
+            <div className="p-3 rounded-xl bg-white/90 backdrop-blur-md ring-1 ring-black/5 text-center space-y-0.5 ">
               <div className="text-slate-900 font-mono font-bold text-xs">
                 &lt; 50ms LATENCY
               </div>
@@ -729,41 +718,41 @@ export const WaveConnectPage: React.FC = () => {
       </section>
 
       {/* ─── GALLABOX-STYLE STICKY QUICK JUMP PILL BAR ─── */}
-      <div className="sticky top-[68px] sm:top-[72px] z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/90 py-2.5 px-4 shadow-2xs">
+      <div className="sticky top-[68px] sm:top-[72px] z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/90 py-2.5 px-4 ">
         <div className="max-w-7xl mx-auto flex items-center justify-start sm:justify-center gap-2 overflow-x-auto scrollbar-none text-xs font-semibold">
           <a
             href="#lifecycle"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
           >
             🎯 4-Stage Lifecycle
           </a>
           <a
             href="#walkthrough"
-            className="px-3 py-1.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 whitespace-nowrap transition-colors font-bold"
+            className="px-3 py-1.5 rounded-lg bg-orange-50 text-orange-700 whitespace-nowrap transition-colors font-bold"
           >
             📸 UI Walkthrough ("Kaha Par Kya")
           </a>
           <a
             href="#industries"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
           >
             🏢 Industry Solutions
           </a>
           <a
             href="#teams"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
           >
             👥 Solutions by Team
           </a>
           <a
             href="#calculator"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
           >
             💰 Transparent ROI Calculator
           </a>
           <a
             href="#infrastructure"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 whitespace-nowrap transition-colors"
           >
             ⚙️ Docker Specs
           </a>
@@ -774,11 +763,11 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 1: THE 4-STAGE REVENUE LIFECYCLE (GALLABOX FRAMEWORK) ─── */}
         <section id="lifecycle" className="space-y-10 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-orange-200/80">
+            <span className="px-3.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Sparkles className="w-3.5 h-3.5 text-orange-600" />
               The Complete WhatsApp Revenue Engine
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-[-0.025em] leading-[1.15]">
               Capture, Qualify, Close & Retain — All in One Sovereign Platform
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -796,25 +785,25 @@ export const WaveConnectPage: React.FC = () => {
                   key={stage.id}
                   onClick={() => setActiveLifecycleStage(stage.id as any)}
                   className={`p-4 rounded-2xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
-                    isActive
-                      ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/20"
-                      : "bg-slate-50/80 border-slate-200/80 hover:bg-white hover:border-slate-300"
-                  }`}
+ isActive
+ ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/20"
+ : "bg-slate-50/80 border-slate-200/80 hover:bg-white hover:border-slate-300"
+ }`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span
                       className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
-                        isActive
-                          ? "bg-orange-600 text-white"
-                          : "bg-slate-200 text-slate-700"
-                      }`}
+ isActive
+ ? "bg-orange-600 text-white"
+ : "bg-slate-200 text-slate-700"
+ }`}
                     >
                       STAGE {stage.number}
                     </span>
                     <Icon
                       className={`w-4 h-4 ${
-                        isActive ? "text-orange-600" : "text-slate-400"
-                      }`}
+ isActive ? "text-orange-600" : "text-slate-400"
+ }`}
                     />
                   </div>
                   <div>
@@ -836,14 +825,14 @@ export const WaveConnectPage: React.FC = () => {
               lifecycleStages.find((s) => s.id === activeLifecycleStage) ||
               lifecycleStages[0];
             return (
-              <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
-                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="rounded-2xl ring-1 ring-black/5 bg-white p-6 sm:p-10 shadow-sm space-y-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-5 space-y-5">
                     <div className="space-y-2">
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                      <span className="text-xs font-semibold text-orange-600 ">
                         Stage {currentStage.number} • Comprehensive Engine
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                      <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
                         {currentStage.tagline}
                       </h3>
                     </div>
@@ -855,7 +844,7 @@ export const WaveConnectPage: React.FC = () => {
                       📍 <strong>WaveConnect Location:</strong> {currentStage.uiPath}
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {currentStage.capabilities.map((cap, idx) => (
                         <div
                           key={idx}
@@ -885,7 +874,7 @@ export const WaveConnectPage: React.FC = () => {
                   </div>
 
                   <div className="lg:col-span-7">
-                    <div className="rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden bg-white">
+                    <div className="rounded-2xl ring-1 ring-black/5 shadow-xl overflow-hidden bg-white">
                       <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200/90 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
@@ -895,12 +884,12 @@ export const WaveConnectPage: React.FC = () => {
                             app.techwale.in/waveconnect
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-orange-50 text-orange-700 ">
                           {currentStage.title}
                         </span>
                       </div>
                       <div className="p-2 sm:p-2.5 bg-slate-50/70">
-                        <div className="rounded-xl overflow-hidden border border-slate-200/90 shadow-xs bg-white">
+                        <div className="rounded-xl overflow-hidden ring-1 ring-black/5 bg-white">
                           <img
                             src={currentStage.previewImg}
                             alt={currentStage.title}
@@ -919,11 +908,11 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 2: THE REAL UI WALKTHROUGH — "KAHA PAR JAAKE KYA HOTA HAI" ─── */}
         <section id="walkthrough" className="space-y-10 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-orange-200/80">
+            <span className="px-3.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Search className="w-3.5 h-3.5 text-orange-600" />
               Real UI Screenshots & Step-by-Step Breakdown
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-[-0.025em] leading-[1.15]">
               Kaha Par Jaake Kya Hota Hai — Complete WaveConnect Tour
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -939,11 +928,11 @@ export const WaveConnectPage: React.FC = () => {
                 <button
                   key={screen.id}
                   onClick={() => setActiveScreenTab(screen.id as any)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
-                    isActive
-                      ? "bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-500/25 scale-[1.02]"
-                      : "bg-slate-100 text-slate-600 border-slate-200/80 hover:text-slate-900 hover:bg-slate-200/60"
-                  }`}
+                  className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+ isActive
+ ? "bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-500/25 scale-[1.02]"
+ : "bg-slate-100 text-slate-600 border-slate-200/80 hover:text-slate-900 hover:bg-slate-200/60"
+ }`}
                 >
                   {screen.navPill}
                 </button>
@@ -952,20 +941,20 @@ export const WaveConnectPage: React.FC = () => {
           </div>
 
           {/* Walkthrough Spotlight Container */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="rounded-2xl ring-1 ring-black/5 bg-white p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Column: UI Action Guide & Controls */}
               <div className="lg:col-span-5 space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <span className="text-xs font-semibold text-orange-600 ">
                       Screen Blueprint
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold">
                       {currentUiScreen.badge}
                     </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
                     {currentUiScreen.title}
                   </h3>
                 </div>
@@ -986,7 +975,7 @@ export const WaveConnectPage: React.FC = () => {
 
                 {/* What Happens Here List */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5 text-orange-600" />
                     <span>What happens on this screen:</span>
                   </h4>
@@ -1004,7 +993,7 @@ export const WaveConnectPage: React.FC = () => {
 
                 {/* Controls & Capabilities List */}
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-                  <span className="text-[11px] font-mono uppercase font-bold text-slate-500 tracking-wider block">
+                  <span className="text-[11px] font-semibold text-slate-500 block">
                     Key UI Controls Available:
                   </span>
                   <div className="space-y-1.5">
@@ -1023,7 +1012,7 @@ export const WaveConnectPage: React.FC = () => {
                     href={`https://wa.me/${companyContact.whatsappNumber}?text=Hi%20Kartik%2C%20show%20me%20a%20walkthrough%20of%20WaveConnect%20${encodeURIComponent(currentUiScreen.title)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-2 shadow-md shadow-orange-500/20"
+                    className="px-5 py-2.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-2 shadow-md shadow-orange-500/20"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Try This Screen Live</span>
@@ -1042,14 +1031,14 @@ export const WaveConnectPage: React.FC = () => {
 
               {/* Right Column: Full-Fidelity Screenshot in macOS Frame */}
               <div className="lg:col-span-7">
-                <div className="rounded-2xl border border-slate-200/90 shadow-2xl overflow-hidden bg-white">
+                <div className="rounded-2xl ring-1 ring-black/5 shadow-2xl overflow-hidden bg-white">
                   {/* macOS Toolbar */}
                   <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200/90 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                      <div className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded border border-slate-200/80 ml-2 shadow-2xs">
+                      <div className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded border border-slate-200/80 ml-2 ">
                         <img
                           src="/brand/waveconnect-logo.png"
                           alt="WaveConnect"
@@ -1060,15 +1049,15 @@ export const WaveConnectPage: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Live Verified Screenshot
                     </span>
                   </div>
 
                   {/* Real Screenshot Preview */}
                   <div className="p-2 sm:p-2.5 bg-slate-50/70">
-                    <div className="rounded-xl overflow-hidden border border-slate-200/90 shadow-xs bg-white">
+                    <div className="rounded-xl overflow-hidden ring-1 ring-black/5 bg-white">
                       <img
                         src={currentUiScreen.screenshot}
                         alt={currentUiScreen.title}
@@ -1086,11 +1075,11 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 3: SOLUTIONS BY INDUSTRY & TEAM (GALLABOX MEGA-MENU MATRIX) ─── */}
         <section id="industries" className="space-y-10 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-orange-200/80">
+            <span className="px-3.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Building2 className="w-3.5 h-3.5 text-orange-600" />
               Tailored by Industry & Department
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-[-0.025em] leading-[1.15]">
               Pre-Configured Workflows for Your Exact Business
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -1108,10 +1097,10 @@ export const WaveConnectPage: React.FC = () => {
                   key={ind.id}
                   onClick={() => setActiveIndustry(ind.id as any)}
                   className={`p-3 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-2 ${
-                    isActive
-                      ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/20 text-orange-700"
-                      : "bg-slate-50/80 border-slate-200/80 hover:bg-white text-slate-600 hover:text-slate-900"
-                  }`}
+ isActive
+ ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/20 text-orange-700"
+ : "bg-slate-50/80 border-slate-200/80 hover:bg-white text-slate-600 hover:text-slate-900"
+ }`}
                 >
                   <Icon className="w-5 h-5 shrink-0" />
                   <span className="text-xs font-bold leading-tight">
@@ -1123,15 +1112,15 @@ export const WaveConnectPage: React.FC = () => {
           </div>
 
           {/* Active Industry Deep-Dive Card */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-sm">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-2xl ring-1 ring-black/5 bg-white p-6 sm:p-10 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600">
                     <currentIndustry.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-extrabold text-slate-900">
+                    <h3 className="text-2xl font-semibold text-slate-900">
                       {currentIndustry.name}
                     </h3>
                     <p className="text-xs text-orange-600 font-semibold">
@@ -1140,7 +1129,7 @@ export const WaveConnectPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-3 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {currentIndustry.points.map((pt, idx) => (
                     <div
                       key={idx}
@@ -1155,10 +1144,10 @@ export const WaveConnectPage: React.FC = () => {
 
               <div className="lg:col-span-4 p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200 text-center space-y-4">
                 <div className="space-y-1">
-                  <div className="text-3xl sm:text-4xl font-black text-orange-600 font-mono">
+                  <div className="text-3xl sm:text-4xl font-bold text-orange-600 font-mono">
                     {currentIndustry.stat}
                   </div>
-                  <div className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <div className="text-xs font-bold text-slate-700 ">
                     {currentIndustry.statLabel}
                   </div>
                 </div>
@@ -1169,7 +1158,7 @@ export const WaveConnectPage: React.FC = () => {
                   href={`https://wa.me/${companyContact.whatsappNumber}?text=Hi%20Kartik%2C%20show%20me%20WaveConnect%20setup%20for%20${encodeURIComponent(currentIndustry.name)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
+                  className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Get {currentIndustry.name.split(" ")[0]} Blueprint</span>
@@ -1182,27 +1171,27 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SOLUTIONS BY TEAM ─── */}
         <section id="teams" className="space-y-8 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-orange-200/80">
+            <span className="px-3.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Users className="w-3.5 h-3.5 text-orange-600" />
               Role-Specific Superpowers
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
               Designed For Every Team in Your Organisation
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {teamSolutions.map((team) => (
               <div
                 key={team.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-orange-300 hover:shadow-md transition-all space-y-4 flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white ring-1 ring-black/5 hover:border-orange-300 hover:shadow-md transition-all space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100">
                       <team.icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold">
                       {team.badge}
                     </span>
                   </div>
@@ -1230,11 +1219,11 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 4: TRANSPARENT META CLOUD API ROI CALCULATOR ─── */}
         <section id="calculator" className="space-y-8 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-emerald-200">
+            <span className="px-3.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Coins className="w-3.5 h-3.5 text-emerald-600" />
               Transparent ROI & Savings Engine
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-[-0.025em] leading-[1.15]">
               Save On Every Agent & Every Message
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -1242,17 +1231,17 @@ export const WaveConnectPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 sm:p-10 rounded-3xl bg-slate-50/70 border border-slate-200/90 shadow-sm">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="p-6 sm:p-10 rounded-2xl bg-slate-50/70 border border-slate-200/90 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Sliders */}
               <div className="lg:col-span-7 space-y-8">
                 {/* Agent Count Slider */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase font-bold text-slate-700 tracking-wider">
+                    <label className="text-xs font-semibold text-slate-700 ">
                       Number of Team Agents:
                     </label>
-                    <span className="text-2xl font-black text-emerald-600 font-mono">
+                    <span className="text-2xl font-bold text-emerald-600 font-mono">
                       {agentCount} <span className="text-xs text-slate-500 font-normal">Agents</span>
                     </span>
                   </div>
@@ -1275,10 +1264,10 @@ export const WaveConnectPage: React.FC = () => {
                 {/* Monthly Conversations Slider */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase font-bold text-slate-700 tracking-wider">
+                    <label className="text-xs font-semibold text-slate-700 ">
                       Monthly WhatsApp Conversations:
                     </label>
-                    <span className="text-2xl font-black text-slate-900 font-mono">
+                    <span className="text-2xl font-bold text-slate-900 font-mono">
                       {monthlyConvos.toLocaleString()}{" "}
                       <span className="text-xs text-slate-500 font-normal">Convos</span>
                     </span>
@@ -1300,7 +1289,7 @@ export const WaveConnectPage: React.FC = () => {
                 </div>
 
                 {/* Free Tier Pass-through Guarantee */}
-                <div className="p-4 rounded-2xl bg-white border border-emerald-200/90 shadow-2xs space-y-1">
+                <div className="p-4 rounded-2xl bg-white border border-emerald-200/90 space-y-1">
                   <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Meta Official Free Tier Passed Directly To You</span>
@@ -1313,21 +1302,21 @@ export const WaveConnectPage: React.FC = () => {
 
               {/* Price Cards Comparison */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-slate-500 ">
                   Annual Cost Breakdown
                 </div>
 
                 {/* Legacy Platforms */}
-                <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-200/80 space-y-2">
+                <div className="p-5 rounded-2xl bg-stone-100 border border-stone-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-rose-950 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-rose-950 ">
                       Other WhatsApp Platforms
                     </span>
                     <span className="text-[10px] font-mono font-semibold text-rose-700">
                       Standard seat fees apply
                     </span>
                   </div>
-                  <div className="text-2xl font-black text-rose-600 font-mono">
+                  <div className="text-2xl font-bold text-rose-600 font-mono">
                     ₹{totalStandardAnnualCost.toLocaleString()}{" "}
                     <span className="text-xs text-rose-500 font-normal">/ year</span>
                   </div>
@@ -1337,16 +1326,16 @@ export const WaveConnectPage: React.FC = () => {
                 </div>
 
                 {/* WaveConnect Sovereign */}
-                <div className="p-5 rounded-2xl bg-emerald-50/50 border-2 border-emerald-500 space-y-2 shadow-xs">
+                <div className="p-5 rounded-2xl bg-emerald-50/50 border-2 border-emerald-500 space-y-2 ">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-950 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-emerald-950 ">
                       WaveConnect (Sovereign Platform)
                     </span>
                     <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                       Lean Rates
                     </span>
                   </div>
-                  <div className="text-2xl font-black text-emerald-700 font-mono">
+                  <div className="text-2xl font-bold text-emerald-700 font-mono">
                     ₹{totalWaveConnectAnnualCost.toLocaleString()}{" "}
                     <span className="text-xs text-emerald-600 font-normal">/ year</span>
                   </div>
@@ -1357,10 +1346,10 @@ export const WaveConnectPage: React.FC = () => {
 
                 {/* Net Savings Box */}
                 <div className="p-5 rounded-2xl bg-slate-900 text-white text-center space-y-1 shadow-lg">
-                  <div className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                  <div className="text-[11px] text-emerald-400 font-semibold ">
                     Net Annual Client Savings
                   </div>
-                  <div className="text-3xl font-black font-mono">
+                  <div className="text-3xl font-bold font-mono">
                     Save ₹{annualSavings.toLocaleString()}{" "}
                     <span className="text-sm font-semibold text-emerald-400">
                       (-{savingsPercent}%)
@@ -1378,11 +1367,11 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 5: ENTERPRISE DOCKER INFRASTRUCTURE ─── */}
         <section id="infrastructure" className="space-y-8 scroll-mt-32">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border border-slate-200">
+            <span className="px-3.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 ">
               <Database className="w-3.5 h-3.5 text-orange-600" />
               Engineering Blueprint
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
               Enterprise Docker Infrastructure
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -1390,10 +1379,10 @@ export const WaveConnectPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 sm:p-10 rounded-3xl bg-slate-50/70 border border-slate-200/90 space-y-8">
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-2xs">
-                <span className="text-[10px] font-mono text-emerald-700 font-bold uppercase tracking-wider block">
+          <div className="p-6 sm:p-10 rounded-2xl bg-slate-50/70 border border-slate-200/90 space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-5 rounded-2xl bg-white ring-1 ring-black/5 space-y-2 ">
+                <span className="text-[10px] text-emerald-700 font-semibold block">
                   1. Webhook Ingress
                 </span>
                 <h4 className="text-sm font-bold text-slate-900">
@@ -1404,8 +1393,8 @@ export const WaveConnectPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-2xs">
-                <span className="text-[10px] font-mono text-emerald-700 font-bold uppercase tracking-wider block">
+              <div className="p-5 rounded-2xl bg-white ring-1 ring-black/5 space-y-2 ">
+                <span className="text-[10px] text-emerald-700 font-semibold block">
                   2. Reverse Proxy & SSL
                 </span>
                 <h4 className="text-sm font-bold text-slate-900">
@@ -1416,8 +1405,8 @@ export const WaveConnectPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-2xs">
-                <span className="text-[10px] font-mono text-emerald-700 font-bold uppercase tracking-wider block">
+              <div className="p-5 rounded-2xl bg-white ring-1 ring-black/5 space-y-2 ">
+                <span className="text-[10px] text-emerald-700 font-semibold block">
                   3. High-Speed Processing
                 </span>
                 <h4 className="text-sm font-bold text-slate-900">
@@ -1431,7 +1420,7 @@ export const WaveConnectPage: React.FC = () => {
 
             {/* Production Matrix Table */}
             <div className="space-y-3">
-              <span className="text-[11px] font-mono uppercase font-bold text-slate-500 tracking-wider block">
+              <span className="text-[11px] font-semibold text-slate-500 block">
                 Production Services Matrix (VPS: 72.61.224.225)
               </span>
               <div className="overflow-x-auto">
@@ -1491,7 +1480,7 @@ export const WaveConnectPage: React.FC = () => {
         {/* ─── SECTION 6: FAQ ─── */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-3xl font-semibold text-slate-900 tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -1524,7 +1513,7 @@ export const WaveConnectPage: React.FC = () => {
             ].map((faq, idx) => (
               <details
                 key={idx}
-                className="group p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs open:border-orange-300 transition-all"
+                className="group p-5 rounded-2xl bg-white ring-1 ring-black/5 open:border-orange-300 transition-all"
               >
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer list-none flex items-center justify-between">
                   <span>{faq.q}</span>
@@ -1541,12 +1530,12 @@ export const WaveConnectPage: React.FC = () => {
         </section>
 
         {/* ─── SECTION 7: HIGH-CONVERSION DEPLOYMENT CTA ─── */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white border border-orange-500/30 p-8 sm:p-14 text-center space-y-6 shadow-2xl">
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white border border-orange-500/30 p-8 sm:p-14 text-center space-y-6 shadow-2xl">
           <div className="max-w-2xl mx-auto space-y-3">
-            <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-mono font-bold uppercase tracking-wider border border-orange-500/30 inline-block">
+            <span className="px-3 py-1 rounded-lg bg-orange-500/20 text-orange-400 text-xs font-semibold border border-orange-500/30 inline-block">
               Ready in Under 24 Hours
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
               Deploy WaveConnect for Your Team Today
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">

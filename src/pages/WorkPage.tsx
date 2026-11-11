@@ -30,24 +30,19 @@ export const WorkPage: React.FC = () => {
   return (
     <div className="w-full text-slate-900 bg-white">
       {/* ─── 1. SIGNATURE CURVED HERO WITH ORANGE FLUID GRADIENT ─── */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] pt-24 sm:pt-28 pb-14 sm:pb-18 px-4 sm:px-8 text-center w-full overflow-hidden bg-gradient-to-b from-orange-50/20 via-amber-50/20 to-orange-100/40">
+      <section className="relative -mt-[68px] sm:-mt-[72px] pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 text-center w-full overflow-hidden bg-[#fff6ea]">
         <FluidGradientBackground />
 
         <div className="relative z-10 space-y-4 max-w-3xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xs text-xs font-semibold text-slate-800">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-            <span>Portfolio & Case Studies</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2]">
-            Selected Engineering{" "}
-            <span className="inline-block bg-orange-600 text-white px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xs sm:rounded-sm shadow-xs">
-              Work
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-[-0.03em] leading-[1.08]">
+            Work we are{" "}
+            <span className="font-display-serif text-[1.1em] text-orange-600">
+              proud of
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-            Detailed case studies across all production platforms — featuring real adoption metrics, database concurrency architectures, and measured business impact.
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto">
+            Real projects we have built and run for real businesses, with the results they saw.
           </p>
 
           {/* Filter Tabs */}
@@ -56,11 +51,11 @@ export const WorkPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                  activeFilter === cat
-                    ? "bg-slate-900 text-white font-bold shadow-xs"
-                    : "bg-white/90 backdrop-blur-sm border border-slate-200 text-slate-600 hover:text-orange-600 hover:bg-white"
-                }`}
+                className={`px-4 py-2 rounded-lg text-xs transition-all cursor-pointer ${
+ activeFilter === cat
+ ? "bg-slate-900 text-white font-semibold "
+ : "bg-white/90 backdrop-blur-sm border border-slate-200 text-slate-600 hover:text-orange-600 hover:bg-white"
+ }`}
               >
                 {cat}
               </button>
@@ -68,42 +63,18 @@ export const WorkPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ─── Architectural Curved Bottom Border Divider ─── */}
-        <div className="absolute bottom-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none z-10">
-          <svg
-            viewBox="0 0 1440 90"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-7 sm:h-10 lg:h-14 block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,25 C480,90 960,90 1440,25"
-              stroke="#fb923c"
-              strokeWidth="2"
-              fill="none"
-              className="opacity-75"
-            />
-            <path
-              d="M0,25 C480,90 960,90 1440,25 L1440,90 L0,90 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
       </section>
 
       {/* ─── 2. PROJECTS GRID BODY (WITH SUBTLE AMBIENT TOUCHES) ─── */}
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 py-16 space-y-16 overflow-hidden">
         {/* Soft Ambient Warm Glow Orbs in Background */}
-        <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-gradient-to-tr from-orange-400/8 via-amber-300/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
-        <div className="absolute bottom-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-amber-400/8 via-orange-400/5 to-transparent blur-[140px] pointer-events-none rounded-full" />
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           {filteredProjects.map((project, idx) => (
             <div
               key={project.id}
-              className="rounded-xl overflow-hidden flex flex-col justify-between group bg-white border border-slate-200 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300"
+              className="rounded-xl overflow-hidden flex flex-col justify-between group bg-white ring-1 ring-black/5 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300"
             >
               {/* Image Preview with interactive trigger */}
               <div
@@ -118,7 +89,7 @@ export const WorkPage: React.FC = () => {
                     (e.target as HTMLImageElement).src = '/wheatflow1.png';
                   }}
                 />
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-mono font-semibold bg-white/95 backdrop-blur-md text-slate-900 border border-slate-200 shadow-xs">
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-lg text-[10px] font-mono font-semibold bg-white/95 backdrop-blur-md text-slate-900 border border-slate-200 ">
                   {project.category}
                 </div>
 
@@ -150,7 +121,7 @@ export const WorkPage: React.FC = () => {
                       <div className="text-sm font-bold text-slate-900 font-mono">
                         {s.value}
                       </div>
-                      <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">
+                      <div className="text-[10px] text-slate-500 ">
                         {s.label}
                       </div>
                     </div>
@@ -162,7 +133,7 @@ export const WorkPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="flex-1 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-950 hover:bg-slate-800 text-white transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                    className="flex-1 py-2.5 rounded-lg text-xs font-bold bg-slate-950 hover:bg-slate-800 text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Inspect Architecture</span>
                     <ArrowRight className="w-3.5 h-3.5" />
