@@ -51,7 +51,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
   if (!service) {
     return (
       <div className="max-w-xl mx-auto px-4 py-32 text-center">
-        <h1 className="text-3xl font-semibold">Platform not found</h1>
+        <h1 className="text-3xl font-bold">Platform not found</h1>
         <p className="mt-3 text-slate-500">This page doesn't exist or has moved.</p>
         <Link to="/services" className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-900 text-white text-sm font-semibold">
           <ArrowLeft className="w-4 h-4" /> All platforms
@@ -63,23 +63,26 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
   const copy = plainCopy[service.id] ?? defaultCopy;
   const { accent } = copy;
   const features = plainFeatures[service.id] ?? service.features.map(split);
-  const demoLink = waLink(`Hi Numberwale Tech Team! I'd like a quick demo of ${service.shortName}.`);
+  const demoLink = waLink(`Hi TechWale team! I'd like a quick demo of ${service.shortName}.`);
   const startPrice = service.plans[0]?.monthlyFee;
-  const others = servicesData.filter((s) => s.id !== service.id).slice(0, 3);
+  const at = servicesData.indexOf(service);
+  const others = [1, 2, 3].map((n) => servicesData[(at + n) % servicesData.length]);
   const isPhone = service.mockupType === "phone";
 
   return (
-    <div className="w-full bg-white text-slate-900">
+    <div className="w-full bg-paper text-ink">
       {/* ═══════ 1. HERO ═══════ */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] bg-[#fff6ea] overflow-hidden">
+      <section className="relative -mt-[68px] sm:-mt-[72px] bg-paper overflow-hidden">
         <FluidGradientBackground />
         <div className="relative max-w-[1200px] mx-auto px-4 sm:px-8 pt-32 sm:pt-40 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="min-w-0 lg:col-span-5">
-            <Link to="/services" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 transition-colors">
-              <ArrowLeft className="w-4 h-4" /> All platforms
-            </Link>
+            <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+              <Link to="/" className="hover:text-slate-900">Home</Link> /{" "}
+              <Link to="/services" className="hover:text-slate-900">Platforms</Link> /{" "}
+              <span className="text-slate-900">{service.shortName}</span>
+            </nav>
             <p className={`mt-6 text-sm font-semibold ${accent.text}`}>{service.shortName}</p>
-            <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06]">{copy.headline}</h1>
+            <h1 className="mt-2 text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.06]">{copy.headline}</h1>
             <p className="mt-5 text-lg text-slate-600 leading-relaxed">{copy.sub}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -87,11 +90,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
                 href={demoLink}
                 target="_blank"
                 rel="noreferrer"
-                className={`btn-arrow inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-white text-sm font-semibold transition-colors ${accent.solid}`}
+                className={`btn-arrow inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white text-sm font-semibold transition-colors bg-leaf hover:bg-[#095c42]`}
               >
                 <WhatsAppIcon className="w-4 h-4" /> Book a free demo
               </a>
-              <a href="#pricing" className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-lg text-sm font-semibold text-slate-900 ring-1 ring-black/10 hover:bg-white transition-colors">
+              <a href="#pricing" className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-slate-900 ring-1 ring-black/10 hover:bg-white transition-colors">
                 See pricing
               </a>
             </div>
@@ -106,7 +109,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
             {isPhone ? (
               <img src={service.image} alt={`${service.shortName} preview`} className="mx-auto w-full max-w-[380px] rounded-2xl shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)]" />
             ) : (
-              <BrowserFrame src={service.image} alt={`${service.shortName} dashboard`} url={service.previewSubtitle} />
+              <BrowserFrame priority src={service.image} alt={`${service.shortName} software dashboard screenshot`} url={service.previewSubtitle} />
             )}
           </div>
         </div>
@@ -132,10 +135,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
         <section className="px-4 sm:px-8 py-24 sm:py-28">
           <div className="max-w-[1000px] mx-auto">
             <Reveal>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-center">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1] text-center">
                 What changes when you use {service.shortName}
               </h2>
-              <p className="mt-4 text-center text-lg text-slate-500">The everyday problems it removes.</p>
+              <p className="mt-4 text-center text-lg text-slate-500">The everyday problems it removes</p>
             </Reveal>
 
             <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 text-sm font-semibold px-1">
@@ -146,12 +149,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
               {extras.painPoints.map((p, i) => (
                 <Reveal key={i}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
-                    <div className="rounded-xl bg-stone-100 p-5 flex gap-3">
+                    <div className="rounded-xl bg-paper-2 p-5 flex gap-3">
                       <X className="w-5 h-5 shrink-0 text-slate-400 mt-0.5" />
                       <p className="text-slate-600 leading-relaxed">{p.without}</p>
                     </div>
-                    <div className={`rounded-xl ${accent.soft} p-5 flex gap-3`}>
-                      <Check className={`w-5 h-5 shrink-0 mt-0.5 ${accent.text}`} strokeWidth={2.5} />
+                    <div className="rounded-xl bg-bubble p-5 flex gap-3">
+                      <Check className="w-5 h-5 shrink-0 mt-0.5 text-leaf" strokeWidth={2.5} />
                       <p className="text-slate-800 leading-relaxed">{p.with}</p>
                     </div>
                   </div>
@@ -167,8 +170,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">What you can do with it</h2>
-              <p className="mt-4 text-lg text-slate-600">Everything below is included in your plan.</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">What you can do with it</h2>
+              <p className="mt-4 text-lg text-slate-600">Everything below is included in your plan</p>
             </div>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -196,14 +199,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
           <div className="max-w-[1200px] mx-auto">
             <Reveal>
               <div className="max-w-2xl">
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">Who uses it</h2>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Who uses it</h2>
                 <p className="mt-4 text-lg text-slate-500">{service.targetAudience}</p>
               </div>
             </Reveal>
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
               {extras.useCases.map((u, i) => (
                 <Reveal key={u.title} delay={i * 70} className="min-w-0">
-                  <div className="h-full rounded-xl ring-1 ring-black/5 p-7 hover:shadow-[var(--shadow-lift)] hover:-translate-y-1 transition-all duration-300">
+                  <div className="h-full rounded-xl ring-1 ring-black/5 p-7 hover:shadow-[var(--shadow-lift)] transition-[color,background-color,box-shadow,opacity] duration-300">
                     <h3 className="text-lg font-semibold tracking-tight">{u.title}</h3>
                     <p className="mt-2 text-slate-600 leading-relaxed">{u.description}</p>
                   </div>
@@ -216,8 +219,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
 
       {/* ═══════ 6. HOW TO GET STARTED ═══════ */}
       <section className="px-4 sm:px-8 pb-24 sm:pb-28">
-        <div className="max-w-[1200px] mx-auto rounded-2xl bg-stone-100 px-6 sm:px-14 py-14 sm:py-16">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">How to get started</h2>
+        <div className="max-w-[1200px] mx-auto rounded-2xl bg-paper-2 px-6 sm:px-14 py-14 sm:py-16">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">How to get started</h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
             {getStartedSteps.map((st, i) => (
               <div key={st.title}>
@@ -235,34 +238,34 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">Simple, flat pricing</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Simple, flat pricing</h2>
               <p className="mt-4 text-lg text-slate-500">One monthly price. Add as many team members as you like.</p>
             </div>
           </Reveal>
           <div className={`mt-12 grid grid-cols-1 gap-6 ${service.plans.length >= 3 ? "md:grid-cols-3" : service.plans.length === 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "max-w-md mx-auto"}`}>
             {service.plans.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 70} className="min-w-0">
-                <div className={`h-full flex flex-col rounded-2xl p-8 ${plan.recommended ? "bg-orange-50/70 shadow-[0_20px_50px_-25px_rgba(234,88,12,0.35)]" : "bg-white ring-1 ring-black/5"}`}>
-                  {plan.recommended && <span className="text-sm font-semibold text-orange-600 mb-2">Most popular</span>}
+                <div className={`h-full flex flex-col rounded-2xl p-8 ${plan.recommended ? "bg-haldi/40 shadow-[var(--shadow-lift)]" : "bg-white ring-1 ring-black/5"}`}>
+                  {plan.recommended && <span className="text-sm font-semibold text-chili-ink mb-2">Most popular</span>}
                   <h3 className="text-lg font-semibold">{plan.name}</h3>
-                  <div className="mt-5 flex items-baseline gap-1.5">
+                  <div className="mt-5 flex items-baseline gap-2">
                     <span className="text-4xl font-semibold tracking-tight">{plan.monthlyFee.split(" ")[0]}</span>
                     <span className="text-sm text-slate-400">{plan.monthlyFee.includes("/") ? plan.monthlyFee.slice(plan.monthlyFee.indexOf("/")) : ""}</span>
                   </div>
                   <div className="mt-1 text-xs text-slate-400">One-time setup {plan.setupFee}</div>
                   <ul className="mt-6 pt-6 border-t border-black/5 space-y-3 flex-1">
                     {plan.features.map((f) => (
-                      <li key={f} className="flex gap-2.5 text-sm text-slate-700">
+                      <li key={f} className="flex gap-3 text-sm text-slate-700">
                         <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" strokeWidth={2.5} />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                   <a
-                    href={waLink(`Hi Numberwale Tech Team! I want to start with the "${plan.name}" plan (${plan.monthlyFee}) of ${service.shortName}.`)}
+                    href={waLink(`Hi TechWale team! I want to start with the "${plan.name}" plan (${plan.monthlyFee}) of ${service.shortName}.`)}
                     target="_blank"
                     rel="noreferrer"
-                    className={`btn-arrow mt-8 inline-flex items-center justify-center gap-2 py-3.5 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-orange-600 hover:bg-orange-700" : "bg-slate-900 hover:bg-orange-600"}`}
+                    className={`btn-arrow mt-8 inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-leaf hover:bg-[#095c42]" : "bg-ink hover:bg-leaf"}`}
                   >
                     Choose {plan.name} <ArrowRight className="w-4 h-4" />
                   </a>
@@ -277,7 +280,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
       {service.deliverables.length > 0 && (
         <section className="px-4 sm:px-8 pb-24 sm:pb-28">
           <div className="max-w-[1000px] mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">What you get with every plan</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">What you get with every plan</h2>
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4">
               {service.deliverables.slice(0, 8).map((d) => (
                 <li key={d} className="flex gap-3 text-slate-700 leading-relaxed">
@@ -294,7 +297,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
       {extras?.faqs && extras.faqs.length > 0 && (
         <section className="px-4 sm:px-8 pb-24 sm:pb-28">
           <div className="max-w-[860px] mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-center">Frequently asked questions</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1] text-center">Frequently asked questions</h2>
             <div className="mt-10">
               <FAQAccordion items={extras.faqs.map((f) => ({ question: f.q, answer: f.a }))} />
             </div>
@@ -315,7 +318,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
               {service.techStack.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {service.techStack.map((t) => (
-                    <span key={t} className="px-2.5 py-1 rounded bg-stone-100 text-slate-700 text-xs font-medium">{t}</span>
+                    <span key={t} className="px-2 py-1 rounded bg-paper-2 text-slate-700 text-xs font-medium">{t}</span>
                   ))}
                 </div>
               )}
@@ -338,17 +341,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
       </section>
 
       {/* ═══════ 11. OTHER PLATFORMS ═══════ */}
-      <section className="bg-[#fff6ea] px-4 sm:px-8 py-20 sm:py-24">
+      <section className="bg-paper px-4 sm:px-8 py-20 sm:py-24">
         <div className="max-w-[1200px] mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em]">Works great with</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.035em]">Works great with</h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
             {others.map((o) => {
               const c = plainCopy[o.id] ?? defaultCopy;
               return (
-                <Link key={o.id} to={`/services/${o.id}`} className="group rounded-xl bg-white p-6 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] transition-all duration-300">
+                <Link key={o.id} to={`/services/${o.id}`} className="group rounded-xl bg-white p-6 hover:shadow-[var(--shadow-lift)] transition-[color,background-color,box-shadow,opacity] duration-300">
                   <h3 className="text-lg font-semibold tracking-tight">{o.shortName}</h3>
                   <p className="mt-2 text-sm text-slate-500 leading-relaxed">{c.short}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold group-hover:text-orange-600 transition-colors">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold group-hover:text-chili-ink transition-colors">
                     Learn more <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </Link>
@@ -360,8 +363,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
 
       {/* ═══════ 12. CTA ═══════ */}
       <section className="px-4 sm:px-8 py-20 sm:py-24">
-        <div className="max-w-[1200px] mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white px-6 sm:px-16 py-14 sm:py-20 text-center">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] max-w-2xl mx-auto">
+        <div className="max-w-[1200px] mx-auto rounded-2xl bg-leaf text-white px-6 sm:px-16 py-14 sm:py-20 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1] max-w-2xl mx-auto">
             Want to see {service.shortName} in action?
           </h2>
           <p className="mt-4 text-lg text-white/85 max-w-xl mx-auto">Message us on WhatsApp for a free walkthrough. No commitment.</p>
@@ -369,7 +372,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
             href={demoLink}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-emerald-700 text-sm font-semibold hover:bg-emerald-50 transition-colors"
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-leaf text-sm font-semibold hover:bg-bubble transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" /> Chat on WhatsApp
           </a>

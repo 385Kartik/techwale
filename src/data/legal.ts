@@ -14,11 +14,11 @@ export const legalDocuments: Record<string, LegalDocument> = {
     slug: "privacy-policy",
     title: "Privacy Policy",
     lastUpdated: "July 2026",
-    summary: "At Devora, we believe that we connect on trust, not on money. We treat your proprietary company data and user records with uncompromising respect and confidentiality.",
+    summary: "At TechWale, we believe that we connect on trust, not on money. We treat your proprietary company data and user records with uncompromising respect and confidentiality.",
     sections: [
       {
         title: "1. Core Privacy Commitment",
-        body: "Devora will NEVER sell, monetize, or repurpose your business data for our own initiatives. Your data belongs exclusively to your business. We act solely as software engineers and technical custodians."
+        body: "TechWale will NEVER sell, monetize, or repurpose your business data for our own initiatives. Your data belongs exclusively to your business. We act solely as software engineers and technical custodians."
       },
       {
         title: "2. Information We Collect",
@@ -34,7 +34,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       },
       {
         title: "5. Data Retention & Portability",
-        body: "Should you ever conclude your relationship with Devora, we provide an immediate, structured data export (JSON/CSV/SQL dump). We never hold client data hostage."
+        body: "Should you ever conclude your relationship with TechWale, we provide an immediate, structured data export (JSON/CSV/SQL dump). We never hold client data hostage."
       }
     ]
   },
@@ -42,15 +42,15 @@ export const legalDocuments: Record<string, LegalDocument> = {
     slug: "terms-and-conditions",
     title: "Terms & Conditions",
     lastUpdated: "July 2026",
-    summary: "Welcome to Devora. By commissioning projects or subscribing to our software management tiers, you agree to these transparent terms.",
+    summary: "Welcome to TechWale. By commissioning projects or subscribing to our software management tiers, you agree to these transparent terms.",
     sections: [
       {
         title: "1. Service Operational Models",
-        body: "Devora operates under two distinct models:\n\na) Managed Subscriptions (Launch, Automate, Scale, Custom Enterprise): We build, host, monitor, and continuously enhance your platform for an all-inclusive recurring monthly fee.\n\nb) One-Time Custom Development: We architect and deliver software based on a fixed scope. Upon full milestone settlement, complete source code ownership transfers to your company."
+        body: "TechWale operates under two distinct models:\n\na) Managed Subscriptions (Launch, Automate, Scale, Custom Enterprise): We build, host, monitor, and continuously enhance your platform for an all-inclusive recurring monthly fee.\n\nb) One-Time Custom Development: We architect and deliver software based on a fixed scope. Upon full milestone settlement, complete source code ownership transfers to your company."
       },
       {
         title: "2. Code Ownership & Intellectual Property",
-        body: "Under One-Time Custom builds, you own 100% of the bespoke source code, databases, and assets delivered upon final milestone clearance. Under Managed Subscriptions, Devora retains ownership of the underlying multi-tenant framework while you hold 100% ownership over all business data, customer records, and proprietary brand content."
+        body: "Under One-Time Custom builds, you own 100% of the bespoke source code, databases, and assets delivered upon final milestone clearance. Under Managed Subscriptions, TechWale retains ownership of the underlying multi-tenant framework while you hold 100% ownership over all business data, customer records, and proprietary brand content."
       },
       {
         title: "3. Milestone Payment Schedules",
@@ -58,7 +58,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       },
       {
         title: "4. Official TRAI-DLT SMS Compliance",
-        body: "For WhatsApp and SMS notifications within India, business entities must adhere to TRAI-DLT regulatory registration. Devora provides onboarding guidance and passes 100% of telecom regulatory fees at pure cost with 0% agency markup."
+        body: "For WhatsApp and SMS notifications within India, business entities must adhere to TRAI-DLT regulatory registration. TechWale provides onboarding guidance and passes 100% of telecom regulatory fees at pure cost with 0% agency markup."
       }
     ]
   },
@@ -106,7 +106,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
     slug: "trust-and-safety",
     title: "Trust, Security & Safety",
     lastUpdated: "July 2026",
-    summary: "How Devora safeguards database records, customer identities, and payment pipelines.",
+    summary: "How TechWale safeguards database records, customer identities, and payment pipelines.",
     sections: [
       {
         title: "1. Row-Level Security (RLS)",

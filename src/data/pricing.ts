@@ -49,7 +49,7 @@ export const bundledPackages: BundledPack[] = [
         details: "Fast responsive React website + product showcase + direct WhatsApp ordering"
       },
       {
-        serviceName: "Basic Lead CRM (WW)",
+        serviceName: "Basic Lead CRM",
         tier: "Lightweight",
         details: "Clean customer & lead tracker with Excel export and order status stages"
       },
@@ -116,7 +116,7 @@ export const bundledPackages: BundledPack[] = [
     id: "enterprise-suite",
     name: "Complete Business Power Suite",
     badge: "Full Ecosystem",
-    tagline: "The complete sovereign technology stack modeled after Numberwale's multi-crore infrastructure.",
+    tagline: "Every platform connected, for businesses that want to run everything in one place.",
     idealFor: "High-volume dealerships, multi-city trading firms, and enterprises requiring sovereign platforms.",
     setupFee: "₹29,999",
     monthlyFee: "₹6,999 / mo",
@@ -129,7 +129,7 @@ export const bundledPackages: BundledPack[] = [
         details: "Sub-second React portal with live DB search, cart, and Razorpay/PhonePe payment gateway"
       },
       {
-        serviceName: "Numberwale Enterprise ERP",
+        serviceName: "TechWale Enterprise ERP",
         tier: "Full Enterprise Spec",
         details: "Sequential GST invoices, automated TDS, credit notes, vendor settlements, and audit logs"
       },
@@ -173,7 +173,7 @@ export const calculatorModules: CalculatorModule[] = [
     options: [
       { id: "none", label: "Not Needed", setupPrice: 0, monthlyPrice: 0, description: "Client already has an external website" },
       { id: "web-basic", label: "Basic React Storefront", setupPrice: 6999, monthlyPrice: 250, description: "Fast catalog + WhatsApp order buttons (Billed ₹2,999/yr)" },
-      { id: "web-pro", label: "Pro E-Commerce (Numberwale Spec)", setupPrice: 14999, monthlyPrice: 999, description: "Sub-second search, Cart, Razorpay/PhonePe, Live DB sync" }
+      { id: "web-pro", label: "Pro E-Commerce", setupPrice: 14999, monthlyPrice: 999, description: "Sub-second search, Cart, Razorpay/PhonePe, Live DB sync" }
     ]
   },
   {
@@ -183,9 +183,9 @@ export const calculatorModules: CalculatorModule[] = [
     defaultSelected: true,
     options: [
       { id: "none", label: "Not Needed", setupPrice: 0, monthlyPrice: 0, description: "No CRM required" },
-      { id: "crm-basic", label: "Basic Light CRM (Waves & Wires)", setupPrice: 4999, monthlyPrice: 799, description: "Lead tracking, simple orders, customer directory" },
+      { id: "crm-basic", label: "Basic Light CRM", setupPrice: 4999, monthlyPrice: 799, description: "Lead tracking, simple orders, customer directory" },
       { id: "crm-plus", label: "Plus CRM (Operations & Billing)", setupPrice: 14999, monthlyPrice: 1799, description: "Role permissions, GST invoicing, lead auto-assignment" },
-      { id: "crm-pro", label: "Enterprise ERP (Numberwale Style)", setupPrice: 24999, monthlyPrice: 2999, description: "TDS, GST, Credit Notes, Vendor Statements, Audit Logs" }
+      { id: "crm-pro", label: "Enterprise ERP", setupPrice: 24999, monthlyPrice: 2999, description: "TDS, GST, Credit Notes, Vendor Statements, Audit Logs" }
     ]
   },
   {

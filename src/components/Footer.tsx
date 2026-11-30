@@ -1,118 +1,95 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { companyContact } from "@/data/company";
+import { servicesData } from "@/data/services";
+import { WhatsAppIcon } from "@/components/Icons";
+import { appLogins } from "@/data/appLogins";
 
-const platforms = [
-  { label: "WaveConnect · Team Inbox", to: "/waveconnect" },
-  { label: "TeamWA · Employee Monitor", to: "/services/teamwa" },
-  { label: "VendorFlow · Vendor Gateway", to: "/services/vendorflow" },
-  { label: "CRM & ERP Suite", to: "/services/crm-erp" },
-  { label: "Storefront Web", to: "/services/storefront" },
-  { label: "AI Customer Bot", to: "/services/ai-customer-bot" },
-  { label: "Chrome Extension", to: "/services/browser-extension" },
+
+const company = [
+  ["All platforms", "/services"],
+  ["Pricing", "/pricing"],
+  ["About us", "/about"],
+  ["Tech stack", "/integrations"],
+  ["Contact", "/contact"],
 ];
 
-const consoles = [
-  { label: "WaveConnect Console", href: "https://chat.wavesandwires.in" },
-  { label: "Super Admin Portal", href: "https://chat.wavesandwires.in/super_admin" },
-  { label: "API & Webhook Docs", href: "https://chat.wavesandwires.in/team-chat/docs.html" },
-  { label: "Numberwale.com", href: "https://numberwale.com" },
-];
+const head = "font-display text-lg font-bold";
+const link = "text-[15px] text-ink/70 hover:text-ink hover:underline decoration-haldi decoration-2 underline-offset-4";
 
-const colHead = "text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400";
-const linkCls = "text-sm text-slate-600 hover:text-slate-900 transition-colors";
-
-export const Footer: React.FC = () => {
-  return (
-    <footer className="w-full bg-stone-50 text-slate-900 border-t border-stone-200">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14">
-          <div className="md:col-span-5 space-y-6">
-            <Link to="/" className="inline-block" aria-label="TechWale Home">
-              <img src="/brand/logo.png" alt="TechWale" className="h-10 w-auto object-contain" />
-            </Link>
-            <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
-              Enterprise WhatsApp inboxes, vendor automation and business software, built for
-              high-velocity teams and priced flat.
-            </p>
-            <ul className="space-y-2.5 text-sm text-slate-600">
-              <li className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-slate-400" /> {companyContact.location}
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-slate-400" />
-                <a href={`mailto:${companyContact.email}`} className="hover:text-slate-900 transition-colors">
-                  {companyContact.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-slate-400" />
-                <a
-                  href={`tel:${companyContact.phonePrimary.replace(/\s+/g, "")}`}
-                  className="hover:text-slate-900 transition-colors"
-                >
-                  {companyContact.phonePrimary}
-                </a>
-              </li>
-            </ul>
-            <a
-              href={companyContact.socials.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-orange-600 transition-colors"
-            >
-              WhatsApp support <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          <div className="md:col-span-4 space-y-5">
-            <h5 className={colHead}>Platforms</h5>
-            <ul className="space-y-3">
-              {platforms.map((p) => (
-                <li key={p.to}>
-                  <Link to={p.to} className={linkCls}>
-                    {p.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3 space-y-5">
-            <h5 className={colHead}>Consoles &amp; docs</h5>
-            <ul className="space-y-3">
-              {consoles.map((c) => (
-                <li key={c.href}>
-                  <a href={c.href} target="_blank" rel="noreferrer" className={`${linkCls} inline-flex items-center gap-1`}>
-                    {c.label} <ArrowUpRight className="w-3 h-3 text-slate-300" />
-                  </a>
-                </li>
-              ))}
-              <li className="pt-2">
-                <Link to="/pricing" className="text-sm font-semibold text-orange-600 hover:text-orange-700 transition-colors">
-                  Compare pricing plans →
-                </Link>
-              </li>
-            </ul>
-          </div>
+export const Footer: React.FC = () => (
+  <footer className="w-full bg-paper-2 text-ink overflow-hidden">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-8 pt-16 sm:pt-20">
+      <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
+        <div className="col-span-2 md:col-span-4">
+          <p className="font-display text-2xl font-bold leading-tight max-w-xs">WhatsApp tools and business software for Indian businesses.</p>
+          <a
+            href={companyContact.socials.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-leaf hover:bg-[#095c42] text-white text-sm font-semibold transition-colors"
+          >
+            <WhatsAppIcon className="w-4 h-4" /> {companyContact.phonePrimary}
+          </a>
+          <p className="mt-4 text-sm text-ink/60">
+            {companyContact.location}
+            <br />
+            <a href={`mailto:${companyContact.email}`} className="hover:text-ink">{companyContact.email}</a>
+          </p>
         </div>
 
-        <div className="pt-8 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div>© {new Date().getFullYear()} TechWale. Building Business with Technology.</div>
-          <div className="flex items-center gap-6">
-            <Link to="/legal/privacy-policy" className="hover:text-slate-900 transition-colors">
-              Privacy
-            </Link>
-            <Link to="/legal/terms-of-service" className="hover:text-slate-900 transition-colors">
-              Terms
-            </Link>
-            <Link to="/contact" className="hover:text-slate-900 transition-colors">
-              Contact
-            </Link>
-          </div>
+        <div className="md:col-span-3">
+          <h2 className={head}>Platforms</h2>
+          <ul className="mt-4 space-y-2.5">
+            {servicesData.map((s) => (
+              <li key={s.id}>
+                <Link to={`/services/${s.id}`} className={link}>{s.shortName}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className={head}>Company</h2>
+          <ul className="mt-4 space-y-2.5">
+            {company.map(([label, to]) => (
+              <li key={to}>
+                <Link to={to} className={link}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className={head}>Log in</h2>
+          <ul className="mt-4 space-y-2.5">
+            {appLogins.map((c) => (
+              <li key={c.id}>
+                <a href={c.url} target="_blank" rel="noreferrer" className={`${link} inline-flex items-center gap-1`}>
+                  {c.name} <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-ink/60">
+        <div>© {new Date().getFullYear()} TechWale. Building Business with Technology</div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/legal/privacy-policy" className="hover:text-ink">Privacy</Link>
+          <Link to="/legal/terms-and-conditions" className="hover:text-ink">Terms</Link>
+          <Link to="/legal/refund-policy" className="hover:text-ink">Refunds</Link>
+          <Link to="/legal/service-level-agreement" className="hover:text-ink">SLA</Link>
+          <Link to="/legal/trust-and-safety" className="hover:text-ink">Trust and safety</Link>
+        </div>
+      </div>
+    </div>
+
+    {/* giant wordmark */}
+    <div aria-hidden="true" className="mt-6 select-none font-display font-bold leading-[0.78] tracking-[-0.06em] text-center text-[clamp(5rem,24vw,22rem)] text-ink translate-y-[6%]">
+      TechWale
+    </div>
+  </footer>
+);

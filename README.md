@@ -19,3 +19,11 @@ npm run dev
 npm run build
 ```
 The output will be placed in the `dist/` directory.
+
+## SEO
+`npm run build` prerenders every route to static HTML and generates `sitemap.xml`, `robots.txt` and `llms.txt` into `dist/`.
+
+- Titles and descriptions: `src/seo/meta.ts` (also holds `SITE_URL`)
+- Structured data (JSON-LD): `src/seo/schema.ts`
+- New page: add its route in `src/App.tsx` and its meta in `src/seo/meta.ts`
+- Apache: upload all of `dist/` including `.htaccess` (needs `mod_rewrite`, `mod_headers`, `AllowOverride All`)

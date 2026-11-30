@@ -1,385 +1,222 @@
 import React, { useState, useEffect } from "react";
-import { WhatsAppIcon } from "@/components/Icons";
-import {
-  Link,
-  useLocation,
-} from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
   X,
   ExternalLink,
   ChevronDown,
-  Workflow,
-  Database,
-  Globe,
-  Bot,
-  Zap,
   ArrowRight,
-  Layers,
 } from "lucide-react";
-import {
-  servicesData,
-} from "@/data/services";
-import {
-  companyContact,
-} from "@/data/company";
+import { WhatsAppIcon } from "@/components/Icons";
+import { ProductIcon } from "@/components/ProductIcon";
+import { servicesData } from "@/data/services";
+import { plainCopy, defaultCopy } from "@/data/plainCopy";
+import { companyContact } from "@/data/company";
+import { appLogins, loginHost } from "@/data/appLogins";
+
+
+const navLinks = [
+  { name: "Pricing", path: "/pricing" },
+  { name: "Tech Stack", path: "/integrations" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
+
+const waLink = `https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
+  "Hi TechWale team! I want to explore your software platforms for my business."
+)}`;
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-    setServicesDropdownOpen(false);
-  }, [location.pathname]);
+    setMobileOpen(false);
+    setDropdownOpen(false);
+    setLoginOpen(false);
+  }, [pathname]);
 
-  const getServiceIcon = (id: string) => {
-    switch (id) {
-      case "waveconnect":
-        return <img src="/brand/waveconnect-logo.png" alt="WaveConnect" className="w-full h-full object-contain" />;
-      case "teamwa":
-        return <img src="/brand/teamwa-logo.png" alt="TeamWA" className="w-full h-full object-contain" />;
-      case "vendorflow":
-        return <Workflow className="w-4 h-4 text-amber-600" />;
-      case "crm-erp":
-        return <Database className="w-4 h-4 text-blue-600" />;
-      case "storefront":
-        return <Globe className="w-4 h-4 text-indigo-600" />;
-      case "ai-customer-bot":
-        return <Bot className="w-4 h-4 text-purple-600" />;
-      case "browser-extension":
-        return <Zap className="w-4 h-4 text-slate-700" />;
-      default:
-        return <Zap className="w-4 h-4 text-orange-600" />;
-    }
-  };
-
-  const getServiceBadgeStyle = (id: string) => {
-    switch (id) {
-      case "waveconnect":
-        return "bg-white border-orange-200/90 shadow-2xs group-hover:border-orange-400 p-0.5";
-      case "teamwa":
-        return "bg-white border-orange-200/90 shadow-2xs group-hover:border-orange-400 p-0.5";
-      case "vendorflow":
-        return "bg-amber-50 text-amber-800 border-amber-200/80 group-hover:bg-amber-100/70";
-      case "crm-erp":
-        return "bg-blue-50 text-blue-700 border-blue-200/80 group-hover:bg-blue-100/70";
-      case "storefront":
-        return "bg-indigo-50 text-indigo-700 border-indigo-200/80 group-hover:bg-indigo-100/70";
-      case "ai-customer-bot":
-        return "bg-purple-50 text-purple-700 border-purple-200/80 group-hover:bg-purple-100/70";
-      case "browser-extension":
-        return "bg-slate-100 text-slate-700 border-slate-200 group-hover:bg-slate-200/80";
-      default:
-        return "bg-orange-50 text-orange-700 border-orange-200/80 group-hover:bg-orange-100/70";
-    }
-  };
-
-  const getServiceSubtitle = (id: string) => {
-    switch (id) {
-      case "waveconnect":
-        return "Shared WhatsApp team inbox";
-      case "teamwa":
-        return "Live sales phone & call audits";
-      case "vendorflow":
-        return "Vendor stock uploads via WhatsApp";
-      case "crm-erp":
-        return "GST tax invoices & lead pipelines";
-      case "storefront":
-        return "Sub-second customer e-commerce";
-      case "ai-customer-bot":
-        return "24/7 conversational sales bot";
-      case "browser-extension":
-        return "Live competitor pricing scraper";
-      default:
-        return "Sovereign business software";
-    }
-  };
-
-  const navLinks = [
-    { name: "All-in-One Packs", path: "/pricing" },
-    { name: "Tech Stack", path: "/integrations" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" }
-  ];
-
-  const onDark = false;
   const linkCls = (active: boolean) =>
-    active
-      ? onDark
-        ? "text-white bg-white/10"
-        : "text-orange-700 bg-orange-50"
-      : onDark
-      ? "text-white/70 hover:text-white hover:bg-white/10"
-      : "text-slate-600 hover:text-slate-900 hover:bg-stone-100";
+    `text-sm font-medium px-3 py-2 rounded-lg transition-colors ${
+      active ? "text-ink bg-haldi" : "text-slate-700 hover:text-slate-900 hover:bg-black/[0.04]"
+    }`;
 
-  const isServicesActive =
-    location.pathname === "/services" || location.pathname.startsWith("/services/");
+  const platformsActive = pathname === "/services" || pathname.startsWith("/services/");
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 w-full ${
-        isScrolled || mobileMenuOpen
-          ? "bg-white/90 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_1px_0_rgba(15,23,42,0.02)] py-2.5"
-          : "bg-transparent border-b border-transparent py-4"
+      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
+        isScrolled || mobileOpen ? "bg-paper/90 backdrop-blur-xl shadow-[0_1px_0_rgba(23,19,15,0.10)] py-2" : "bg-transparent py-4"
       }`}
     >
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-10">
-        <div className="flex items-center justify-between gap-6">
-          {/* Logo */}
-          <Link to="/" className="flex items-center group shrink-0 py-1" aria-label="TechWale Home">
-            <img
-              src={onDark ? "/brand/logo-dark.png" : "/brand/logo.png"}
-              alt="TechWale — Building Business with Technology"
-              className="h-9 sm:h-10 w-auto object-contain"
-            />
-          </Link>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-6">
+        <Link to="/" className="shrink-0 py-1" aria-label="TechWale Home">
+          <img src="/brand/logo.webp" alt="TechWale — Building Business with Technology" className="h-9 sm:h-10 w-auto object-contain" />
+        </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
-            {/* Platforms Mega Dropdown */}
-            <div
-              className="relative py-2"
-              onMouseEnter={() => setServicesDropdownOpen(true)}
-              onMouseLeave={() => setServicesDropdownOpen(false)}
+        <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
+          <div
+            onMouseEnter={() => setDropdownOpen(true)}
+            onMouseLeave={() => setDropdownOpen(false)}
+            onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              // keyboard toggles; a mouse click keeps the hover-opened panel open
+              onClick={(e) => setDropdownOpen((o) => (e.detail === 0 ? !o : true))}
+              aria-expanded={dropdownOpen}
+              className={`${linkCls(platformsActive || dropdownOpen)} inline-flex items-center gap-2 cursor-pointer`}
             >
-              <button
-                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                className={`text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer px-3 py-2 rounded-lg ${linkCls(isServicesActive)}`}
-              >
-                <span>Platforms & Services</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    servicesDropdownOpen ? "rotate-180 text-orange-600" : "text-slate-400"
-                  }`}
-                />
-              </button>
+              Platforms
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
+            </button>
 
-              {/* Clean Mega Dropdown Menu */}
-              {servicesDropdownOpen && (
-                <div className="absolute top-full -left-16 w-[660px] bg-white/98 backdrop-blur-2xl rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] border border-slate-200/90 p-5 animate-in fade-in-50 zoom-in-95 duration-150 z-50">
-                  {/* Subtle Top Accent Highlight Hairline */}
-                  <div className="absolute -top-px inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
-
-                  {/* Header */}
-                  <div className="flex items-center justify-between pb-3.5 mb-3 border-b border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-orange-500" />
-                      <span className="text-xs font-mono font-bold text-slate-800 uppercase tracking-wider">
-                        7 Sovereign Business Platforms
-                      </span>
-                    </div>
-                    <Link
-                      to="/services"
-                      className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 transition-colors"
-                    >
-                      <span>View Complete Catalog</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
-                  {/* Balanced 8-Card Grid (4 Rows x 2 Columns) - Zero Asymmetrical Gap */}
-                  <div className="grid grid-cols-2 gap-2">
+            {/* full-width panel under the header; pt-3 keeps hover alive across the gap */}
+            {dropdownOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full w-[min(880px,calc(100vw-2rem))] pt-1">
+                <div className="rounded-xl bg-white shadow-[0_30px_70px_-20px_rgba(15,23,42,0.25)] ring-1 ring-black/5 overflow-hidden whitespace-normal">
+                  <div className="grid grid-cols-2 gap-1 p-3">
                     {servicesData.map((s) => (
-                      <Link
-                        key={s.id}
-                        to={`/services/${s.id}`}
-                        className="p-2.5 rounded-xl hover:bg-slate-50/90 border border-transparent hover:border-slate-200/80 transition-all group flex items-start gap-3"
-                      >
-                        <div
-                          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border shadow-2xs group-hover:scale-105 transition-transform overflow-hidden ${getServiceBadgeStyle(
-                            s.id
-                          )}`}
-                        >
-                          {getServiceIcon(s.id)}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors truncate">
-                              {s.shortName}
-                            </span>
-                            <span className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-slate-800 transition-colors shrink-0">
-                              {s.plans[0]?.monthlyFee.split(" ")[0]}
-                            </span>
-                          </div>
-                          <p className="text-xs text-slate-500 truncate mt-0.5 font-normal">
-                            {getServiceSubtitle(s.id)}
-                          </p>
-                        </div>
+                      <Link key={s.id} to={`/services/${s.id}`} className="flex items-start gap-4 rounded-lg p-3 hover:bg-paper-2 transition-colors">
+                        <ProductIcon id={s.id} />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-slate-900">{s.shortName}</span>
+                          <span className="block text-[13px] leading-snug text-slate-500">{(plainCopy[s.id] ?? defaultCopy).short}</span>
+                        </span>
                       </Link>
                     ))}
-
-                    {/* 8th Balanced Slot: All-in-One Turnkey Bundles Showcase */}
-                    <Link
-                      to="/pricing"
-                      className="p-2.5 rounded-xl bg-gradient-to-br from-orange-50/90 via-amber-50/60 to-orange-50/40 hover:from-orange-100 hover:to-amber-100/90 border border-orange-200/80 transition-all group flex items-start gap-3"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs group-hover:scale-105 transition-transform">
-                        <Layers className="w-4 h-4 text-white" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-sm font-bold text-orange-950 group-hover:text-orange-700 transition-colors">
-                            All-in-One Packs
-                          </span>
-                          <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-orange-700 bg-white/95 px-1.5 py-0.5 rounded border border-orange-200">
-                            Save 25%
-                          </span>
-                        </div>
-                        <p className="text-xs text-orange-900/80 truncate mt-0.5 font-medium">
-                          Pre-integrated turnkey suites
-                        </p>
-                      </div>
+                    <Link to="/pricing" className="flex flex-col justify-center rounded-lg p-4 bg-haldi/60 hover:bg-haldi transition-colors">
+                      <span className="text-sm font-semibold text-slate-900">All-in-one bundles</span>
+                      <span className="text-[13px] text-slate-600">Several platforms already connected, at one price.</span>
                     </Link>
                   </div>
-
-                  {/* Sleek Integrated Footer */}
-                  <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between px-1 text-xs text-slate-500">
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      <span className="text-slate-600 font-medium">
-                        Flat license · Zero per-user recurring fees
-                      </span>
-                    </div>
-                    <a
-                      href={`https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
-                        "Hi Numberwale Tech! I want to schedule a live demo walkthrough of your platforms."
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 transition-colors"
-                    >
-                      <span>Talk to Engineers ›</span>
-                    </a>
+                  <div className="flex items-center justify-between bg-paper px-6 py-3 text-sm">
+                    <span className="text-slate-500">Flat monthly price. No per-user fees.</span>
+                    <Link to="/services" className="btn-arrow inline-flex items-center gap-2 font-semibold text-slate-900 hover:text-leaf">
+                      Compare all platforms <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
-              )}
-            </div>
-
-            {/* Other Nav Items */}
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`text-sm font-medium transition-colors px-3 py-2 rounded-lg ${linkCls(isActive)}`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
-            <a
-              href="https://chat.wavesandwires.in"
-              target="_blank"
-              rel="noreferrer"
-              className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium text-sm transition-colors ${linkCls(false)}`}
-            >
-              <span>Live Console</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-
-            <a
-              href={`https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
-                "Hi Numberwale Tech team! I want to explore your software platforms for my business."
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors ${onDark ? "bg-white text-slate-900 hover:bg-orange-400" : "bg-slate-900 text-white hover:bg-orange-600"}`}
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>Chat on WhatsApp</span>
-            </a>
+              </div>
+            )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden w-10 h-10 rounded-xl border flex items-center justify-center transition-colors ${onDark ? "border-white/20 text-white hover:bg-white/10" : "border-slate-200 text-slate-800 hover:bg-slate-100"}`}
-            aria-label="Toggle menu"
+          {navLinks.map((l) => (
+            <Link key={l.path} to={l.path} className={linkCls(pathname === l.path)}>
+              {l.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap ml-auto lg:ml-0">
+          {/* Log in: pick your app, opens its own domain */}
+          <div
+            className="relative hidden lg:block"
+            onMouseEnter={() => setLoginOpen(true)}
+            onMouseLeave={() => setLoginOpen(false)}
+            onKeyDown={(e) => e.key === "Escape" && setLoginOpen(false)}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              aria-expanded={loginOpen}
+              aria-haspopup="true"
+              onClick={(e) => setLoginOpen((o) => (e.detail === 0 ? !o : true))}
+              className={`${linkCls(loginOpen)} inline-flex items-center gap-1.5 cursor-pointer`}
+            >
+              Log in <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${loginOpen ? "rotate-180" : ""}`} />
+            </button>
+            {loginOpen && (
+              <div className="absolute right-0 top-full pt-2 w-[340px] whitespace-normal">
+                <div className="rounded-xl bg-white shadow-[0_30px_70px_-20px_rgba(23,19,15,0.3)] ring-1 ring-black/5 overflow-hidden">
+                  <p className="px-5 pt-4 pb-2 text-sm text-slate-500">Log in to your app</p>
+                  <ul className="px-2 pb-2">
+                    {appLogins.map((a) => (
+                      <li key={a.id}>
+                        <a href={a.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-paper transition-colors">
+                          <ProductIcon id={a.id} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold text-ink">{a.name}</span>
+                            <span className="block text-xs text-slate-500 font-mono truncate">{loginHost(a.url)}</span>
+                          </span>
+                          <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-leaf" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-leaf hover:bg-[#095c42] text-white text-sm font-semibold transition-colors"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            Chat on WhatsApp
+          </a>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((o) => !o)}
+          className="lg:hidden w-10 h-10 rounded-lg ring-1 ring-black/10 flex items-center justify-center text-slate-800"
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-5 py-6 space-y-5 animate-in slide-in-from-top-2 duration-150 max-h-[85vh] overflow-y-auto">
-          {/* Services Section */}
-          <div className="space-y-2">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-[0.14em] block">
-              Platforms & Services
-            </span>
-            <div className="grid grid-cols-1">
-              {servicesData.map((s) => (
-                <Link
-                  key={s.id}
-                  to={`/services/${s.id}`}
-                  className="py-2.5 px-1 border-b border-stone-100 flex items-center justify-between text-slate-900 hover:text-orange-600"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border overflow-hidden ${getServiceBadgeStyle(s.id)}`}>
-                      {getServiceIcon(s.id)}
-                    </div>
-                    <span className="text-sm font-bold">{s.shortName}</span>
-                  </div>
-                  <span className="text-xs font-mono font-semibold text-slate-600">
-                    {s.plans[0]?.monthlyFee.split(" ")[0]}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Regular Links */}
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="block text-base font-semibold text-slate-800 hover:text-orange-600 py-1.5"
-              >
-                {link.name}
+      {mobileOpen && (
+        <div className="lg:hidden bg-paper px-4 sm:px-8 pt-4 pb-8 max-h-[85vh] overflow-y-auto">
+          <p className="text-sm font-semibold text-slate-400">Platforms</p>
+          <div className="mt-2">
+            {servicesData.map((s) => (
+              <Link key={s.id} to={`/services/${s.id}`} className="flex items-center gap-3 py-2">
+                <ProductIcon id={s.id} />
+                <span className="text-[15px] font-semibold text-slate-900">{s.shortName}</span>
               </Link>
             ))}
           </div>
-
-          {/* Mobile Actions */}
-          <div className="pt-4 border-t border-slate-100 space-y-2">
-            <a
-              href={`https://wa.me/${companyContact.whatsappNumber}`}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full py-3.5 rounded-full bg-slate-900 text-white font-semibold text-sm text-center block"
-            >
-              Contact on WhatsApp
-            </a>
-            <a
-              href="https://chat.wavesandwires.in"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full py-3 rounded-full border border-stone-300 text-slate-800 font-semibold text-sm text-center flex items-center justify-center gap-1.5"
-            >
-              <span>Launch Live Console</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+          <div className="mt-3 pt-3 border-t border-black/5">
+            {[{ name: "All platforms", path: "/services" }, ...navLinks].map((l) => (
+              <Link key={l.path} to={l.path} className="block py-2 text-base font-semibold text-slate-800">
+                {l.name}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 space-y-2">
+            <a href={waLink} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 py-3 rounded-lg bg-leaf text-white text-sm font-semibold">
+              <WhatsAppIcon className="w-4 h-4" /> Chat on WhatsApp
             </a>
           </div>
+          <p className="mt-6 text-sm font-semibold text-slate-400">Log in to your app</p>
+          <ul className="mt-2">
+            {appLogins.map((a) => (
+              <li key={a.id}>
+                <a href={a.url} target="_blank" rel="noreferrer" className="flex items-center gap-3 py-2">
+                  <ProductIcon id={a.id} />
+                  <span className="flex-1">
+                    <span className="block text-[15px] font-semibold text-ink">{a.name}</span>
+                    <span className="block text-xs font-mono text-slate-500">{loginHost(a.url)}</span>
+                  </span>
+                  <ExternalLink className="w-4 h-4 text-slate-400" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </header>

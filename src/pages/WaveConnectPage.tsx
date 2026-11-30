@@ -125,7 +125,7 @@ export const WaveConnectPage: React.FC = () => {
           badge: "Social Links"
         }
       ],
-      previewImg: "/showcase/waveconnect/06-settings-whatsapp-channels.png",
+      previewImg: "/showcase/waveconnect/06-settings-whatsapp-channels.webp",
       uiPath: "Settings → Inboxes → Meta Cloud API Inbound Webhooks"
     },
     {
@@ -160,7 +160,7 @@ export const WaveConnectPage: React.FC = () => {
           badge: "Clean Pipeline"
         }
       ],
-      previewImg: "/showcase/waveconnect/08-settings-automation-rules.png",
+      previewImg: "/showcase/waveconnect/08-settings-automation-rules.webp",
       uiPath: "Settings → Automation Rules → Event: Conversation Created → Action: Assign Team"
     },
     {
@@ -195,7 +195,7 @@ export const WaveConnectPage: React.FC = () => {
           badge: "10x Reply Speed"
         }
       ],
-      previewImg: "/showcase/waveconnect/01-active-ticket-thread.png",
+      previewImg: "/showcase/waveconnect/01-active-ticket-thread.webp",
       uiPath: "Conversations → Active Ticket → Reply vs Private Note"
     },
     {
@@ -230,7 +230,7 @@ export const WaveConnectPage: React.FC = () => {
           badge: "Save 57%"
         }
       ],
-      previewImg: "/showcase/waveconnect/03-reports-analytics-overview.png",
+      previewImg: "/showcase/waveconnect/03-reports-analytics-overview.webp",
       uiPath: "Left Sidebar → Broadcasts & Reports → Meta Billing Engine"
     }
   ];
@@ -242,7 +242,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Shared Multi-Agent Team Inbox",
       navPill: "01. Shared Inbox",
       location: "Left Sidebar → Conversations → All Chats / Unassigned",
-      screenshot: "/showcase/waveconnect/01-active-ticket-thread.png",
+      screenshot: "/showcase/waveconnect/01-active-ticket-thread.webp",
       badge: "Real Production Console",
       summary:
         "Where your entire team logs in daily. Staff sees all customer WhatsApp conversations across the company in one unified 3-pane workstation.",
@@ -264,7 +264,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Private Staff Notes & Internal Chat",
       navPill: "02. Private Notes",
       location: "Message Composer → Click 'Private Note' tab (Lock Icon)",
-      screenshot: "/showcase/waveconnect/01-active-ticket-thread.png",
+      screenshot: "/showcase/waveconnect/01-active-ticket-thread.webp",
       badge: "100% Confidential to Staff",
       summary:
         "Allows sales agents and managers to collaborate, approve custom discounts, and leave audit remarks inside customer tickets without the customer ever seeing them.",
@@ -286,7 +286,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Internal Team Groups & Office Rooms",
       navPill: "03. Team Groups",
       location: "Left Sidebar → Settings → Teams & Agents",
-      screenshot: "/showcase/waveconnect/07-settings-team-agents.png",
+      screenshot: "/showcase/waveconnect/07-settings-team-agents.webp",
       badge: "Built-In Department Triage",
       summary:
         "Built right into the sidebar so your sales and support agents don't have to switch back and forth between Slack, WhatsApp groups, or phone calls.",
@@ -308,7 +308,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Customer CRM & Contact Directory",
       navPill: "04. Contacts CRM",
       location: "Left Sidebar → Contacts → All Contacts / Active",
-      screenshot: "/showcase/waveconnect/02-contacts-crm-directory.png",
+      screenshot: "/showcase/waveconnect/02-contacts-crm-directory.webp",
       badge: "Sovereign Customer DB",
       summary:
         "A centralized, searchable contact directory of every customer and lead who has ever interacted with your official WhatsApp number.",
@@ -330,7 +330,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Reports, Heatmaps & Meta Billing Engine",
       navPill: "05. Reports & Billing",
       location: "Left Sidebar → Reports → Overview / Conversations / Agents",
-      screenshot: "/showcase/waveconnect/03-reports-analytics-overview.png",
+      screenshot: "/showcase/waveconnect/03-reports-analytics-overview.webp",
       badge: "Real Heatmaps & Billing Engine",
       summary:
         "High-definition operational visibility. Includes the official WaveConnect WhatsApp Meta Billing Engine with wholesale pricing pass-through and hourly traffic heatmaps.",
@@ -352,7 +352,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "WhatsApp Campaigns & Bulk Broadcasts",
       navPill: "06. Broadcasts",
       location: "Left Sidebar → Broadcasts / Campaigns → '+ New Campaign'",
-      screenshot: "/showcase/waveconnect/05-whatsapp-campaigns-broadcast.png",
+      screenshot: "/showcase/waveconnect/05-whatsapp-campaigns-broadcast.webp",
       badge: "0 Ban Risk Meta Cloud API",
       summary:
         "Run high-converting mass broadcasts to tens of thousands of opt-in customers with personalized variables ({{1}} = First Name) using official Meta WhatsApp templates.",
@@ -374,7 +374,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "WhatsApp Inboxes & Multi-Team Routing",
       navPill: "07. Inboxes & Channels",
       location: "Left Sidebar → Settings → Inboxes & Agents",
-      screenshot: "/showcase/waveconnect/06-settings-whatsapp-channels.png",
+      screenshot: "/showcase/waveconnect/06-settings-whatsapp-channels.webp",
       badge: "Omni-Channel Configuration",
       summary:
         "Where business owners manage official Meta WhatsApp numbers, website live chat widgets, and team staff permissions.",
@@ -396,7 +396,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "SLA Automation Rules & Workflow Triggers",
       navPill: "08. Automation Rules",
       location: "Left Sidebar → Settings → Automation",
-      screenshot: "/showcase/waveconnect/08-settings-automation-rules.png",
+      screenshot: "/showcase/waveconnect/08-settings-automation-rules.webp",
       badge: "Automated Lead Actions",
       summary:
         "Set powerful if-this-then-that automation rules that run on every incoming WhatsApp message with sub-400ms speed.",
@@ -418,7 +418,7 @@ export const WaveConnectPage: React.FC = () => {
       title: "Canned Responses & Instant '/' Shortcuts",
       navPill: "09. Canned Shortcuts",
       location: "Left Sidebar → Settings → Canned Responses & Macros",
-      screenshot: "/showcase/waveconnect/09-settings-canned-responses.png",
+      screenshot: "/showcase/waveconnect/09-settings-canned-responses.webp",
       badge: "Instant 10x Velocity",
       summary:
         "Eliminate repetitive typing. Agents type '/' followed by a keyword to drop entire formatted pricing lists, bank UPI details, and PDF links in 1 millisecond.",
@@ -631,7 +631,7 @@ export const WaveConnectPage: React.FC = () => {
           {/* Eyebrow Pill with Official WaveConnect Logo */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/95 backdrop-blur-md border border-orange-200/90 text-xs font-semibold text-slate-800">
             <img
-              src="/brand/waveconnect-logo.png"
+              src="/brand/waveconnect-logo.webp"
               alt="WaveConnect"
               className="w-5 h-5 object-contain rounded-xs"
             />
@@ -1040,7 +1040,7 @@ export const WaveConnectPage: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                       <div className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded border border-slate-200/80 ml-2 ">
                         <img
-                          src="/brand/waveconnect-logo.png"
+                          src="/brand/waveconnect-logo.webp"
                           alt="WaveConnect"
                           className="w-3.5 h-3.5 object-contain"
                         />

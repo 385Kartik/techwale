@@ -8,7 +8,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
       href={companyContact.socials.whatsapp}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs shadow-[0_10px_30px_rgba(5,150,105,0.35)] transition-all duration-300 hover:scale-105"
+      className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs shadow-[var(--shadow-lift)] transition-[color,background-color,box-shadow,opacity] duration-300"
       aria-label="Direct WhatsApp Chat"
     >
       <WhatsAppIcon className="w-4 h-4" />

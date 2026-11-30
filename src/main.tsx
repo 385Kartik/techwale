@@ -1,10 +1,22 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
+import { preloadRoute } from './routes'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 )
+
+if (root.hasChildNodes()) {
+  // Prerendered page: load this route's code first, then attach to the existing HTML.
+  preloadRoute(window.location.pathname).finally(() => hydrateRoot(root, app))
+} else {
+  createRoot(root).render(app)
+}

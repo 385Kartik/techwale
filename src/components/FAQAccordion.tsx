@@ -68,9 +68,7 @@ export const FAQAccordion: React.FC<{ items?: FAQItem[] }> = ({ items }) => {
               <span className="text-base sm:text-lg font-semibold text-slate-900">{faq.question}</span>
               <ChevronDown className={`w-5 h-5 shrink-0 text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-slate-900" : ""}`} />
             </button>
-            {isOpen && (
-              <p className="pb-6 pr-12 text-slate-500 leading-relaxed">{faq.answer}</p>
-            )}
+            <p hidden={!isOpen} className="pb-6 pr-12 text-slate-500 leading-relaxed">{faq.answer}</p>
           </div>
         );
       })}

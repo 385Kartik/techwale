@@ -2,7 +2,19 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: var(--font-display);
+
+  /* Dukaan palette: paper, ink, haldi, leaf (WhatsApp green), chili (brand orange) */
+  --color-paper: #fbf6ec;
+  --color-paper-2: #f3e9d6;
+  --color-ink: #17130f;
+  --color-haldi: #ffc93c;
+  --color-leaf: #0b6e4f;
+  --color-leaf-bright: #25d366;
+  --color-chili: #f2551d;
+  --color-chili-ink: #b8410e;
+  --color-bubble: #d9fdd3;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
@@ -31,8 +43,8 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #fbf6ec;
+    color: #17130f;
     font-family: var(--font-sans);
     /* keep the native scrollbar off; FloatingScrollbar replaces it */
     scrollbar-width: none;
@@ -40,8 +52,8 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #fbf6ec;
+    color: #17130f;
     overflow-x: hidden;
     min-height: 100vh;
     line-height: 1.6;
@@ -60,6 +72,8 @@
 
   h1, h2, h3 {
     text-wrap: balance;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
   }
 
   p {
@@ -67,13 +81,13 @@
   }
 
   ::selection {
-    background: #ea580c;
-    color: #fff;
+    background: #ffc93c;
+    color: #17130f;
   }
 
   /* Consistent, visible keyboard focus */
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid #ea580c;
+    outline: 2px solid #0b6e4f;
     outline-offset: 2px;
     border-radius: 0.5rem;
   }
@@ -137,7 +151,44 @@
 .animate-fluid-4 { animation: fluidBlob 28s ease-in-out infinite reverse; }
 
 /* ─── Premium primitives ─── */
-.font-display-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.font-display-serif, .mark {
+  /* haldi highlighter stroke behind the word: the site's signature */
+  font-family: inherit; font-style: normal; font-size: inherit !important;
+  color: inherit !important;
+  background-image: linear-gradient(104deg, transparent 0.4em, #ffc93c 0.45em, #ffc93c calc(100% - 0.3em), transparent calc(100% - 0.25em));
+  background-size: 100% 0.42em; background-repeat: no-repeat; background-position: 0 88%;
+  padding: 0 0.12em; margin: 0 -0.06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.on-color .font-display-serif, .on-color .mark { background-image: linear-gradient(104deg, transparent 0.4em, rgba(255,255,255,0.28) 0.45em, rgba(255,255,255,0.28) calc(100% - 0.3em), transparent calc(100% - 0.25em)); }
+
+/* ─── Dukaan pieces ─── */
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
+
+/* receipt: torn zigzag bottom edge */
+.receipt { position: relative; background: #fffdf8; filter: drop-shadow(0 18px 28px rgba(80, 52, 14, 0.12)); }
+.receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px;
+  background:
+    linear-gradient(135deg, #fffdf8 33%, transparent 33%) 0 0 / 14px 12px repeat-x,
+    linear-gradient(225deg, #fffdf8 33%, transparent 33%) 0 0 / 14px 12px repeat-x;
+}
+.leader { flex: 1; min-width: 12px; border-bottom: 2px dotted #cbbd9f; transform: translateY(-5px); }
+.stamp {
+  display: inline-block; padding: 4px 10px; border: 2px solid currentColor; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  transform: rotate(-7deg); mix-blend-mode: multiply;
+}
+
+/* WhatsApp chat wallpaper */
+.wa-wall {
+  background-color: #efe7dc;
+  background-image: radial-gradient(rgba(23, 19, 15, 0.06) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* outlined giant numbers */
+.num-outline { -webkit-text-fill-color: transparent; -webkit-text-stroke: 2px currentColor; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -145,19 +196,13 @@
 
 
 /* ─── Delight layer ─── */
-@keyframes aurora-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(60px,30px,0) scale(1.12); } }
-@keyframes aurora-b { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-70px,40px,0) scale(1.08); } }
-@keyframes aurora-c { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(30px,-40px,0) scale(1.15); } }
-.aurora-a { animation: aurora-a 18s ease-in-out infinite; }
-.aurora-b { animation: aurora-b 22s ease-in-out infinite; }
-.aurora-c { animation: aurora-c 26s ease-in-out infinite; }
 
 @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .float-slow { animation: float-y 6s ease-in-out infinite; }
 .float-slower { animation: float-y 8s ease-in-out -2s infinite; }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
 
@@ -183,7 +228,7 @@
 .btn-arrow:hover svg:last-child { transform: translateX(4px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-a, .aurora-b, .aurora-c, .float-slow, .float-slower, .marquee-track, .text-shimmer { animation: none; }
+  .float-slow, .float-slower, .marquee-track, .text-shimmer { animation: none; }
 }
 
 /* chat demo */
@@ -192,3 +237,8 @@
 @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
 .typing-dot { width: 6px; height: 6px; border-radius: 9999px; background: #94a3b8; animation: typing 1s infinite; }
 @media (prefers-reduced-motion: reduce) { .chat-pop, .typing-dot { animation: none; } }
+
+/* first chat option gently invites a tap until the visitor picks one */
+@keyframes nudge { 0%, 70%, 100% { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 0 rgba(11,110,79,0); } 82% { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 6px rgba(11,110,79,.2); } }
+.nudge { animation: chat-pop .35s cubic-bezier(.16,1,.3,1) both, nudge 2.6s ease-out 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }

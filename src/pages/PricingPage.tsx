@@ -5,8 +5,10 @@ import { bundledPackages } from "@/data/pricing";
 import { servicesData } from "@/data/services";
 import { plainCopy, defaultCopy } from "@/data/plainCopy";
 import { companyContact } from "@/data/company";
-import { FluidGradientBackground } from "@/components/FluidGradientBackground";
+import { PageHero } from "@/components/PageHero";
+import { Receipt } from "@/components/Receipt";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { pricingFaqs } from "@/data/faqs";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
@@ -25,101 +27,46 @@ const comparisonRows = [
   { feature: "Support on WhatsApp", starter: "Standard", dealer: "Priority", enterprise: "Dedicated senior engineer" },
 ];
 
-const faqs = [
-  {
-    question: "Are there any hidden per-seat or per-agent fees?",
-    answer:
-      "No. Many tools charge ₹1,500 to ₹3,000 per user every month. TechWale plans are a flat monthly price, so you can add your whole team on supported plans at no extra per-seat cost.",
-  },
-  {
-    question: "Who pays for official WhatsApp conversation charges?",
-    answer:
-      "Meta charges a small fee per conversation for the official WhatsApp Business API. You pay it directly to Meta with no markup from us. Tools that link phones by QR code, like TeamWA and our vendor bots, have no per-message charges.",
-  },
-  {
-    question: "Can I try VendorFlow or WaveConnect before paying?",
-    answer:
-      "Yes. We offer a 7-day risk-free trial for VendorFlow and WaveConnect, so you can see automatic stock updates and shared chat routing for yourself.",
-  },
-  {
-    question: "How fast will we be live?",
-    answer: "Usually within 24 to 48 hours from the day you confirm your order.",
-  },
-  {
-    question: "Is there a discount for paying yearly?",
-    answer:
-      "Yes. Every annual plan comes with 2 months free. You pay for 10 months and get 12 months of hosting and maintenance.",
-  },
-];
-
 export const PricingPage: React.FC = () => {
   return (
-    <div className="w-full bg-white text-slate-900">
-      {/* ═══════ HERO ═══════ */}
-      <section className="relative -mt-[68px] sm:-mt-[72px] bg-[#fff6ea] overflow-hidden">
-        <FluidGradientBackground />
-        <div className="relative max-w-[900px] mx-auto px-4 sm:px-8 pt-36 sm:pt-44 pb-16 sm:pb-20 text-center">
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.05]">
-            Simple, flat pricing. <span className="font-display-serif text-[1.08em] text-orange-600">No surprises.</span>
-          </h1>
-          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            One monthly price per plan, however many people use it. Pick a ready-made bundle, or choose just the platforms you need.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
-            <a href="#bundles" className="text-slate-900 underline underline-offset-4 decoration-stone-300 hover:decoration-orange-500">Bundles</a>
-            <a href="#platforms" className="text-slate-900 underline underline-offset-4 decoration-stone-300 hover:decoration-orange-500">Individual platforms</a>
-            <a href="#faq" className="text-slate-900 underline underline-offset-4 decoration-stone-300 hover:decoration-orange-500">FAQ</a>
-          </div>
+    <div className="w-full bg-paper text-ink">
+      <PageHero
+        title="Simple, flat pricing."
+        accent="No surprises"
+        sub="One monthly price per plan, however many people use it. Pick a ready-made bundle, or choose just the platforms you need."
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
+          {[["#bundles", "Bundles"], ["#platforms", "Single platforms"], ["#faq", "Questions"]].map(([href, label]) => (
+            <a key={href} href={href} className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">{label}</a>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       {/* ═══════ BUNDLES ═══════ */}
-      <section id="bundles" className="px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
+      <section id="bundles" className="bg-paper-2 px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">All-in-one bundles</h2>
-              <p className="mt-4 text-lg text-slate-500">Several platforms already connected, set up for you in 24–48 hours.</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">All-in-one bundles</h2>
+              <p className="mt-4 text-lg text-slate-500">Several platforms already connected, set up for you in 24–48 hours</p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-            {bundledPackages.map((pack, i) => (
-              <Reveal key={pack.id} delay={i * 70} className="min-w-0">
-                <div className={`h-full flex flex-col rounded-2xl p-8 ${pack.popular ? "bg-orange-50/70 shadow-[0_20px_50px_-25px_rgba(234,88,12,0.35)]" : "bg-white ring-1 ring-black/5"}`}>
-                  <span className={`text-sm font-semibold ${pack.popular ? "text-orange-600" : "text-slate-500"}`}>{pack.badge}</span>
-                  <h3 className="mt-1 text-xl font-semibold tracking-tight">{pack.name}</h3>
-                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">{pack.tagline}</p>
-
-                  <div className="mt-6 flex items-baseline gap-1.5">
-                    <span className="text-4xl font-semibold tracking-tight">{pack.monthlyFee.split(" ")[0]}</span>
-                    <span className="text-sm text-slate-400">/ month</span>
-                  </div>
-                  <div className="mt-1 text-xs text-slate-500">One-time setup {pack.setupFee}</div>
-                  {pack.annualSavingsNote && <div className="mt-2 text-xs font-medium text-orange-600">{pack.annualSavingsNote}</div>}
-
-                  <ul className="mt-6 pt-6 border-t border-black/5 space-y-3 flex-1">
-                    {pack.includedServices.map((m) => (
-                      <li key={m.serviceName} className="flex gap-2.5 text-sm">
-                        <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" strokeWidth={2.5} />
-                        <span className="text-slate-700">
-                          <span className="font-medium">{m.serviceName}</span>
-                          <span className="text-slate-400"> · {m.tier}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={waLink(`Hi TechWale! I want to deploy the "${pack.name}" (${pack.setupFee} setup, ${pack.monthlyFee}). Please proceed.`)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`btn-arrow mt-8 inline-flex items-center justify-center gap-2 py-3.5 rounded-lg text-sm font-semibold text-white transition-colors ${pack.popular ? "bg-orange-600 hover:bg-orange-700" : "bg-slate-900 hover:bg-orange-600"}`}
-                  >
-                    {pack.ctaText} <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </Reveal>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-stretch">
+            {bundledPackages.map((p, i) => (
+              <Receipt
+                key={p.id}
+                no={101 + i}
+                badge={p.badge}
+                name={p.name}
+                items={p.includedServices.map((m) => ({ label: m.serviceName, note: m.tier }))}
+                setupFee={p.setupFee}
+                monthlyFee={p.monthlyFee}
+                savings={p.annualSavingsNote}
+                href={waLink(`Hi TechWale! I want to deploy the "${p.name}" (${p.setupFee} setup, ${p.monthlyFee}). Please proceed.`)}
+                cta={p.ctaText}
+                popular={p.popular}
+              />
             ))}
           </div>
 
@@ -129,20 +76,20 @@ export const PricingPage: React.FC = () => {
             <div className="mt-6 overflow-x-auto rounded-xl ring-1 ring-black/5">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
-                  <tr className="bg-stone-50 text-slate-500">
-                    <th className="py-3.5 px-5 font-semibold">What you get</th>
-                    <th className="py-3.5 px-5 font-semibold">Starter</th>
-                    <th className="py-3.5 px-5 font-semibold text-orange-600">Trader</th>
-                    <th className="py-3.5 px-5 font-semibold">Power Suite</th>
+                  <tr className="bg-paper-2 text-slate-500">
+                    <th className="py-3 px-5 font-semibold">What you get</th>
+                    <th className="py-3 px-5 font-semibold">Starter</th>
+                    <th className="py-3 px-5 font-semibold text-chili-ink">Trader</th>
+                    <th className="py-3 px-5 font-semibold">Power Suite</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/5">
                   {comparisonRows.map((r) => (
                     <tr key={r.feature}>
-                      <td className="py-3.5 px-5 font-medium text-slate-900">{r.feature}</td>
-                      <td className="py-3.5 px-5 text-slate-600">{r.starter}</td>
-                      <td className="py-3.5 px-5 text-slate-900 bg-orange-50/50">{r.dealer}</td>
-                      <td className="py-3.5 px-5 text-slate-600">{r.enterprise}</td>
+                      <td className="py-3 px-5 font-medium text-slate-900">{r.feature}</td>
+                      <td className="py-3 px-5 text-slate-600">{r.starter}</td>
+                      <td className="py-3 px-5 text-slate-900 bg-orange-50/50">{r.dealer}</td>
+                      <td className="py-3 px-5 text-slate-600">{r.enterprise}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -153,11 +100,11 @@ export const PricingPage: React.FC = () => {
       </section>
 
       {/* ═══════ INDIVIDUAL PLATFORMS, ONE AFTER ANOTHER ═══════ */}
-      <section id="platforms" className="bg-[#fff6ea] px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
+      <section id="platforms" className="px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">Or choose one platform</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Or choose one platform</h2>
               <p className="mt-4 text-lg text-slate-600">Start with just what you need. You can add more later.</p>
             </div>
           </Reveal>
@@ -176,7 +123,7 @@ export const PricingPage: React.FC = () => {
                       </div>
                       <Link
                         to={`/services/${s.id}`}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 hover:text-orange-600 transition-colors shrink-0"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 hover:text-chili-ink transition-colors shrink-0"
                       >
                         See how it works <ArrowUpRight className="w-4 h-4" />
                       </Link>
@@ -186,18 +133,18 @@ export const PricingPage: React.FC = () => {
                       {s.plans.map((plan) => (
                         <div
                           key={plan.name}
-                          className={`flex flex-col rounded-xl p-6 ${plan.recommended ? "bg-orange-50/70" : "bg-stone-50"}`}
+                          className={`flex flex-col rounded-xl p-6 ${plan.recommended ? "bg-haldi/40" : "bg-paper-2"}`}
                         >
-                          {plan.recommended && <span className="text-xs font-semibold text-orange-600 mb-1">Most popular</span>}
+                          {plan.recommended && <span className="text-xs font-semibold text-chili-ink mb-1">Most popular</span>}
                           <h4 className="text-lg font-semibold">{plan.name}</h4>
-                          <div className="mt-3 flex items-baseline gap-1.5">
+                          <div className="mt-3 flex items-baseline gap-2">
                             <span className="text-3xl font-semibold tracking-tight">{plan.monthlyFee.split(" ")[0]}</span>
                             <span className="text-sm text-slate-400">{plan.monthlyFee.includes("/") ? plan.monthlyFee.slice(plan.monthlyFee.indexOf("/")) : ""}</span>
                           </div>
                           <div className="mt-1 text-xs text-slate-500">One-time setup {plan.setupFee}</div>
-                          <ul className="mt-5 space-y-2.5 flex-1">
+                          <ul className="mt-5 space-y-3 flex-1">
                             {plan.features.map((f) => (
-                              <li key={f} className="flex gap-2.5 text-sm text-slate-700">
+                              <li key={f} className="flex gap-3 text-sm text-slate-700">
                                 <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" strokeWidth={2.5} />
                                 <span>{f}</span>
                               </li>
@@ -207,7 +154,7 @@ export const PricingPage: React.FC = () => {
                             href={waLink(`Hi TechWale! I want to start ${s.shortName} on the ${plan.name} plan (setup ${plan.setupFee}, ${plan.monthlyFee}).`)}
                             target="_blank"
                             rel="noreferrer"
-                            className={`btn-arrow mt-6 inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-orange-600 hover:bg-orange-700" : "bg-slate-900 hover:bg-orange-600"}`}
+                            className={`btn-arrow mt-6 inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-leaf hover:bg-[#095c42]" : "bg-ink hover:bg-leaf"}`}
                           >
                             Choose {plan.name} <ArrowRight className="w-4 h-4" />
                           </a>
@@ -225,23 +172,23 @@ export const PricingPage: React.FC = () => {
       {/* ═══════ FAQ ═══════ */}
       <section id="faq" className="px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
         <div className="max-w-[860px] mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] text-center">Frequently asked questions</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1] text-center">Frequently asked questions</h2>
           <div className="mt-10">
-            <FAQAccordion items={faqs} />
+            <FAQAccordion items={pricingFaqs} />
           </div>
         </div>
       </section>
 
       {/* ═══════ CTA ═══════ */}
       <section className="px-4 sm:px-8 pb-24">
-        <div className="max-w-[1200px] mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white px-6 sm:px-16 py-14 sm:py-20 text-center">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1] max-w-2xl mx-auto">Not sure which plan fits?</h2>
+        <div className="max-w-[1200px] mx-auto rounded-2xl bg-leaf text-white px-6 sm:px-16 py-14 sm:py-20 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1] max-w-2xl mx-auto">Not sure which plan fits?</h2>
           <p className="mt-4 text-lg text-white/85 max-w-xl mx-auto">Tell us about your team and we will suggest the right setup, free of charge.</p>
           <a
             href={waLink("Hi TechWale! Can you help me choose the right plan?")}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-emerald-700 text-sm font-semibold hover:bg-emerald-50 transition-colors"
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-leaf text-sm font-semibold hover:bg-bubble transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" /> Chat on WhatsApp
           </a>

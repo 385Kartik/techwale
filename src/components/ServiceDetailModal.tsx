@@ -48,7 +48,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
   };
 
   const whatsappInquiryUrl = `https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
-    `Hi Numberwale Tech team! I am interested in testing/onboarding "${service.title}". Please share details and setup availability.`
+    `Hi TechWale team! I am interested in testing/onboarding "${service.title}". Please share details and setup availability.`
   )}`;
 
   return (
@@ -301,7 +301,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
 
                     <a
                       href={`https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
-                        `Hi Numberwale Tech! I want to deploy "${service.shortName} - ${plan.name} Plan". Setup: ${plan.setupFee}, Monthly: ${plan.monthlyFee}. Please proceed.`
+                        `Hi TechWale! I want to deploy "${service.shortName} - ${plan.name} Plan". Setup: ${plan.setupFee}, Monthly: ${plan.monthlyFee}. Please proceed.`
                       )}`}
                       target="_blank"
                       rel="noreferrer"
@@ -357,7 +357,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
                   <span className="text-sm font-bold tracking-tight">Direct External Access & API Endpoints</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Every Numberwale Tech service exposes REST webhooks or direct browser interfaces. You can integrate this service seamlessly into your existing CRM, database, or WhatsApp bot channels.
+                  Every TechWale service exposes REST webhooks or direct browser interfaces. You can integrate this service seamlessly into your existing CRM, database, or WhatsApp bot channels.
                 </p>
                 <div className="pt-2 flex items-center gap-3">
                   <a
@@ -380,7 +380,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
 
         {/* Modal Footer */}
         <div className="p-4 sm:px-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span className="font-mono">Numberwale Tech · Sovereign SaaS Suite</span>
+          <span className="font-mono">TechWale · Sovereign SaaS Suite</span>
           <button
             onClick={onClose}
             className="text-slate-900 hover:text-orange-600 hover:underline font-semibold cursor-pointer"

@@ -1,12 +1,3 @@
-export interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  project: string;
-  text: string;
-  avatarLetter: string;
-}
-
 export interface Metric {
   value: string;
   label: string;
@@ -14,50 +5,10 @@ export interface Metric {
 }
 
 export const companyMetrics: Metric[] = [
-  { value: "6+", label: "Proprietary Platforms", description: "Production-tested SaaS, WhatsApp monitoring engines & ERP systems." },
-  { value: "2.4M+", label: "Records Processed", description: "High-throughput inventory, number catalogs & financial transactions." },
-  { value: "100%", label: "Multi-Tenant Ready", description: "Zero per-seat license taxes. Onboard entire teams at flat monthly rates." },
-  { value: "99.9%", label: "Engine Uptime", description: "Resilient Baileys sessions, Docker orchestration & automated reconnections." },
-  { value: "24/7", label: "Automated Workflows", description: "Autonomous WhatsApp bots handling vendor stock updates and customer sales." }
-];
-
-export const clientLogos = [
-  "NUMBERWALE",
-  "WAVES & WIRES",
-  "WHEATFLOW",
-  "KNISH",
-  "VIBETIX",
-  "NAVRANG TELECOM",
-  "SHREE GOPAL AGENCY",
-  "EZTRIP",
-  "PRINT-IT"
-];
-
-export const testimonials: Testimonial[] = [
-  {
-    name: "Numberwale Operations",
-    role: "Founding Partner",
-    company: "Numberwale.com",
-    project: "Full B2B VIP Number Commerce & Bot Ecosystem",
-    text: "Numberwale Tech's automated WhatsApp vendor bot and custom ERP transformed our business. Vendors upload thousands of numbers directly in WhatsApp groups, and our inventory updates in real time with zero human lag.",
-    avatarLetter: "N"
-  },
-  {
-    name: "Yogesh Kalathiya",
-    role: "Director",
-    company: "Wheatflow B2B",
-    project: "High-Throughput Distribution System",
-    text: "Working with the Numberwale Tech engineering team has been seamless. They built our high-concurrency inventory platform handling over 2.4 million rows with zero UI freezing and instant search.",
-    avatarLetter: "Y"
-  },
-  {
-    name: "Amit Patel",
-    role: "Managing Director",
-    company: "Waves & Wires Telecom",
-    project: "WaveConnect Multi-Agent Team Inbox",
-    text: "WaveConnect replaced our fragmented team chat tools. Our entire sales team now operates from one unified inbox with internal collision notes and automated lead webhooks.",
-    avatarLetter: "A"
-  }
+  { value: "7", label: "Ready platforms", description: "Team inbox, sales monitoring, vendor bot, CRM, online store, AI bot and Chrome extension." },
+  { value: "48h", label: "Setup time", description: "Bundles go live in 24–48 hours with a dedicated onboarding engineer." },
+  { value: "₹0", label: "Per-user fees", description: "Add your whole team at one flat monthly price." },
+  { value: "2", label: "Months free", description: "Pay yearly and get two months at no extra cost." }
 ];
 
 export const corePhilosophy = [

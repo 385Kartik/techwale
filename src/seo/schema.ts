@@ -1,0 +1,150 @@
+/**
+ * JSON-LD structured data. Imported only by the prerender step, so it adds nothing to the browser bundle.
+ * Only facts that are visible on the site are published here (no ratings or reviews).
+ */
+import { servicesData } from "@/data/services";
+import { serviceDetailsExtras } from "@/data/serviceDetailsExtras";
+import { plainCopy, plainFeatures } from "@/data/plainCopy";
+import { bundledPackages } from "@/data/pricing";
+import { companyContact } from "@/data/company";
+import { homeFaqs, pricingFaqs } from "@/data/faqs";
+import { getSeo, SITE_NAME, SITE_URL } from "./meta";
+
+type Node = Record<string, unknown>;
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const url = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
+const rupees = (fee: string) => fee.split("/")[0].replace(/[^\d]/g, "");
+
+const organization: Node = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/brand/techwale-logo.png`,
+  slogan: companyContact.tagline,
+  email: companyContact.email,
+  telephone: companyContact.phonePrimary,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  areaServed: { "@type": "Country", name: "India" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: companyContact.phonePrimary,
+    email: companyContact.email,
+    areaServed: "IN",
+    availableLanguage: ["en", "hi"],
+  },
+};
+
+const website: Node = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: SITE_NAME,
+  inLanguage: "en-IN",
+  publisher: { "@id": ORG_ID },
+};
+
+const faqPage = (items: { question: string; answer: string }[]): Node => ({
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+});
+
+const serviceList = (): Node => ({
+  "@type": "ItemList",
+  itemListElement: servicesData.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: s.shortName,
+    url: url(`/services/${s.id}`),
+  })),
+});
+
+const breadcrumbs = (path: string, name: string): Node => {
+  const trail: [string, string][] = [["Home", "/"]];
+  if (path.startsWith("/services/")) trail.push(["Platforms", "/services"]);
+  trail.push([name, path]);
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: url(p) })),
+  };
+};
+
+const offer = (name: string, monthlyFee: string, setupFee: string, page: string): Node => ({
+  "@type": "Offer",
+  name,
+  price: rupees(monthlyFee),
+  priceCurrency: "INR",
+  description: `${monthlyFee}, one-time setup ${setupFee}`,
+  url: url(page),
+});
+
+export const getSchema = (pathname: string): Node | null => {
+  const seo = getSeo(pathname);
+  if (seo.noindex) return null;
+  const { path } = seo;
+
+  const graph: Node[] = [
+    organization,
+    website,
+    {
+      "@type": path === "/contact" ? "ContactPage" : path === "/about" ? "AboutPage" : "WebPage",
+      "@id": `${url(path)}#webpage`,
+      url: url(path),
+      name: seo.title,
+      description: seo.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": ORG_ID },
+      primaryImageOfPage: seo.image,
+    },
+  ];
+
+  const service = servicesData.find((s) => path === `/services/${s.id}`);
+
+  if (path === "/") {
+    graph.push(serviceList(), faqPage(homeFaqs));
+  } else {
+    graph.push(breadcrumbs(path, service?.shortName ?? seo.title.split(/[|:]/)[0].trim()));
+  }
+
+  if (path === "/services") graph.push(serviceList());
+
+  if (path === "/pricing") {
+    graph.push(faqPage(pricingFaqs), {
+      "@type": "OfferCatalog",
+      name: "TechWale bundles",
+      itemListElement: bundledPackages.map((p) => offer(p.name, p.monthlyFee, p.setupFee, "/pricing")),
+    });
+  }
+
+  if (service) {
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": `${url(path)}#software`,
+      name: service.shortName,
+      description: plainCopy[service.id]?.sub ?? service.description,
+      url: url(path),
+      image: `${SITE_URL}${service.image}`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: service.id === "browser-extension" ? "Chrome" : "Web",
+      featureList: plainFeatures[service.id]?.map((f) => f.title),
+      offers: service.plans.map((p) => offer(`${service.shortName} ${p.name}`, p.monthlyFee, p.setupFee, path)),
+      publisher: { "@id": ORG_ID },
+    });
+    const faqs = serviceDetailsExtras[service.id]?.faqs;
+    if (faqs?.length) graph.push(faqPage(faqs.map((f) => ({ question: f.q, answer: f.a }))));
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+};

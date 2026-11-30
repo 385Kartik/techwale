@@ -459,7 +459,7 @@ async function handleVendorSold(productNumber, vendorId) {
     keyBenefits: [
       { stat: "100% Legal", label: "Sequential GST", desc: "Gapless invoice number sequences compliant with Indian tax regulations" },
       { stat: "Sub-50ms", label: "TDS Accuracy", desc: "Automated tax withholding calculations matching Indian banking standards" },
-      { stat: "2.4M Rows", label: "Database Scale", desc: "MongoDB architecture handling millions of inventory items & orders smoothly" },
+      { stat: "100%", label: "Your Data", desc: "Inventory, orders and ledgers stay in your own database" },
       { stat: "Zero Leak", label: "Role-Based RBAC", desc: "Protects supplier profit margins and financial records from unauthorized staff" }
     ],
     useCases: [

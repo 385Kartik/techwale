@@ -3,52 +3,52 @@ export interface PlainCopy {
   headline: string;
   sub: string;
   short: string;
-  /** tailwind classes, kept in one place so every page uses the same colour per product */
+  /** tailwind classes: surfaces and actions are shared; only the icon (ring) carries the product colour */
   accent: { soft: string; solid: string; text: string; ring: string };
 }
 
 export const plainCopy: Record<string, PlainCopy> = {
   waveconnect: {
-    headline: "One WhatsApp number. Your whole team replying together.",
+    headline: "One WhatsApp number. Your whole team replying together",
     sub: "Stop passing one phone around. Your sales and support team answer customers from their own computers, all on your official WhatsApp number.",
     short: "A shared WhatsApp inbox for your whole team, on one official number.",
-    accent: { soft: "bg-emerald-50", solid: "bg-emerald-600 hover:bg-emerald-700", text: "text-emerald-700", ring: "bg-emerald-100 text-emerald-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-emerald-100 text-emerald-700" },
   },
   teamwa: {
-    headline: "See every sales chat and call in one place.",
+    headline: "See every sales chat and call in one place",
     sub: "Link your team's office phones with a quick QR scan and watch conversations live. Nothing gets deleted and nothing goes off the record.",
     short: "Watch every employee WhatsApp chat and call from one screen.",
-    accent: { soft: "bg-orange-50", solid: "bg-orange-600 hover:bg-orange-700", text: "text-orange-700", ring: "bg-orange-100 text-orange-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-orange-100 text-orange-700" },
   },
   vendorflow: {
-    headline: "Vendors send stock on WhatsApp. Your catalog updates itself.",
+    headline: "Vendors send stock on WhatsApp. Your catalog updates itself",
     sub: "Vendors post stock lists or Excel sheets in WhatsApp. VendorFlow reads them, updates your database and marks items sold the moment a vendor says so.",
     short: "Vendor stock updates straight from WhatsApp, with no data entry.",
-    accent: { soft: "bg-amber-50", solid: "bg-amber-600 hover:bg-amber-700", text: "text-amber-700", ring: "bg-amber-100 text-amber-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-amber-100 text-amber-700" },
   },
   "crm-erp": {
-    headline: "Leads, GST invoices and payments, all in one place.",
+    headline: "Leads, GST invoices and payments, all in one place",
     sub: "Replace scattered spreadsheets with one dashboard that tracks your leads, issues GST invoices and keeps your accounts clean.",
     short: "Leads, GST invoicing and ledgers in a single dashboard.",
-    accent: { soft: "bg-sky-50", solid: "bg-sky-600 hover:bg-sky-700", text: "text-sky-700", ring: "bg-sky-100 text-sky-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-sky-100 text-sky-700" },
   },
   storefront: {
-    headline: "A fast online store your customers enjoy using.",
+    headline: "A fast online store your customers enjoy using",
     sub: "Search thousands of products instantly, pay with UPI or card, and get order updates on WhatsApp.",
     short: "A quick online store with instant search and easy checkout.",
-    accent: { soft: "bg-violet-50", solid: "bg-violet-600 hover:bg-violet-700", text: "text-violet-700", ring: "bg-violet-100 text-violet-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-violet-100 text-violet-700" },
   },
   "ai-customer-bot": {
-    headline: "A WhatsApp assistant that answers customers 24/7.",
+    headline: "A WhatsApp assistant that answers customers 24/7",
     sub: "It replies to common questions, suggests products with real prices and hands serious buyers to your team, even at 3 AM.",
     short: "An AI assistant that replies to customers on WhatsApp around the clock.",
-    accent: { soft: "bg-rose-50", solid: "bg-rose-600 hover:bg-rose-700", text: "text-rose-700", ring: "bg-rose-100 text-rose-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-rose-100 text-rose-700" },
   },
   "browser-extension": {
-    headline: "Compare competitor prices with one click.",
+    headline: "Compare competitor prices with one click",
     sub: "A Chrome extension that checks prices on Amazon, Flipkart and Croma and fills repetitive forms for your team.",
     short: "Check prices across marketplaces and automate repetitive web work.",
-    accent: { soft: "bg-cyan-50", solid: "bg-cyan-600 hover:bg-cyan-700", text: "text-cyan-700", ring: "bg-cyan-100 text-cyan-700" },
+    accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-cyan-100 text-cyan-700" },
   },
 };
 

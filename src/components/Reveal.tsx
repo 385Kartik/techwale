@@ -1,24 +1,27 @@
 import React, { useEffect, useRef, useState } from "react";
 
-/** Fades/slides children in once they scroll into view. Falls back to visible without IntersectionObserver. */
+/**
+ * Fades/slides children in as they scroll into view.
+ * Content is visible by default (good for search engines, first paint and no-JS);
+ * only blocks that start below the screen are hidden, after the page is interactive.
+ */
 export const Reveal: React.FC<{
   children: React.ReactNode;
   className?: string;
   delay?: number;
 }> = ({ children, className = "", delay = 0 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"static" | "hidden" | "shown">("static");
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setState("hidden");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setState("shown");
           io.disconnect();
         }
       },
@@ -31,8 +34,8 @@ export const Reveal: React.FC<{
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`${state === "static" ? "" : "reveal"} ${state === "shown" ? "is-visible" : ""} ${className}`}
+      style={delay && state !== "static" ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </div>
