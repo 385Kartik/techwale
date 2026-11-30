@@ -32,6 +32,21 @@ const staticPages: Record<string, { title: string; description: string }> = {
     description:
       "Compare flat monthly plans and all-in-one bundles from TechWale. No per-seat fees, setup in 24–48 hours, and 2 months free on annual billing.",
   },
+  "/compare": {
+    title: "TechWale vs Wati, Gallabox, AiSensy & Zoho CRM | Compare",
+    description:
+      "Compare TechWale WaveConnect & CRM against Wati, Gallabox, Interakt, AiSensy and Zoho CRM. Flat ₹699/mo pricing, zero per-user fees and 0% Meta API markup.",
+  },
+  "/tools": {
+    title: "Free WhatsApp Link Generator, QR Code & Widget Tool | TechWale",
+    description:
+      "Generate free wa.me click-to-chat WhatsApp links, scannable QR codes and website chat buttons in seconds. No sign-up required.",
+  },
+  "/custom-software": {
+    title: "Custom Software, CRM & ERP Development Company in Mumbai | TechWale",
+    description:
+      "Custom CRM, GST ERP, WhatsApp automation bots and e-commerce software built in Mumbai. Launch in 24–48 hours on your own private database.",
+  },
   "/integrations": {
     title: "Tech Stack & Integrations | TechWale",
     description:

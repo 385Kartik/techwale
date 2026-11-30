@@ -9,12 +9,15 @@ import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import {
   AboutPage,
+  ComparePage,
   ContactPage,
+  CustomSoftwarePage,
   IntegrationsPage,
   LegalPage,
   PricingPage,
   ServiceDetailPage,
   ServicesPage,
+  ToolsPage,
 } from "@/routes";
 
 // Scroll to top on route navigation (links with a #section keep their own position)
@@ -50,6 +53,9 @@ export const App: React.FC = () => {
               <Route path="/browser-extension" element={<ServiceDetailPage serviceId="browser-extension" />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/compare" element={<ComparePage />} />
+              <Route path="/tools" element={<ToolsPage />} />
+              <Route path="/custom-software" element={<CustomSoftwarePage />} />
               <Route path="/integrations" element={<IntegrationsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />

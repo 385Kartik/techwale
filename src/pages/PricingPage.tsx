@@ -39,6 +39,9 @@ export const PricingPage: React.FC = () => {
           {[["#bundles", "Bundles"], ["#platforms", "Single platforms"], ["#faq", "Questions"]].map(([href, label]) => (
             <a key={href} href={href} className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">{label}</a>
           ))}
+          <Link to="/compare" className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
+            Compare vs Wati & Gallabox
+          </Link>
         </div>
       </PageHero>
 

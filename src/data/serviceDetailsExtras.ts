@@ -764,7 +764,7 @@ export function filterCatalogByPattern(items: Product[], query: string, filters:
         value: `+${Math.round(vis * 0.012)} Orders`,
         label: "Estimated Extra Monthly Orders"
       }),
-      calcStat2: (vis) => ({
+      calcStat2: (_vis) => ({
         value: `< 50ms`,
         label: "Search Response Time vs 3.2s WordPress"
       }),
@@ -924,7 +924,7 @@ You are the official VIP Sales Assistant for Techwale.
         value: `+${Math.round(chats * 0.35)} Deals`,
         label: "Estimated Hot Leads Rescued / Mo"
       }),
-      calcStat2: (chats) => ({
+      calcStat2: (_chats) => ({
         value: `< 2.0s`,
         label: "Instant Night-Time Response"
       }),
@@ -1098,7 +1098,7 @@ function autofillCustomerForm(customerData) {
         value: `${Math.round(items * 0.025 * 30)} hrs`,
         label: "Manual Typing Hours Saved / Mo"
       }),
-      calcStat2: (items) => ({
+      calcStat2: (_items) => ({
         value: `100%`,
         label: "Typo & Data Entry Error Reduction"
       }),
@@ -1273,7 +1273,7 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
         value: `₹${(((agents * 1200) - 1299) * 12).toLocaleString("en-IN")}/yr`,
         label: "Annual Bottom-Line Savings"
       }),
-      insight: (agents) =>
+      insight: (_agents) =>
         `Standard WhatsApp SaaS platforms charge heavy increments for each additional agent. WaveConnect delivers lean per-agent pricing and lower per-message rates, saving your business significantly as your team expands.`
     },
     faqs: [

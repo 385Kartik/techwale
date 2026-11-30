@@ -7,9 +7,14 @@ import { WhatsAppIcon } from "@/components/Icons";
 import { appLogins } from "@/data/appLogins";
 
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const company = [
   ["All platforms", "/services"],
   ["Pricing", "/pricing"],
+  ["Compare vs Wati & Gallabox", "/compare"],
+  ["Free WhatsApp Tools", "/tools"],
+  ["Custom Software Mumbai", "/custom-software"],
   ["About us", "/about"],
   ["Tech stack", "/integrations"],
   ["Contact", "/contact"],
@@ -76,7 +81,7 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-ink/60">
-        <div>© {new Date().getFullYear()} TechWale. Building Business with Technology</div>
+        <div>© {CURRENT_YEAR} TechWale. Building Business with Technology</div>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link to="/legal/privacy-policy" className="hover:text-ink">Privacy</Link>
           <Link to="/legal/terms-and-conditions" className="hover:text-ink">Terms</Link>

@@ -72,7 +72,14 @@ for (const path of INDEXABLE_PATHS) {
 await page("/404", "404.html");
 
 const today = new Date().toISOString().slice(0, 10);
-const priority = (p) => (p === "/" ? "1.0" : p.startsWith("/legal/") ? "0.2" : p.startsWith("/services") || p === "/pricing" ? "0.9" : "0.6");
+const priority = (p) =>
+  p === "/"
+    ? "1.0"
+    : p.startsWith("/legal/")
+      ? "0.2"
+      : p.startsWith("/services") || ["/pricing", "/compare", "/tools", "/custom-software"].includes(p)
+        ? "0.9"
+        : "0.6";
 
 await writeFile(
   resolve(dist, "sitemap.xml"),
@@ -105,6 +112,9 @@ ${servicesData
 
 ## More
 - [Pricing](${SITE_URL}/pricing): ${getSeo("/pricing").description}
+- [Compare vs Wati & Gallabox](${SITE_URL}/compare): ${getSeo("/compare").description}
+- [Free WhatsApp Tools](${SITE_URL}/tools): ${getSeo("/tools").description}
+- [Custom Software & ERP Mumbai](${SITE_URL}/custom-software): ${getSeo("/custom-software").description}
 - [About](${SITE_URL}/about)
 - [Contact](${SITE_URL}/contact)
 `

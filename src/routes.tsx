@@ -20,8 +20,22 @@ export const AboutPage = page(() => import("@/pages/AboutPage").then((m) => m.Ab
 export const ContactPage = page(() => import("@/pages/ContactPage").then((m) => m.ContactPage));
 export const LegalPage = page(() => import("@/pages/LegalPage").then((m) => m.LegalPage));
 export const ServiceDetailPage = page(() => import("@/pages/ServiceDetailPage").then((m) => m.ServiceDetailPage));
+export const ComparePage = page(() => import("@/pages/ComparePage").then((m) => m.ComparePage));
+export const ToolsPage = page(() => import("@/pages/ToolsPage").then((m) => m.ToolsPage));
+export const CustomSoftwarePage = page(() => import("@/pages/CustomSoftwarePage").then((m) => m.CustomSoftwarePage));
 
-const all = [ServicesPage, PricingPage, IntegrationsPage, AboutPage, ContactPage, LegalPage, ServiceDetailPage];
+const all = [
+  ServicesPage,
+  PricingPage,
+  IntegrationsPage,
+  AboutPage,
+  ContactPage,
+  LegalPage,
+  ServiceDetailPage,
+  ComparePage,
+  ToolsPage,
+  CustomSoftwarePage,
+];
 
 export const preloadAll = () => Promise.all(all.map((p) => p.preload()));
 
@@ -31,6 +45,9 @@ const byPath: Record<string, { preload: () => Promise<void> }> = {
   "/integrations": IntegrationsPage,
   "/about": AboutPage,
   "/contact": ContactPage,
+  "/compare": ComparePage,
+  "/tools": ToolsPage,
+  "/custom-software": CustomSoftwarePage,
 };
 
 export const preloadRoute = (pathname: string): Promise<void> => {

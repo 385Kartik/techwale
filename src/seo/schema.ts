@@ -8,6 +8,7 @@ import { plainCopy, plainFeatures } from "@/data/plainCopy";
 import { bundledPackages } from "@/data/pricing";
 import { companyContact } from "@/data/company";
 import { homeFaqs, pricingFaqs } from "@/data/faqs";
+import { compareFaqs, customSoftwareFaqs, toolsFaqs } from "@/data/compareData";
 import { getSeo, SITE_NAME, SITE_URL } from "./meta";
 
 type Node = Record<string, unknown>;
@@ -17,7 +18,7 @@ const url = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 const rupees = (fee: string) => fee.split("/")[0].replace(/[^\d]/g, "");
 
 const organization: Node = {
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "@id": ORG_ID,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
@@ -25,6 +26,16 @@ const organization: Node = {
   slogan: companyContact.tagline,
   email: companyContact.email,
   telephone: companyContact.phonePrimary,
+  priceRange: "₹499–₹6,999/mo",
+  knowsAbout: [
+    "WhatsApp Business API",
+    "WhatsApp Shared Team Inbox",
+    "Custom Software Development",
+    "CRM & GST ERP Software",
+    "WhatsApp AI Chatbots",
+    "Vendor Inventory Automation",
+  ],
+  sameAs: [companyContact.socials.linkedin, companyContact.socials.github].filter(Boolean),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mumbai",
@@ -126,6 +137,27 @@ export const getSchema = (pathname: string): Node | null => {
       name: "TechWale bundles",
       itemListElement: bundledPackages.map((p) => offer(p.name, p.monthlyFee, p.setupFee, "/pricing")),
     });
+  }
+
+  if (path === "/compare") {
+    graph.push(faqPage(compareFaqs));
+  }
+
+  if (path === "/tools") {
+    graph.push(faqPage(toolsFaqs), {
+      "@type": "WebApplication",
+      "@id": `${url("/tools")}#webapp`,
+      name: "TechWale Free WhatsApp Link & QR Code Generator",
+      url: url("/tools"),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+      publisher: { "@id": ORG_ID },
+    });
+  }
+
+  if (path === "/custom-software") {
+    graph.push(faqPage(customSoftwareFaqs), serviceList());
   }
 
   if (service) {

@@ -102,6 +102,9 @@ export const AboutPage: React.FC = () => (
             <Link to="/pricing" className="btn-arrow inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
               See prices <ArrowRight className="w-4 h-4" />
             </Link>
+            <Link to="/custom-software" className="btn-arrow inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
+              Custom software & ERP <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
 
