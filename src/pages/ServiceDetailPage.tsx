@@ -3,7 +3,7 @@ import { WhatsAppIcon } from "@/components/Icons";
 import { useParams, Link } from "react-router-dom";
 import { servicesData } from "@/data/services";
 import { serviceDetailsExtras } from "@/data/serviceDetailsExtras";
-import { plainCopy, plainFeatures, defaultCopy, getStartedSteps } from "@/data/plainCopy";
+import { plainCopy, plainFeatures, plainExplainer, defaultCopy, getStartedSteps } from "@/data/plainCopy";
 import { companyContact } from "@/data/company";
 import { FluidGradientBackground } from "@/components/FluidGradientBackground";
 import { BrowserFrame } from "@/components/BrowserFrame";
@@ -63,6 +63,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
   const copy = plainCopy[service.id] ?? defaultCopy;
   const { accent } = copy;
   const features = plainFeatures[service.id] ?? service.features.map(split);
+  const explainer = plainExplainer[service.id];
   const demoLink = waLink(`Hi TechWale team! I'd like a quick demo of ${service.shortName}.`);
   const startPrice = service.plans[0]?.monthlyFee;
   const at = servicesData.indexOf(service);
@@ -109,7 +110,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
             {isPhone ? (
               <img src={service.image} alt={`${service.shortName} preview`} className="mx-auto w-full max-w-[380px] rounded-2xl shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)]" />
             ) : (
-              <BrowserFrame priority src={service.image} alt={`${service.shortName} software dashboard screenshot`} url={service.previewSubtitle} />
+              <BrowserFrame priority src={service.image} alt={`${service.title} dashboard screenshot`} url={service.previewSubtitle} />
             )}
           </div>
         </div>
@@ -193,6 +194,27 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
         </div>
       </section>
 
+      {/* ═══════ 4b. EXPLAINER ═══════ */}
+      {explainer && (
+        <section className="px-4 sm:px-8 py-24 sm:py-28 border-b border-black/5">
+          <div className="max-w-[860px] mx-auto">
+            <Reveal>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">{explainer.heading}</h2>
+            </Reveal>
+            <div className="mt-8 space-y-5 text-lg text-slate-600 leading-relaxed">
+              {explainer.paragraphs.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+            <ul className="mt-10 flex flex-wrap gap-2" aria-label={`${service.shortName} capabilities`}>
+              {explainer.terms.map((t) => (
+                <li key={t} className="px-3 py-1.5 rounded-full bg-paper-2 text-sm font-medium text-slate-700">{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* ═══════ 5. WHO IT'S FOR ═══════ */}
       {extras?.useCases && (
         <section className="px-4 sm:px-8 py-24 sm:py-28">
@@ -239,7 +261,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
           <Reveal>
             <div className="text-center max-w-2xl mx-auto">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Simple, flat pricing</h2>
-              <p className="mt-4 text-lg text-slate-500">One monthly price. Add as many team members as you like.</p>
+              <p className="mt-4 text-lg text-slate-500">One monthly price per plan. No per-user charges.</p>
             </div>
           </Reveal>
           <div className={`mt-12 grid grid-cols-1 gap-6 ${service.plans.length >= 3 ? "md:grid-cols-3" : service.plans.length === 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "max-w-md mx-auto"}`}>

@@ -16,10 +16,16 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://techwale.in%{REQUEST_URI} [R=301,L]
 
   # Short links and old URLs
-  RewriteRule ^(waveconnect|teamwa|vendorflow|crm-erp|storefront|ai-customer-bot|browser-extension)/?$ /services/$1 [R=301,L]
+  # WaveConnect (later Sampark) is now ChatBox: keep old links and rankings pointing at the new page
+  RewriteRule ^(services/)?(waveconnect|wave-connect|sampark)/?$ /services/chatbox [R=301,L]
+  # TeamWA (later ChatDrishti) is now ChatSy
+  RewriteRule ^(services/)?(teamwa|team-wa|chatdrishti)/?$ /services/chatsy [R=301,L]
+  RewriteRule ^(chatbox|chatsy|vendorflow|crm-erp|storefront|ai-customer-bot|browser-extension)/?$ /services/$1 [R=301,L]
   # Work pages are switched off for now (temporary redirect)
   RewriteRule ^(work|case-study)(/.*)?$ / [R=302,L]
   RewriteRule ^blogs/?$ / [R=301,L]
+  # Compare page removed
+  RewriteRule ^compare/?$ /pricing [R=301,L]
   RewriteRule ^team(/.*)?$ /about [R=301,L]
   RewriteRule ^legal/?$ /legal/privacy-policy [R=301,L]
   RewriteRule ^legal/terms-of-service/?$ /legal/terms-and-conditions [R=301,L]

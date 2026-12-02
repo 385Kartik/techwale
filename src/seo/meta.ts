@@ -18,9 +18,9 @@ const og = (name: string) => `${SITE_URL}/og/${name}.jpg`;
 
 const staticPages: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "WhatsApp Team Inbox, CRM & Automation Software in India | TechWale",
+    title: "WhatsApp Business API, Team Inbox & CRM Software in India | TechWale",
     description:
-      "Shared WhatsApp team inbox, employee chat monitoring, vendor automation and GST-ready CRM for Indian businesses. Flat monthly price, no per-user fees.",
+      "Official WhatsApp Business API with shared team inbox and bulk broadcasts, employee chat monitoring, vendor automation and GST-ready CRM for Indian businesses. Flat monthly price, no per-user fees.",
   },
   "/services": {
     title: "WhatsApp & Business Software Platforms | TechWale",
@@ -31,11 +31,6 @@ const staticPages: Record<string, { title: string; description: string }> = {
     title: "Pricing: WhatsApp CRM & Automation Plans from ₹499/mo | TechWale",
     description:
       "Compare flat monthly plans and all-in-one bundles from TechWale. No per-seat fees, setup in 24–48 hours, and 2 months free on annual billing.",
-  },
-  "/compare": {
-    title: "TechWale vs Wati, Gallabox, AiSensy & Zoho CRM | Compare",
-    description:
-      "Compare TechWale WaveConnect & CRM against Wati, Gallabox, Interakt, AiSensy and Zoho CRM. Flat ₹699/mo pricing, zero per-user fees and 0% Meta API markup.",
   },
   "/tools": {
     title: "Free WhatsApp Link Generator, QR Code & Widget Tool | TechWale",
@@ -65,25 +60,25 @@ const staticPages: Record<string, { title: string; description: string }> = {
 };
 
 const serviceSeo: Record<string, { title: string; description: string }> = {
-  waveconnect: {
-    title: "WhatsApp Shared Team Inbox for Multiple Agents | WaveConnect",
+  chatbox: {
+    title: "WhatsApp Business API, Team Inbox & Bulk Broadcast | ChatBox",
     description:
-      "Let your whole team reply from one official WhatsApp number. Auto-assign chats, add private notes and send broadcasts. From ₹699/mo, no per-user fees.",
+      "Official WhatsApp Business API with shared team inbox, bulk broadcasts and automation. A flat-price Wati, Gallabox and KwikEngage alternative from ₹699/mo.",
   },
-  teamwa: {
-    title: "WhatsApp Monitoring Software for Sales Teams | TeamWA",
+  chatsy: {
+    title: "Employee WhatsApp Monitoring Software for Sales Teams | ChatSy",
     description:
-      "See every sales team WhatsApp chat and call log on one screen. Connect office phones by QR scan and keep deleted messages. From ₹799/mo flat.",
+      "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, get keyword alerts. From ₹799/mo.",
   },
   vendorflow: {
-    title: "WhatsApp Inventory Automation for Vendors | VendorFlow",
+    title: "WhatsApp Inventory & Vendor Stock Management Bot | VendorFlow",
     description:
-      "Vendors send stock lists or Excel files on WhatsApp and your catalog updates automatically. Mark items sold in chat. From ₹1,499/mo.",
+      "Vendors send stock, price lists or Excel sheets on WhatsApp and your inventory updates itself. Mark items sold in chat, send vendor ledgers. From ₹1,499/mo.",
   },
   "crm-erp": {
-    title: "CRM with GST Invoicing & Lead Management | TechWale CRM",
+    title: "CRM with GST Billing & Lead Management India | Business CRM",
     description:
-      "Track leads, create GST invoices, handle TDS and see real profit in one dashboard. CRM and ERP built for Indian businesses, from ₹799/mo.",
+      "Lead management CRM with GST invoicing, TDS, credit notes and vendor ledgers in one dashboard. Staff roles, Excel export, WhatsApp leads. From ₹799/mo.",
   },
   storefront: {
     title: "Fast E-Commerce Website with UPI Payments | TechWale",

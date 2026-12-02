@@ -8,8 +8,8 @@ import { plainCopy, defaultCopy } from "@/data/plainCopy";
 
 /** The problem each platform solves, in the customer's own words. */
 export const problems: Record<string, string> = {
-  waveconnect: "My whole team needs to reply from one number",
-  teamwa: "I want to see my sales team's chats",
+  chatbox: "My whole team needs to reply from one number",
+  chatsy: "I want to see my sales team's chats",
   vendorflow: "Updating vendor stock takes all day",
   "crm-erp": "Leads and GST bills are stuck in spreadsheets",
   storefront: "I need a fast online store",

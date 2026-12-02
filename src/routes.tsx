@@ -20,7 +20,6 @@ export const AboutPage = page(() => import("@/pages/AboutPage").then((m) => m.Ab
 export const ContactPage = page(() => import("@/pages/ContactPage").then((m) => m.ContactPage));
 export const LegalPage = page(() => import("@/pages/LegalPage").then((m) => m.LegalPage));
 export const ServiceDetailPage = page(() => import("@/pages/ServiceDetailPage").then((m) => m.ServiceDetailPage));
-export const ComparePage = page(() => import("@/pages/ComparePage").then((m) => m.ComparePage));
 export const ToolsPage = page(() => import("@/pages/ToolsPage").then((m) => m.ToolsPage));
 export const CustomSoftwarePage = page(() => import("@/pages/CustomSoftwarePage").then((m) => m.CustomSoftwarePage));
 
@@ -32,7 +31,6 @@ const all = [
   ContactPage,
   LegalPage,
   ServiceDetailPage,
-  ComparePage,
   ToolsPage,
   CustomSoftwarePage,
 ];
@@ -45,7 +43,6 @@ const byPath: Record<string, { preload: () => Promise<void> }> = {
   "/integrations": IntegrationsPage,
   "/about": AboutPage,
   "/contact": ContactPage,
-  "/compare": ComparePage,
   "/tools": ToolsPage,
   "/custom-software": CustomSoftwarePage,
 };
@@ -54,6 +51,6 @@ export const preloadRoute = (pathname: string): Promise<void> => {
   const path = pathname.replace(/(.)\/+$/, "$1");
   if (byPath[path]) return byPath[path].preload();
   if (path.startsWith("/legal/")) return LegalPage.preload();
-  const isService = path.startsWith("/services/") || ["/waveconnect", "/teamwa", "/vendorflow", "/crm-erp", "/storefront", "/ai-customer-bot", "/browser-extension"].includes(path);
+  const isService = path.startsWith("/services/") || ["/chatbox", "/chatsy", "/vendorflow", "/crm-erp", "/storefront", "/ai-customer-bot", "/browser-extension"].includes(path);
   return isService ? ServiceDetailPage.preload() : Promise.resolve();
 };

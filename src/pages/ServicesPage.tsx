@@ -43,7 +43,7 @@ export const ServicesPage: React.FC = () => (
                   </p>
                 </div>
                 <div className="hidden sm:flex col-span-5 lg:col-span-2 items-center justify-end gap-4">
-                  <img src={s.image} alt={`${s.shortName} dashboard preview`} loading="lazy" className="hidden md:block w-28 h-20 rounded-lg object-cover object-top ring-1 ring-ink/10" />
+                  <img src={s.image} alt={`${s.title} dashboard preview`} loading="lazy" className="hidden md:block w-28 h-20 rounded-lg object-cover object-top ring-1 ring-ink/10" />
                   <ArrowUpRight className="w-8 h-8 shrink-0 transition-transform group-hover:rotate-45" />
                 </div>
               </Link>

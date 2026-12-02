@@ -54,7 +54,7 @@ export const bundledPackages: BundledPack[] = [
         details: "Clean customer & lead tracker with Excel export and order status stages"
       },
       {
-        serviceName: "WaveConnect Team Inbox",
+        serviceName: "ChatBox WhatsApp API & Team Inbox",
         tier: "Basic (2 Agents)",
         details: "Shared WhatsApp inbox so you and your assistant handle chats together"
       },
@@ -84,17 +84,17 @@ export const bundledPackages: BundledPack[] = [
     popular: true,
     includedServices: [
       {
-        serviceName: "VendorFlow Gateway",
+        serviceName: "VendorFlow WhatsApp Inventory Bot",
         tier: "Standard (AI + Excel)",
         details: "Vendors upload stock & mark sold via WhatsApp text or Excel with auto-discount captions"
       },
       {
-        serviceName: "TeamWA Employee Monitor",
+        serviceName: "ChatSy Employee WhatsApp Monitoring",
         tier: "Plus (4-6 Phones)",
         details: "Central dashboard monitoring all sales agents' WhatsApp conversations in real time"
       },
       {
-        serviceName: "WaveConnect Team Inbox",
+        serviceName: "ChatBox WhatsApp API & Team Inbox",
         tier: "Plus (4 Agents)",
         details: "Shared customer support inbox with collision prevention and lead webhooks"
       },
@@ -134,17 +134,17 @@ export const bundledPackages: BundledPack[] = [
         details: "Sequential GST invoices, automated TDS, credit notes, vendor settlements, and audit logs"
       },
       {
-        serviceName: "VendorFlow Gateway (Pro)",
+        serviceName: "VendorFlow WhatsApp Inventory Bot (Pro)",
         tier: "Pro Suite",
         details: "Full AI neural parser, bulk Excel upload, and automated PDF balance ledger generation"
       },
       {
-        serviceName: "TeamWA Employee Oversight",
+        serviceName: "ChatSy Employee WhatsApp Monitoring (Pro)",
         tier: "Pro (Up to 15 Phones)",
         details: "Multi-session monitoring with keyword alert triggers, media backup, and chat export"
       },
       {
-        serviceName: "WaveConnect Team Inbox (Pro)",
+        serviceName: "ChatBox WhatsApp API & Team Inbox (Pro)",
         tier: "Pro (15 Agents)",
         details: "Unlimited department routing, broadcast campaigns, and direct CRM webhooks"
       },
@@ -178,19 +178,19 @@ export const calculatorModules: CalculatorModule[] = [
   },
   {
     id: "crm",
-    title: "2. Operations CRM & ERP Admin Panel",
+    title: "2. CRM with GST Billing & ERP (Business CRM)",
     category: "crm",
     defaultSelected: true,
     options: [
       { id: "none", label: "Not Needed", setupPrice: 0, monthlyPrice: 0, description: "No CRM required" },
-      { id: "crm-basic", label: "Basic Light CRM", setupPrice: 4999, monthlyPrice: 799, description: "Lead tracking, simple orders, customer directory" },
-      { id: "crm-plus", label: "Plus CRM (Operations & Billing)", setupPrice: 14999, monthlyPrice: 1799, description: "Role permissions, GST invoicing, lead auto-assignment" },
-      { id: "crm-pro", label: "Enterprise ERP", setupPrice: 24999, monthlyPrice: 2999, description: "TDS, GST, Credit Notes, Vendor Statements, Audit Logs" }
+      { id: "crm-basic", label: "Basic CRM (Lead Management)", setupPrice: 4999, monthlyPrice: 799, description: "Lead tracking, simple orders, customer directory" },
+      { id: "crm-plus", label: "Plus CRM (GST Billing & Staff Roles)", setupPrice: 14999, monthlyPrice: 1799, description: "Role permissions, GST invoicing, lead auto-assignment" },
+      { id: "crm-pro", label: "Pro ERP (TDS, Credit Notes & Ledgers)", setupPrice: 24999, monthlyPrice: 2999, description: "TDS, GST, Credit Notes, Vendor Statements, Audit Logs" }
     ]
   },
   {
-    id: "waveconnect",
-    title: "3. WhatsApp Shared Team Inbox (WaveConnect)",
+    id: "chatbox",
+    title: "3. WhatsApp Business API & Team Inbox (ChatBox)",
     category: "whatsapp",
     defaultSelected: true,
     options: [
@@ -201,8 +201,8 @@ export const calculatorModules: CalculatorModule[] = [
     ]
   },
   {
-    id: "teamwa",
-    title: "4. Employee WhatsApp Monitor (TeamWA Panel)",
+    id: "chatsy",
+    title: "4. Employee WhatsApp Monitoring (ChatSy)",
     category: "whatsapp",
     defaultSelected: false,
     options: [
@@ -214,7 +214,7 @@ export const calculatorModules: CalculatorModule[] = [
   },
   {
     id: "vendorflow",
-    title: "5. Vendor Automation Bot (VendorFlow Gateway)",
+    title: "5. WhatsApp Inventory & Vendor Automation (VendorFlow)",
     category: "bot",
     defaultSelected: false,
     options: [

@@ -15,7 +15,7 @@ import { ArrowRight, ArrowUpRight, Check, CheckCheck } from "lucide-react";
 const waLink = (text: string) =>
   `https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-const featured = ["waveconnect", "teamwa", "vendorflow", "crm-erp"];
+const featured = ["chatbox", "chatsy", "vendorflow", "crm-erp"];
 
 /* each stacked card gets its own solid colour; ink text unless the surface is dark */
 const cardTheme = [
@@ -161,7 +161,7 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
                   <div className="min-w-0 lg:col-span-8">
-                    <BrowserFrame src={s.image} alt={`${s.shortName} software dashboard screenshot`} url={s.previewSubtitle} />
+                    <BrowserFrame src={s.image} alt={`${s.title} dashboard screenshot`} url={s.previewSubtitle} />
                   </div>
                 </article>
               );
@@ -266,9 +266,6 @@ export const HomePage: React.FC = () => {
           <div className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
             <Link to="/pricing" className="btn-arrow inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
               Or price each platform on its own <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="/compare" className="btn-arrow inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
-              Compare vs Wati & Gallabox <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/tools" className="btn-arrow inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
               Free WhatsApp Link & QR Tool <ArrowRight className="w-4 h-4" />

@@ -46,10 +46,10 @@ export const ToolsPage: React.FC = () => {
             Create WhatsApp link <ArrowRight className="w-4 h-4" />
           </a>
           <Link
-            to="/compare"
+            to="/services/chatbox"
             className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf"
           >
-            Compare WaveConnect vs Wati & Gallabox <ArrowRight className="w-4 h-4" />
+            Explore ChatBox WhatsApp Business API <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </PageHero>
@@ -171,18 +171,18 @@ export const ToolsPage: React.FC = () => {
             <div className="bg-haldi rounded-2xl p-6 sm:p-7">
               <h3 className="font-display text-xl font-bold">Getting too many leads on one phone?</h3>
               <p className="mt-2 text-sm text-ink/80 leading-relaxed">
-                Connect your official WhatsApp number to TechWale WaveConnect so your whole sales team can reply from
+                Connect your official WhatsApp number to TechWale ChatBox so your whole sales team can reply from
                 their own laptops — flat ₹699/month, zero per-user fees.
               </p>
               <a
                 href={`https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(
-                  "Hi TechWale! I used your WhatsApp link tool and want a demo of WaveConnect."
+                  "Hi TechWale! I used your WhatsApp link tool and want a demo of ChatBox."
                 )}`}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-leaf transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" /> Try WaveConnect Free
+                <WhatsAppIcon className="w-4 h-4" /> Try ChatBox Free
               </a>
             </div>
           </div>

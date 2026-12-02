@@ -43,7 +43,7 @@ export const companyContact = {
   location: "Mumbai, Maharashtra, India",
   hours: "Mon – Sat: 10:00 AM – 8:00 PM IST (24/7 Automated Monitoring)",
   demoUrls: {
-    waveconnect: "https://chat.wavesandwires.in",
+    chatbox: "https://chat.wavesandwires.in",
     superAdmin: "https://chat.wavesandwires.in/super_admin",
     docs: "https://chat.wavesandwires.in/team-chat/docs.html",
     numberwaleWeb: "https://numberwale.com"

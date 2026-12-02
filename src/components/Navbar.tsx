@@ -17,7 +17,6 @@ import { appLogins, loginHost } from "@/data/appLogins";
 
 const navLinks = [
   { name: "Pricing", path: "/pricing" },
-  { name: "Compare", path: "/compare" },
   { name: "Free Tools", path: "/tools" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },

@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { RouteMeta } from "@/components/RouteMeta";
 import { Footer } from "@/components/Footer";
@@ -9,7 +9,6 @@ import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import {
   AboutPage,
-  ComparePage,
   ContactPage,
   CustomSoftwarePage,
   IntegrationsPage,
@@ -43,9 +42,16 @@ export const App: React.FC = () => {
           <Suspense fallback={<div className="min-h-[60vh]" />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/waveconnect" element={<ServiceDetailPage serviceId="waveconnect" />} />
+              <Route path="/chatbox" element={<ServiceDetailPage serviceId="chatbox" />} />
+              {/* WaveConnect is now ChatBox */}
+              <Route path="/waveconnect" element={<Navigate to="/services/chatbox" replace />} />
+              <Route path="/services/waveconnect" element={<Navigate to="/services/chatbox" replace />} />
+              <Route path="/compare" element={<Navigate to="/pricing" replace />} />
+              {/* TeamWA is now ChatSy */}
+              <Route path="/teamwa" element={<Navigate to="/services/chatsy" replace />} />
+              <Route path="/services/teamwa" element={<Navigate to="/services/chatsy" replace />} />
               <Route path="/services/:id" element={<ServiceDetailPage />} />
-              <Route path="/teamwa" element={<ServiceDetailPage serviceId="teamwa" />} />
+              <Route path="/chatsy" element={<ServiceDetailPage serviceId="chatsy" />} />
               <Route path="/vendorflow" element={<ServiceDetailPage serviceId="vendorflow" />} />
               <Route path="/crm-erp" element={<ServiceDetailPage serviceId="crm-erp" />} />
               <Route path="/storefront" element={<ServiceDetailPage serviceId="storefront" />} />
@@ -53,7 +59,6 @@ export const App: React.FC = () => {
               <Route path="/browser-extension" element={<ServiceDetailPage serviceId="browser-extension" />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/pricing" element={<PricingPage />} />
-              <Route path="/compare" element={<ComparePage />} />
               <Route path="/tools" element={<ToolsPage />} />
               <Route path="/custom-software" element={<CustomSoftwarePage />} />
               <Route path="/integrations" element={<IntegrationsPage />} />
