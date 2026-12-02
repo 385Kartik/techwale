@@ -3,8 +3,8 @@
  * Change a domain here and every place updates.
  */
 export const appLogins: { id: string; name: string; url: string }[] = [
-  { id: "waveconnect", name: "WaveConnect", url: "https://chats.techwale.in" },
-  { id: "teamwa", name: "TeamWA Panel", url: "https://teamwa.techwale.in" },
+  { id: "chatbox", name: "ChatBox", url: "https://chats.techwale.in" },
+  { id: "chatsy", name: "ChatSy", url: "https://teamwa.techwale.in" },
   { id: "vendorflow", name: "VendorFlow", url: "https://vendorflow.techwale.in" },
   { id: "crm-erp", name: "Business CRM", url: "https://crm.techwale.in" },
   { id: "storefront", name: "Storefront Web", url: "https://store.techwale.in" },

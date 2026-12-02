@@ -1,14 +1,14 @@
 import React from "react";
-import { Workflow, Database, Globe, Bot, Zap } from "lucide-react";
+import { Database, Globe, Bot, Zap } from "lucide-react";
 import { plainCopy, defaultCopy } from "@/data/plainCopy";
 
 const logos: Record<string, string> = {
-  waveconnect: "/brand/waveconnect-logo.webp",
-  teamwa: "/brand/teamwa-logo.webp",
+  chatbox: "/brand/chatbox-logo.webp",
+  chatsy: "/brand/chatsy-logo.webp",
+  vendorflow: "/brand/vendorflow-logo.webp",
 };
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  vendorflow: Workflow,
   "crm-erp": Database,
   storefront: Globe,
   "ai-customer-bot": Bot,

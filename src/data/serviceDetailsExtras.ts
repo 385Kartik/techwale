@@ -57,8 +57,8 @@ export interface ServiceExtra {
 }
 
 export const serviceDetailsExtras: Record<string, ServiceExtra> = {
-  // ─── 01. TEAMWA PANEL (SALES CHAT & CALL OVERSIGHT) ───
-  teamwa: {
+  // ─── 01. CHATSY (SALES CHAT & CALL OVERSIGHT) ───
+  chatsy: {
     painPoints: [
       {
         without: "Sales reps communicate on individual office phones with zero boss visibility or record retention.",
@@ -69,8 +69,8 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
         with: "Automated persistent archival in private database — deleted messages, audio notes, and media stay saved forever."
       },
       {
-        without: "Legacy spy tools charge ₹1,500/phone/month and require dangerous APK root installs flagged as malware.",
-        with: "Native 10-second WhatsApp Web QR scan linking (zero app installs) at a flat platform rate from ₹799/mo."
+        without: "Hidden spy apps that need APK installs on the phone, get flagged as malware and put you on the wrong side of employee privacy law.",
+        with: "A visible 10-second WhatsApp Linked Devices QR scan the employee does themselves. No app install, plans from ₹799/mo."
       },
       {
         without: "Zero record of phone calls, audio discussions, or verbal commitments made by field executives.",
@@ -85,9 +85,24 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
       { stat: "100%", label: "Data Sovereignty", desc: "Private SQLite WAL storage hosted on your dedicated cloud VPS" },
       { stat: "10 Sec", label: "QR Scan Link", desc: "Staff onboard by scanning a secure link without app installations" },
       { stat: "0 ms", label: "Message Delay", desc: "Live WebSocket ticker flashes every incoming & outgoing text instantly" },
-      { stat: "₹0", label: "Per-Phone Penalty", desc: "Scale from 2 to 15+ phones without recurring per-seat licensing taxes" }
+      { stat: "₹233", label: "Per Phone on Pro", desc: "15 phones for one flat ₹3,499/mo, with no per-message charges" }
     ],
     useCases: [
+      {
+        title: "Real Estate Sales Teams",
+        description: "See every site-visit follow-up, stop agents taking leads to other builders, and keep pricing promises on record.",
+        badge: "Real Estate"
+      },
+      {
+        title: "Education & Admission Counsellors",
+        description: "Check that every enquiry from ads gets a reply, track counsellor response times and keep fee discussions on record.",
+        badge: "Education"
+      },
+      {
+        title: "Distributors & B2B Sales",
+        description: "Watch orders, rates and payment follow-ups agreed on WhatsApp with dealers and retailers across regions.",
+        badge: "Distribution"
+      },
       {
         title: "Trading Desks & Financial Broking",
         description: "Maintain an indisputable audit trail of verbal quotes, closed deals, and pricing commitments on client WhatsApp lines.",
@@ -175,7 +190,7 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
         tabTitle: "SQLite WAL Schema Architecture",
         language: "sql",
         description: "Optimized database table structure handling millions of archived chats with zero lag",
-        code: `-- High-performance schema for TeamWA persistent vault
+        code: `-- High-performance schema for ChatSy persistent vault
 CREATE TABLE IF NOT EXISTS messages (
   id TEXT PRIMARY KEY,
   employee_id TEXT NOT NULL,
@@ -213,9 +228,29 @@ PRAGMA synchronous = NORMAL;`
         label: "Supervision Hours Saved / Mo"
       }),
       insight: (phones) =>
-        `Traditional spyware SaaS charges ₹1,200/phone/mo (₹${(phones * 1200).toLocaleString("en-IN")}/mo). TeamWA covers all ${phones} phones for a flat ₹799/mo with zero per-device seat penalties.`
+        `Plans cover 2 phones for ₹799/mo, 6 phones for ₹1,799/mo and 15 phones for ₹3,499/mo. ${phones > 15 ? "For more than 15 phones we quote a custom plan." : `Your team of ${phones} phones fits a standard plan.`}`
     },
     faqs: [
+      {
+        q: "What is employee WhatsApp monitoring software?",
+        a: "It is software that brings your team's company WhatsApp numbers into one dashboard, so a manager can see customer chats, call logs, deleted messages and follow-ups across the whole sales team. ChatSy does this with a QR scan on each phone and keeps the data in your own private database."
+      },
+      {
+        q: "Is it legal to monitor employee WhatsApp chats in India?",
+        a: "Monitoring business conversations on company-owned numbers and phones is generally accepted when employees are told in advance and the monitoring has a clear business purpose. India's DPDP Act, 2023 expects clear notice, limited access and a defined retention period. Do not monitor personal numbers. We recommend a one-page monitoring policy signed by each employee, and checking it with your legal adviser."
+      },
+      {
+        q: "Should I tell my employees that their WhatsApp is being monitored?",
+        a: "Yes. Tell them before you link their phone, explain what is visible and why, and get their written acknowledgement. Each employee scans the QR code themselves and ChatSy shows up as a linked device in their WhatsApp settings, so it is never hidden."
+      },
+      {
+        q: "Can I monitor multiple WhatsApp numbers from one dashboard?",
+        a: "Yes. Every linked phone shows up in the same dashboard. You can filter chats by employee, team tag or region, and search all customer conversations at once. Plans cover 2, 6 or 15 phones."
+      },
+      {
+        q: "Does it work with WhatsApp Business app numbers?",
+        a: "Yes. ChatSy links both WhatsApp and WhatsApp Business app numbers through Linked Devices. You do not need the WhatsApp Business API for monitoring. If you also want your team to reply from one shared official number, see ChatBox."
+      },
       {
         q: "Does the employee need to download or install any tracking app on their phone?",
         a: "No app installation is required! You simply generate an onboarding link (e.g., yourdomain.com/scan/emp_id). The employee opens WhatsApp on their phone, goes to 'Linked Devices', and scans the QR code just like WhatsApp Web. It takes less than 10 seconds."
@@ -226,11 +261,11 @@ PRAGMA synchronous = NORMAL;`
       },
       {
         q: "Can I restrict which manager sees which employee's chats?",
-        a: "Yes! TeamWA has full Role-Based Access Control (RBAC). You can create Manager or Operator logins and grant them access to only specific employee lines (e.g. Sales Team North), while SuperAdmin retains full oversight across the entire company."
+        a: "Yes! ChatSy has full Role-Based Access Control (RBAC). You can create Manager or Operator logins and grant them access to only specific employee lines (e.g. Sales Team North), while SuperAdmin retains full oversight across the entire company."
       },
       {
         q: "How many messages can the system handle without lagging?",
-        a: "TeamWA is architected with Node.js 22 and SQLite in Write-Ahead Logging (WAL) mode. It easily handles hundreds of thousands of messages with sub-millisecond query responses and an ultra-lightweight memory footprint (~160MB RAM per active session)."
+        a: "ChatSy is architected with Node.js 22 and SQLite in Write-Ahead Logging (WAL) mode. It easily handles hundreds of thousands of messages with sub-millisecond query responses and an ultra-lightweight memory footprint (~160MB RAM per active session)."
       },
       {
         q: "What if an employee's phone runs out of battery or loses internet?",
@@ -238,11 +273,15 @@ PRAGMA synchronous = NORMAL;`
       },
       {
         q: "Can I track customer call recordings alongside WhatsApp chats?",
-        a: "Yes! TeamWA provides call log synchronization and audio recording integration so you can listen to calls made to client numbers directly from the conversation thread."
+        a: "Yes! ChatSy provides call log synchronization and audio recording integration so you can listen to calls made to client numbers directly from the conversation thread."
+      },
+      {
+        q: "How long is chat history kept?",
+        a: "Basic keeps 7 days of history, Plus keeps 30 days and Pro keeps unlimited history with export to PDF or Excel. Keep data only as long as your business needs it and say so in your monitoring policy."
       },
       {
         q: "Is our business conversation data shared with any third party?",
-        a: "Never. TeamWA runs in an isolated private Docker container hosted on your dedicated cloud VPS. No third-party servers, analytics trackers, or middleman SaaS ever see your company messages."
+        a: "Never. ChatSy runs in an isolated private Docker container hosted on your dedicated cloud VPS. No third-party servers, analytics trackers, or middleman SaaS ever see your company messages."
       }
     ]
   },
@@ -256,7 +295,7 @@ PRAGMA synchronous = NORMAL;`
       },
       {
         without: "Double-selling occurs when multiple vendors offer the same product or mark it sold after office hours.",
-        with: "Typing 'Sold <item>' in WhatsApp instantly locks and deactivates the item across all websites and portals in 0ms."
+        with: "Typing 'Sold <item>' in WhatsApp instantly locks and deactivates the item across all websites and portals."
       },
       {
         without: "Messy vendor messages with informal text, slang, and discounts get misunderstood or overlooked.",
@@ -274,10 +313,20 @@ PRAGMA synchronous = NORMAL;`
     keyBenefits: [
       { stat: "100+ Groups", label: "Simultaneous Sync", desc: "Bot listens to all your supplier WhatsApp groups without manual intervention" },
       { stat: "< 2 Sec", label: "Catalog Update", desc: "Parsed numbers, categories, and rates reflect on your website in under 2 seconds" },
-      { stat: "0ms", label: "Mark Sold Lock", desc: "Texting 'Sold' immediately locks the item, preventing double-selling disasters" },
+      { stat: "Instant", label: "Mark Sold Lock", desc: "Texting 'Sold' immediately locks the item, preventing double selling" },
       { stat: "4.5 Hrs", label: "Daily Time Saved", desc: "Eliminates repetitive manual copy-pasting for your operations staff" }
     ],
     useCases: [
+      {
+        title: "Wholesalers & Distributors",
+        description: "Suppliers send daily stock and rate lists on WhatsApp; your price list, website and sales team always see the latest stock.",
+        badge: "Wholesale"
+      },
+      {
+        title: "Multi-Vendor Marketplaces",
+        description: "Hundreds of sellers list and mark items sold from WhatsApp, with vendor-wise pricing, commission and ledgers handled for you.",
+        badge: "Marketplace"
+      },
       {
         title: "VIP Mobile Numbers & Telecom Wholesale",
         description: "Parse incoming supplier feeds across 200+ WhatsApp groups with automatic category classification (Mirror, 786, Penta).",
@@ -331,7 +380,6 @@ PRAGMA synchronous = NORMAL;`
       { label: "AI Parser", value: "Groq LLaMA 3.3 70B", detail: "Sub-400ms inference for conversational Hinglish supplier text" },
       { label: "Batch Ingestion", value: "10,000 Rows / 3.5s", detail: "High-speed Excel (.xlsx) and CSV batch upload processor" },
       { label: "Database Stack", value: "MongoDB 7.0 Replica Set", detail: "Atomic updateOne operations preventing concurrency collisions" },
-      { label: "Proxy Network", value: "Rotating Residential Pool", detail: "Protects WhatsApp gateway against account restrictions" },
       { label: "Commission Engine", value: "Range-Based Rules", detail: "Auto-computes pricing.nwFinalPrice from vendor rate + tiers" }
     ],
     codeSamples: [
@@ -368,7 +416,7 @@ PRAGMA synchronous = NORMAL;`
       {
         tabTitle: "Instant 'Mark Sold' Lock Code",
         language: "javascript",
-        description: "Atomic MongoDB transaction that deactivates sold inventory across all channels in 0ms",
+        description: "Atomic MongoDB update that deactivates sold inventory across all channels at once",
         code: `// Atomic deactivation handler in vendorService.js
 async function handleVendorSold(productNumber, vendorId) {
   const result = await Product.updateOne(
@@ -406,9 +454,25 @@ async function handleVendorSold(productNumber, vendorId) {
         label: "Staff Salary Savings Equivalent"
       }),
       insight: (groups) =>
-        `Handling ${groups} vendor groups manually takes ~${Math.round(groups * 0.08)} hours every single day. VendorFlow parses these groups automatically in 0 seconds, freeing up 2 full-time staff members.`
+        `Handling ${groups} vendor groups by hand takes about ${Math.round(groups * 0.08)} hours every day. VendorFlow reads these groups automatically, so that time goes back to your team.`
     },
     faqs: [
+      {
+        q: "What is WhatsApp inventory automation?",
+        a: "It is a bot that reads the stock, rates and price lists your vendors send on WhatsApp and updates your inventory on its own, so nobody has to copy messages into Excel. VendorFlow also marks items sold from chat and sends vendors their ledger statements on WhatsApp."
+      },
+      {
+        q: "Does VendorFlow work for products other than mobile numbers?",
+        a: "Yes. It runs live for Numberwale's mobile number network, and the same engine handles item names, sizes, units, rates and discounts for other products. During setup we configure it for the way your vendors write and the fields your inventory needs."
+      },
+      {
+        q: "Can VendorFlow update my website and existing inventory software?",
+        a: "Yes. Stock changes go live on your website, and the Pro Suite pushes every update to your CRM, database or inventory system through real-time webhooks and an API."
+      },
+      {
+        q: "Is there a free trial?",
+        a: "Yes. You can try VendorFlow free for 7 days with a few of your real vendor groups, so you can see stock updates happen before you pay."
+      },
       {
         q: "Do vendors need to download an app or type in a rigid format?",
         a: "No! Vendors simply post in their existing WhatsApp groups the way they always have. Our dual-layer engine (regex + Groq AI) parses informal text, abbreviations, and mixed pricing formats effortlessly."
@@ -422,8 +486,8 @@ async function handleVendorSold(productNumber, vendorId) {
         a: "Yes! Vendors or team members can drop Excel files into the WhatsApp group or admin dashboard. The parser handles 10,000+ rows in under 3.5 seconds, mapping categories and pricing automatically."
       },
       {
-        q: "How does VendorFlow prevent WhatsApp number bans?",
-        a: "VendorFlow runs on Baileys with dedicated residential proxy routing, intelligent message throttling, and authentic mobile handshake emulation, ensuring your bot numbers remain healthy and compliant."
+        q: "Which WhatsApp number does the bot use?",
+        a: "A separate WhatsApp number for your business, linked through WhatsApp's Linked Devices and added to your vendor groups. We recommend keeping it just for the bot, not a personal number, and only adding it to groups where vendors know it is there."
       },
       {
         q: "Can vendors check their balance and payout statements?",
@@ -436,47 +500,52 @@ async function handleVendorSold(productNumber, vendorId) {
   "crm-erp": {
     painPoints: [
       {
-        without: "Broken sequential invoice numbering caused by multi-staff concurrency, triggering tax audit red flags.",
-        with: "Atomic sequential invoice counter guaranteeing legal, gapless GST invoice sequences even during traffic surges."
+        without: "Leads sit in different salespeople's WhatsApp chats. When someone leaves or forgets to follow up, the customer is gone.",
+        with: "Every enquiry lands in one lead list with an owner and a follow-up date, so the whole team can see what is pending."
       },
       {
-        without: "Manual TDS calculations on discounted totals leading to tax mismatches, double deductions, or accounting discrepancies.",
-        with: "Automated sacred financial engine: subtotal → discount → TDS withholding → 18% GST → smart-round currency."
+        without: "Two people make invoices at the same time and end up with the same number, or a number gets skipped before GST filing.",
+        with: "Invoice numbers come from one locked counter, so they run in order with no gaps or duplicates, whoever is billing."
       },
       {
-        without: "Leads and abandoned carts forgotten in spreadsheets without automated follow-ups or owner visibility.",
-        with: "Automated cron auto-conversion turning inactive carts and pending inquiries into assigned leads with reminder queues."
+        without: "TDS, discounts and GST are worked out by hand on a calculator, and the totals don't match what the buyer paid.",
+        with: "The CRM works out discount, TDS and GST on every order the same way, and shows the balance still to be collected."
       },
       {
-        without: "Staff seeing sensitive vendor purchase costs or company bank details without authorization.",
-        with: "Enterprise RBAC (SuperAdmin, Admin, Employee, Accounts) ensuring staff only access what their role requires."
+        without: "Sales staff can see what you pay vendors and how much margin you keep on every deal.",
+        with: "Role-based logins: sales sees customer prices, while vendor rates, payouts and profit stay with the owner and accounts."
       },
       {
-        without: "UPC porting status updates triggering premature payment validation hooks and crashing database saves.",
-        with: "Controlled atomic updateOne transitions that manage UPC lifecycle stages without corrupting accounting records."
+        without: "At month end the accountant collects invoices from Excel, WhatsApp and email and retypes them for GST filing.",
+        with: "Export all invoices and credit notes to Excel, split into B2B and B2C, and hand the file straight to your CA."
       }
     ],
     keyBenefits: [
-      { stat: "100% Legal", label: "Sequential GST", desc: "Gapless invoice number sequences compliant with Indian tax regulations" },
-      { stat: "Sub-50ms", label: "TDS Accuracy", desc: "Automated tax withholding calculations matching Indian banking standards" },
-      { stat: "100%", label: "Your Data", desc: "Inventory, orders and ledgers stay in your own database" },
-      { stat: "Zero Leak", label: "Role-Based RBAC", desc: "Protects supplier profit margins and financial records from unauthorized staff" }
+      { stat: "1 click", label: "GST Invoice", desc: "Make a B2B or B2C tax invoice straight from the order" },
+      { stat: "0 gaps", label: "Invoice Numbering", desc: "Invoice numbers run in order with no skips or duplicates" },
+      { stat: "100%", label: "Your Data", desc: "Leads, orders and ledgers stay in your own database, export anytime" },
+      { stat: "Role-based", label: "Staff Logins", desc: "Each person sees only what their job needs, never your margins" }
     ],
     useCases: [
       {
-        title: "High-Volume E-Commerce & Retail",
-        description: "Issue thousands of sequential GST invoices monthly with TDS withholding, credit notes, and automated customer PDF delivery.",
-        badge: "Tax Compliance"
+        title: "Traders, Distributors & Dealers",
+        description: "Track enquiries from WhatsApp, bill B2B buyers with their GSTIN, record TDS and keep every supplier's payout ledger up to date.",
+        badge: "B2B Billing"
       },
       {
-        title: "Commission & Multi-Vendor Marketplaces",
-        description: "Automated split-settlements: deduct vendor cost, calculate TDS, retain gross margin, and log supplier ledger entries.",
-        badge: "Financial Engine"
+        title: "Multi-Vendor Marketplaces",
+        description: "On each sale, vendor cost goes to the supplier's ledger, TDS is recorded and your margin is logged as profit automatically.",
+        badge: "Vendor Ledgers"
       },
       {
-        title: "Telecom & Service Distribution",
-        description: "Track complex product availability (RTP, CRTP), UPC delivery lifecycle, and activation statuses without spreadsheet chaos.",
-        badge: "Workflow Control"
+        title: "Agencies & Service Businesses",
+        description: "Move leads from first call to signed deal, raise GST invoices for each project and see which salesperson brings in the revenue.",
+        badge: "Sales Pipeline"
+      },
+      {
+        title: "Online Stores & Retail",
+        description: "Abandoned carts and pending orders turn into leads for follow-up, and every paid order gets a numbered GST invoice.",
+        badge: "Lead Recovery"
       }
     ],
     workflowSteps: [
@@ -512,12 +581,12 @@ async function handleVendorSold(productNumber, vendorId) {
       }
     ],
     techSpecs: [
-      { label: "Backend Stack", value: "Node.js 22 + Express Monolith", detail: "Rock-solid REST API with 60+ modular route controllers" },
-      { label: "Financial Engine", value: "precisionUtils Math", detail: "smartRoundCurrency logic matching Indian banking tolerances" },
-      { label: "Tax Invoicing", value: "Sequential GST PDF Engine", detail: "B2B with GSTIN / B2C with QR codes and digital seals" },
-      { label: "Payment Stack", value: "Razorpay + PhonePe Dual Gateway", detail: "Automated webhook reconciliation and failure fallback" },
-      { label: "Cron Supervisors", value: "5 Production Cron Jobs", detail: "Auto-cart conversion, sitemap generation, and daily analytics" },
-      { label: "Security & RBAC", value: "HttpOnly JWT Cookies", detail: "Dual cookie separation (_nw_t customer / c_nw_t admin)" }
+      { label: "Platform", value: "Cloud web app", detail: "Works in any browser on desktop or mobile, nothing to install" },
+      { label: "GST Invoices", value: "B2B and B2C PDF invoices", detail: "B2B with buyer GSTIN, B2C bills, numbered in order with no gaps" },
+      { label: "Tax Handling", value: "GST, TDS and credit notes", detail: "Discount, TDS and GST worked out the same way on every order" },
+      { label: "Payments", value: "Razorpay and PhonePe", detail: "Online payments are matched to orders automatically" },
+      { label: "Exports", value: "Excel and PDF", detail: "Leads, invoices, credit notes and ledgers for your CA" },
+      { label: "Security", value: "Role-based logins", detail: "Secure sessions, separate staff roles and daily backups" }
     ],
     codeSamples: [
       {
@@ -566,7 +635,7 @@ async function getNextInvoiceNumber(financialYear) {
       }
     ],
     calculatorMetric: {
-      title: "Billing & Accounting Operations Savings",
+      title: "Time Saved on Billing",
       label: "Monthly Orders & Invoices",
       unit: "Invoices",
       min: 50,
@@ -578,32 +647,56 @@ async function getNextInvoiceNumber(financialYear) {
         label: "Billing & Reconciliation Hours Saved"
       }),
       calcStat2: (inv) => ({
-        value: `₹${Math.round(inv * 85).toLocaleString("en-IN")}/mo`,
-        label: "Accounting Error Loss Prevented"
+        value: `₹${Math.round(inv * 0.12 * 150).toLocaleString("en-IN")}/mo`,
+        label: "Staff Time Saved (at ₹150/hr)"
       }),
       insight: (inv) =>
-        `Processing ${inv} invoices manually generates an average of 4-8% tax calculation or sequential numbering mismatches. The Core ERP engine automates every invoice, TDS withholding, and vendor payout with 100% precision.`
+        `Making ${inv} invoices a month by hand means typing every order twice, once in the sales sheet and again in the bill. Business CRM makes the GST invoice, TDS entry and vendor ledger entry from the order itself, so your team types it once.`
     },
     faqs: [
       {
-        q: "How does the platform guarantee legal, gapless sequential invoice numbers?",
-        a: "The system uses atomic MongoDB sequence counters. Even if 100 customers pay simultaneously, the database locks each number sequentially, ensuring zero duplicate or skipped invoice numbers during tax audits."
+        q: "What is Business CRM?",
+        a: "Business CRM is a lead management CRM with GST billing built in. Your team tracks every enquiry from the first WhatsApp message to a closed deal, then makes the GST invoice, records TDS and settles vendor payouts from the same order. Owners see sales and real profit on one dashboard."
       },
       {
-        q: "Does the system handle TDS withholding for B2B corporate buyers?",
-        a: "Yes! If a buyer specifies TDS deduction (e.g. 1% or 2%), the engine deducts TDS from the post-discount amount, applies 18% GST on the remainder, and logs the pending TDS certificate requirement in accounts."
+        q: "Can it make GST invoices?",
+        a: "Yes, on the Plus and Pro plans. It makes B2B tax invoices with the buyer's GSTIN and B2C bills as PDFs. Invoice numbers come from one locked counter, so they run in order with no gaps or duplicates, even when several staff are billing at once."
       },
       {
-        q: "Can our staff see sensitive vendor rates or profit margins?",
-        a: "No. Role-Based Access Control (RBAC) ensures sales reps only see customer retail prices. Vendor purchase rates, payout ledgers, and gross profit metrics are strictly restricted to SuperAdmin and Accounts logins."
+        q: "Does it handle TDS for business buyers?",
+        a: "Yes. When a business buyer deducts TDS (for example 1% or 2%), you record it on the order. The CRM adjusts the amount to collect and keeps track of the pending TDS certificate in accounts."
       },
       {
-        q: "What happens if a customer cancels an order or requests a partial refund?",
-        a: "The platform issues legal Credit Notes linked 1:1 with the original GST tax invoice. Status changes use atomic updates to avoid corrupting historical payment balance hooks."
+        q: "Can my sales staff see vendor rates or profit margins?",
+        a: "No. Each staff member gets a role-based login. Sales staff see customer prices only. Vendor purchase rates, payout ledgers and profit figures are visible only to the owner and accounts roles."
       },
       {
-        q: "Can we export reports for monthly GST filing (GSTR-1 and GSTR-3B)?",
-        a: "Yes! You can export one-click Excel and JSON reports categorized by B2B (with buyer GSTIN), B2C large, B2C small, and Credit Notes, matching the exact format required by the GST portal."
+        q: "What happens when a customer cancels or asks for a part refund?",
+        a: "The CRM issues a credit note linked to the original GST invoice, so the invoice series stays intact and your sales and tax totals stay correct."
+      },
+      {
+        q: "Can I export data for GST filing?",
+        a: "Yes. Export invoices and credit notes to Excel, split into B2B (with buyer GSTIN) and B2C, so your CA can prepare GSTR-1 and GSTR-3B without retyping anything."
+      },
+      {
+        q: "Does it replace Tally or my accounting software?",
+        a: "Business CRM covers leads, orders, sales invoices, credit notes and vendor ledgers. Many businesses keep Tally or their CA's software for full books of accounts and use the Excel export to move sales data across."
+      },
+      {
+        q: "Can leads come in from WhatsApp automatically?",
+        a: "Yes. Enquiries from your website, from ChatBox (our WhatsApp team inbox) and from the AI Sales Bot can be added as leads automatically and assigned to a salesperson, with a WhatsApp alert to them on the Plus plan."
+      },
+      {
+        q: "How many staff can use it?",
+        a: "Basic CRM includes up to 3 staff logins, Plus CRM up to 10, and Pro ERP has unlimited staff logins. There are no extra per-user charges within a plan."
+      },
+      {
+        q: "Is my data safe, and can I take it with me?",
+        a: "Your data is backed up automatically every day. You can export your leads, invoices and ledgers to Excel at any time, and the Pro plan runs on your own private database."
+      },
+      {
+        q: "How long does setup take?",
+        a: "Basic CRM is usually ready within 48 hours. Plus and Pro take a little longer because we first set up your products, tax rates, invoice format and staff roles. We share a timeline before we start."
       }
     ]
   },
@@ -1129,8 +1222,8 @@ function autofillCustomerForm(customerData) {
     ]
   },
 
-  // ─── 07. WAVECONNECT (SHARED TEAM INBOX PLATFORM) ───
-  waveconnect: {
+  // ─── 07. CHATBOX (SHARED TEAM INBOX PLATFORM) ───
+  chatbox: {
     painPoints: [
       {
         without: "High per-agent SaaS subscription fees that aggressively penalize you every time your team grows.",
@@ -1150,7 +1243,7 @@ function autofillCustomerForm(customerData) {
       },
       {
         without: "Third-party WhatsApp software marking up Meta's official conversation charges by 20% to 50%.",
-        with: "Direct Meta Cloud API billing with zero middleman markups, plus 1,000 free service conversations every month."
+        with: "Direct Meta Cloud API billing with 0% markup. Replies inside the 24-hour customer service window stay free."
       }
     ],
     keyBenefits: [
@@ -1160,6 +1253,21 @@ function autofillCustomerForm(customerData) {
       { stat: "Sub-50ms", label: "Webhook Sync", desc: "Instant automated push of customer inquiries and contacts to your CRM database" }
     ],
     useCases: [
+      {
+        title: "E-commerce & D2C Brands",
+        description: "Abandoned cart recovery, COD order confirmation, order and delivery updates, and festive sale broadcasts on WhatsApp.",
+        badge: "E-commerce"
+      },
+      {
+        title: "Real Estate",
+        description: "Capture property enquiries from Click-to-WhatsApp ads, share brochures and book site visits from one shared number.",
+        badge: "Real Estate"
+      },
+      {
+        title: "Education & Coaching",
+        description: "Answer admission enquiries, send fee reminders and share class updates with students and parents.",
+        badge: "Education"
+      },
       {
         title: "Omnichannel Customer Support & Sales",
         description: "Handle incoming customer queries across WhatsApp, email, and live website chat in a single unified dashboard.",
@@ -1219,7 +1327,7 @@ function autofillCustomerForm(customerData) {
       {
         tabTitle: "Incoming Message Webhook",
         language: "json",
-        description: "Payload dispatched automatically by WaveConnect to your CRM when a customer sends a message",
+        description: "Payload dispatched automatically by ChatBox to your CRM when a customer sends a message",
         code: `{
   "event": "message_created",
   "id": 1092,
@@ -1248,7 +1356,7 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "api_access_token": process.env.WAVECONNECT_API_KEY
+    "api_access_token": process.env.CHATBOX_API_KEY
   },
   body: JSON.stringify({
     content: "Your order #9042 has been confirmed! Our team will dispatch shortly.",
@@ -1274,24 +1382,56 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
         label: "Annual Bottom-Line Savings"
       }),
       insight: (_agents) =>
-        `Standard WhatsApp SaaS platforms charge heavy increments for each additional agent. WaveConnect delivers lean per-agent pricing and lower per-message rates, saving your business significantly as your team expands.`
+        `Standard WhatsApp SaaS platforms charge heavy increments for each additional agent. ChatBox delivers lean per-agent pricing and lower per-message rates, saving your business significantly as your team expands.`
     },
     faqs: [
       {
-        q: "What is WaveConnect and how is it different from normal WhatsApp Web?",
-        a: "Normal WhatsApp Web only allows limited linked devices, has no team collision detection, no lead assignment, and no private internal notes. WaveConnect is an enterprise-grade shared inbox where 50+ staff members can log in simultaneously, get assigned specific tickets, leave internal notes, and manage customer conversations professionally."
+        q: "What is ChatBox and how is it different from normal WhatsApp Web?",
+        a: "Normal WhatsApp Web only allows limited linked devices, has no team collision detection, no lead assignment, and no private internal notes. ChatBox is an enterprise-grade shared inbox where 50+ staff members can log in simultaneously, get assigned specific tickets, leave internal notes, and manage customer conversations professionally."
       },
       {
-        q: "How does WaveConnect's pricing compare as our team expands?",
-        a: "WaveConnect is built with lean per-agent economics and lower per-message rates than traditional platforms, ensuring your communication stack scales affordably without exorbitant seat-penalties."
+        q: "How does ChatBox's pricing compare as our team expands?",
+        a: "ChatBox is built with lean per-agent economics and lower per-message rates than traditional platforms, ensuring your communication stack scales affordably without exorbitant seat-penalties."
+      },
+      {
+        q: "What is the WhatsApp Business API?",
+        a: "The WhatsApp Business API (WhatsApp Cloud API) is Meta's official platform for businesses to message customers at scale. Unlike the WhatsApp Business app, it lets many agents reply from one number, send bulk broadcasts to opted-in customers, automate replies and connect to your CRM. ChatBox gives you the API plus a ready shared team inbox."
+      },
+      {
+        q: "How is the WhatsApp Business API different from the WhatsApp Business app?",
+        a: "The WhatsApp Business app runs on one phone with a few linked devices and has no proper team features. The WhatsApp Business API has no device limit, supports unlimited agents, bulk broadcast campaigns, automation, chat assignment, analytics and integrations. It is the option for teams that handle many customer chats every day."
+      },
+      {
+        q: "How much does the WhatsApp Business API cost?",
+        a: "There are two parts. Meta charges for template messages by category (marketing, utility and authentication) at its official India rates, and replies within 24 hours of a customer's message are free. ChatBox adds one flat plan price (₹699/month for 2 agents, ₹1,299 for 5, ₹2,199 for 15), with 0% markup on Meta charges and no per-user fees."
+      },
+      {
+        q: "How do I get the WhatsApp green tick?",
+        a: "The green tick (verified business badge, now shown as Meta Verified for some accounts) is granted by Meta to notable, verified businesses. We complete your Meta business verification, set up your official WhatsApp API number and prepare and submit the green tick application for you. Approval is decided by Meta."
+      },
+      {
+        q: "Can I use my existing WhatsApp number with the API?",
+        a: "Yes. Your current number can be moved to the WhatsApp Business API. We guide you through the migration so you keep the same number customers already know."
       },
       {
         q: "Can we send bulk broadcast messages to our customers?",
         a: "Yes! You can upload customer segments and send official Meta-approved template broadcasts with 100% compliance, complete with delivery and read receipt analytics."
       },
       {
-        q: "Can WaveConnect integrate with our existing CRM or database?",
-        a: "Yes! WaveConnect fires instant webhooks on every incoming message and contact creation, enabling automatic two-way synchronization with any custom CRM, MongoDB, PostgreSQL, or Google Sheets."
+        q: "Can ChatBox integrate with our existing CRM or database?",
+        a: "Yes! ChatBox fires instant webhooks on every incoming message and contact creation, enabling automatic two-way synchronization with any custom CRM, MongoDB, PostgreSQL, or Google Sheets."
+      },
+      {
+        q: "Do I need customer consent to send WhatsApp broadcasts?",
+        a: "Yes. WhatsApp requires customers to opt in before you send them marketing messages. ChatBox lets you tag opted-in contacts, build segments and send only Meta-approved templates, which keeps your number's quality rating healthy."
+      },
+      {
+        q: "Can I recover abandoned carts and confirm COD orders on WhatsApp?",
+        a: "Yes. Your store or website can call the ChatBox API to send abandoned cart reminders, COD confirmation messages, order confirmations and shipping updates on WhatsApp. Customer replies land in the shared team inbox."
+      },
+      {
+        q: "Does ChatBox work with Click-to-WhatsApp ads?",
+        a: "Yes. When someone taps your Facebook or Instagram Click-to-WhatsApp ad, the chat opens on your ChatBox number and appears in the shared inbox so your sales team can reply right away."
       },
       {
         q: "How are incoming chats routed among team members?",

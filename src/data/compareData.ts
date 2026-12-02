@@ -1,94 +1,3 @@
-export interface CompetitorRow {
-  feature: string;
-  techwale: string;
-  wati: string;
-  gallabox: string;
-  aisensyInterakt: string;
-  traditionalCrm: string;
-}
-
-export const competitorComparisonRows: CompetitorRow[] = [
-  {
-    feature: "Pricing model",
-    techwale: "Flat ₹699–₹2,199/mo (no per-user fees)",
-    wati: "Per-seat + tier upgrades (₹2,499+/mo)",
-    gallabox: "Quarterly/annual lock-in + seat limits",
-    aisensyInterakt: "₹999–₹1,500+/mo + paid add-ons",
-    traditionalCrm: "₹1,000–₹3,000+ per user/month",
-  },
-  {
-    feature: "Meta WhatsApp API markup",
-    techwale: "0% markup (pay Meta directly)",
-    wati: "Markup on conversation credits",
-    gallabox: "Standard BSP conversation rates",
-    aisensyInterakt: "Wallet top-up / markup on tiers",
-    traditionalCrm: "Requires 3rd-party BSP connector",
-  },
-  {
-    feature: "Data & database ownership",
-    techwale: "Your own private PostgreSQL database",
-    wati: "Shared vendor cloud",
-    gallabox: "Shared vendor cloud",
-    aisensyInterakt: "Shared vendor cloud",
-    traditionalCrm: "Shared vendor cloud",
-  },
-  {
-    feature: "GST invoicing, TDS & ERP",
-    techwale: "Built-in CRM + GST/TDS ERP",
-    wati: "Not included (external CRM needed)",
-    gallabox: "Basic pipeline only",
-    aisensyInterakt: "Not included",
-    traditionalCrm: "Separate accounting add-on",
-  },
-  {
-    feature: "Employee phone chat monitoring",
-    techwale: "TeamWA QR monitoring included/add-on",
-    wati: "Not available",
-    gallabox: "Not available",
-    aisensyInterakt: "Not available",
-    traditionalCrm: "Not available",
-  },
-  {
-    feature: "Vendor WhatsApp stock automation",
-    techwale: "VendorFlow AI & Excel bot",
-    wati: "Not available",
-    gallabox: "Not available",
-    aisensyInterakt: "Not available",
-    traditionalCrm: "Custom integration required",
-  },
-  {
-    feature: "Custom software & onboarding",
-    techwale: "24–48 hr setup by Mumbai engineers",
-    wati: "Self-serve / ticket support",
-    gallabox: "Self-serve / onboarding call",
-    aisensyInterakt: "Self-serve / ticket support",
-    traditionalCrm: "Months of agency consulting",
-  },
-];
-
-export const compareFaqs = [
-  {
-    question: "Why is TechWale cheaper than Wati and Gallabox for growing teams?",
-    answer:
-      "Most WhatsApp Business API providers charge per user seat or lock you into quarterly/annual plans with conversation markups. TechWale charges one flat monthly fee starting at ₹699/mo with zero per-user fees and zero markup on official Meta API charges.",
-  },
-  {
-    question: "Can I migrate from Wati, Gallabox, AiSensy, or Interakt to TechWale?",
-    answer:
-      "Yes. Because WaveConnect runs on the official Meta WhatsApp Cloud API, our Mumbai engineering team migrates your approved templates, contacts, and routing workflows in 24 to 48 hours with minimal downtime.",
-  },
-  {
-    question: "How does TechWale compare to Zoho CRM or HubSpot for Indian businesses?",
-    answer:
-      "Zoho and HubSpot are general CRMs that charge per user and require third-party plugins for WhatsApp. TechWale combines a shared WhatsApp team inbox, GST invoicing, TDS ledgers, and lead pipelines in one flat-rate system built for Indian workflows.",
-  },
-  {
-    question: "Does TechWale also build custom software and ERP systems?",
-    answer:
-      "Yes. Beyond our 7 ready-to-launch platforms, our Mumbai software team customizes workflows, builds bespoke ERP/CRM modules, and integrates with Tally, Razorpay, Shopify, and internal databases.",
-  },
-];
-
 export const toolsFaqs = [
   {
     question: "Is the TechWale WhatsApp Link & QR Code Generator completely free?",
@@ -103,12 +12,12 @@ export const toolsFaqs = [
   {
     question: "How do I handle hundreds of chats once customers click my WhatsApp link?",
     answer:
-      "Once your link brings in leads, a single phone quickly becomes a bottleneck. WaveConnect connects your official WhatsApp number to a shared team inbox with auto-assignment, private notes, and an AI sales bot for ₹699/month flat.",
+      "Once your link brings in leads, a single phone quickly becomes a bottleneck. ChatBox connects your official WhatsApp number to a shared team inbox with auto-assignment, private notes, and an AI sales bot for ₹699/month flat.",
   },
   {
     question: "How much does the WhatsApp Business API cost in India?",
     answer:
-      "Meta charges per conversation category (marketing, utility, authentication, or service). With TechWale WaveConnect, you pay Meta's official rates directly with 0% markup plus a flat ₹699–₹2,199/month platform fee.",
+      "Meta charges per template message by category (marketing, utility or authentication), and replies within the 24-hour customer service window are free. With TechWale ChatBox, you pay Meta's official rates directly with 0% markup plus a flat ₹699–₹2,199/month platform fee.",
   },
 ];
 

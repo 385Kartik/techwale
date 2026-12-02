@@ -12,7 +12,6 @@ const CURRENT_YEAR = new Date().getFullYear();
 const company = [
   ["All platforms", "/services"],
   ["Pricing", "/pricing"],
-  ["Compare vs Wati & Gallabox", "/compare"],
   ["Free WhatsApp Tools", "/tools"],
   ["Custom Software Mumbai", "/custom-software"],
   ["About us", "/about"],

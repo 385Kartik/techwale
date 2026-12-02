@@ -8,7 +8,7 @@ import { plainCopy, plainFeatures } from "@/data/plainCopy";
 import { bundledPackages } from "@/data/pricing";
 import { companyContact } from "@/data/company";
 import { homeFaqs, pricingFaqs } from "@/data/faqs";
-import { compareFaqs, customSoftwareFaqs, toolsFaqs } from "@/data/compareData";
+import { customSoftwareFaqs, toolsFaqs } from "@/data/compareData";
 import { getSeo, SITE_NAME, SITE_URL } from "./meta";
 
 type Node = Record<string, unknown>;
@@ -91,6 +91,100 @@ const breadcrumbs = (path: string, name: string): Node => {
   };
 };
 
+/** Extra search descriptors per platform: former names and the category terms people search for. */
+const softwareDescriptors: Record<string, { alternateName?: string[]; applicationSubCategory?: string; keywords?: string[] }> = {
+  chatbox: {
+    alternateName: ["WaveConnect", "ChatBox WhatsApp Business API", "TechWale ChatBox"],
+    applicationSubCategory: "WhatsApp Business API platform",
+    keywords: [
+      "WhatsApp Business API",
+      "WhatsApp Business API provider India",
+      "WhatsApp Cloud API",
+      "WhatsApp shared team inbox",
+      "multi-agent WhatsApp",
+      "bulk WhatsApp messages",
+      "WhatsApp broadcast",
+      "WhatsApp marketing software",
+      "WhatsApp automation",
+      "WhatsApp CRM",
+      "green tick verification",
+      "Click-to-WhatsApp ads",
+      "abandoned cart recovery on WhatsApp",
+      "COD order confirmation",
+      "Wati alternative",
+      "Gallabox alternative",
+      "KwikEngage alternative",
+      "AiSensy alternative",
+      "Interakt alternative",
+    ],
+  },
+  chatsy: {
+    alternateName: ["TeamWA", "TeamWA Panel", "TechWale ChatSy"],
+    applicationSubCategory: "Employee WhatsApp monitoring software",
+    keywords: [
+      "employee WhatsApp monitoring software",
+      "WhatsApp monitoring software",
+      "WhatsApp team monitor",
+      "WhatsApp tracking for sales teams",
+      "monitor sales team WhatsApp",
+      "monitor multiple WhatsApp numbers",
+      "WhatsApp call log tracking",
+      "WhatsApp call recording",
+      "deleted WhatsApp message backup",
+      "WhatsApp keyword alerts",
+      "lead leakage",
+      "sales team accountability",
+      "DPDP Act employee monitoring",
+      "StaffPeek alternative",
+      "Callyzer alternative",
+      "TeleCRM alternative",
+    ],
+  },
+  vendorflow: {
+    alternateName: ["VendorFlow Gateway", "TechWale VendorFlow"],
+    applicationSubCategory: "WhatsApp inventory and vendor management bot",
+    keywords: [
+      "WhatsApp inventory management",
+      "WhatsApp inventory automation",
+      "WhatsApp stock update bot",
+      "vendor stock management software",
+      "vendor management software",
+      "supplier price list automation",
+      "multi-vendor inventory management",
+      "bulk Excel inventory upload",
+      "inventory management software for wholesalers",
+      "inventory management for distributors",
+      "prevent double selling",
+      "vendor ledger statement on WhatsApp",
+      "WhatsApp group automation",
+      "AI price list parser",
+    ],
+  },
+  "crm-erp": {
+    alternateName: ["TechWale CRM", "TechWale ERP", "Business CRM & ERP"],
+    applicationSubCategory: "CRM and GST billing software",
+    keywords: [
+      "CRM software India",
+      "CRM for small business",
+      "lead management software",
+      "sales CRM",
+      "WhatsApp CRM",
+      "GST billing software",
+      "GST invoice software",
+      "CRM with GST invoicing",
+      "ERP software for small business",
+      "TDS tracking",
+      "credit note software",
+      "vendor ledger software",
+      "Zoho CRM alternative",
+      "LeadSquared alternative",
+      "Kylas alternative",
+      "Vyapar alternative",
+      "myBillBook alternative",
+    ],
+  },
+};
+
 const offer = (name: string, monthlyFee: string, setupFee: string, page: string): Node => ({
   "@type": "Offer",
   name,
@@ -139,10 +233,6 @@ export const getSchema = (pathname: string): Node | null => {
     });
   }
 
-  if (path === "/compare") {
-    graph.push(faqPage(compareFaqs));
-  }
-
   if (path === "/tools") {
     graph.push(faqPage(toolsFaqs), {
       "@type": "WebApplication",
@@ -165,6 +255,7 @@ export const getSchema = (pathname: string): Node | null => {
       "@type": "SoftwareApplication",
       "@id": `${url(path)}#software`,
       name: service.shortName,
+      ...softwareDescriptors[service.id],
       description: plainCopy[service.id]?.sub ?? service.description,
       url: url(path),
       image: `${SITE_URL}${service.image}`,

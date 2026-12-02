@@ -77,7 +77,7 @@ const priority = (p) =>
     ? "1.0"
     : p.startsWith("/legal/")
       ? "0.2"
-      : p.startsWith("/services") || ["/pricing", "/compare", "/tools", "/custom-software"].includes(p)
+      : p.startsWith("/services") || ["/pricing", "/tools", "/custom-software"].includes(p)
         ? "0.9"
         : "0.6";
 
@@ -110,9 +110,29 @@ ${servicesData
   .map((s) => `- [${s.shortName}](${SITE_URL}/services/${s.id}): ${getSeo(`/services/${s.id}`).description}`)
   .join("\n")}
 
+## About ChatBox (formerly WaveConnect)
+ChatBox is TechWale's WhatsApp Business API platform for Indian businesses, and an alternative to Wati, Gallabox, KwikEngage, AiSensy and Interakt. It runs on Meta's official WhatsApp Cloud API and includes a shared team inbox for many agents on one number, bulk WhatsApp broadcasts with approved templates, automation rules, Click-to-WhatsApp ad leads, order, COD and abandoned cart messages through its API, reports, and CRM webhooks. TechWale handles Meta business verification, template approval and the green tick application.
+How it differs: flat monthly plans (₹699 for 2 agents, ₹1,299 for 5 agents, ₹2,199 for 15 agents) with no per-user charges, and Meta message charges passed through at 0% markup. As of December 2026, Wati and Gallabox list plans billed quarterly with a fixed number of users and charge extra per additional user. Setup is done by TechWale engineers in Mumbai in 24 to 48 hours.
+Best for: D2C and e-commerce brands, real estate, education, healthcare, travel and service businesses whose sales and support teams work on WhatsApp.
+
+## About ChatSy (formerly TeamWA)
+ChatSy is TechWale's employee WhatsApp monitoring software for sales teams in India, and an alternative to StaffPeek, Callyzer and TeleCRM for WhatsApp tracking. Each employee links their company phone through WhatsApp Linked Devices with a QR scan (no app install). Managers then see every customer chat, call log and recording, deleted message and keyword alert across the team in one dashboard, with team tags and role-based access. Data stays in the business's own private database.
+Pricing: ₹799 per month for 2 phones, ₹1,799 for 6 phones, ₹3,499 for 15 phones.
+It is meant for company-owned numbers, used with employee notice and a written monitoring policy in line with India's DPDP Act, 2023.
+Best for: real estate, brokerages, education counsellors, distributors and other sales teams that sell on WhatsApp.
+
+## About VendorFlow
+VendorFlow is TechWale's WhatsApp inventory automation bot for wholesalers, distributors and multi-vendor marketplaces in India. Vendors send stock, rates, discounts and Excel or CSV price lists in their WhatsApp groups the way they already do. VendorFlow reads the messages (including informal Hinglish), updates the inventory and website, applies the business's margin or commission rules, marks items sold when a vendor types "Sold" to stop double selling, and sends vendors PDF ledger statements on WhatsApp. It runs the live Numberwale.com vendor network across 100+ supplier groups.
+Pricing: ₹1,499 per month (up to 10 vendor groups), ₹1,999 (up to 35 groups, Excel upload and AI parsing), ₹2,499 (unlimited groups, PDF ledgers, CRM webhooks). 7-day free trial.
+Unlike general inventory software, vendors don't need to log in anywhere: WhatsApp is the input.
+
+## About Business CRM
+Business CRM is TechWale's lead management CRM with GST billing for Indian traders, distributors, dealers, agencies and service businesses. It tracks every lead from the first WhatsApp message to a closed deal, assigns leads to salespeople with follow-up reminders, makes numbered B2B (with GSTIN) and B2C GST invoices from the order, records TDS deducted by business buyers, issues credit notes linked to the original invoice, keeps vendor payout ledgers and shows net profit per sale. Staff get separate role-based logins (owner, sales, accounts, logistics). Leads, invoices and ledgers export to Excel or PDF for the CA.
+Pricing: Basic CRM ₹799 per month (lead management, up to 3 staff), Plus CRM ₹1,799 (GST invoicing, staff roles, lead auto-assignment, up to 10 staff), Pro ERP ₹2,999 (TDS, credit notes, vendor ledgers, audit logs, unlimited staff, private database). One-time setup from ₹4,999.
+Unlike a sales-only CRM or a billing-only app, leads and GST invoices live in the same system, so nothing is typed twice.
+
 ## More
 - [Pricing](${SITE_URL}/pricing): ${getSeo("/pricing").description}
-- [Compare vs Wati & Gallabox](${SITE_URL}/compare): ${getSeo("/compare").description}
 - [Free WhatsApp Tools](${SITE_URL}/tools): ${getSeo("/tools").description}
 - [Custom Software & ERP Mumbai](${SITE_URL}/custom-software): ${getSeo("/custom-software").description}
 - [About](${SITE_URL}/about)

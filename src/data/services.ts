@@ -37,17 +37,17 @@ export interface ServiceItem {
 
 export const servicesData: ServiceItem[] = [
   {
-    id: "waveconnect",
-    title: "WaveConnect — WhatsApp Shared Team Inbox",
-    shortName: "WaveConnect",
+    id: "chatbox",
+    title: "ChatBox — WhatsApp Business API & Shared Team Inbox",
+    shortName: "ChatBox",
     category: "whatsapp",
     categoryLabel: "WhatsApp Platform",
-    tagline: "Sovereign multi-agent platform. One WhatsApp number handled by your entire sales & support team.",
-    description: "Enterprise multi-agent WhatsApp inbox built on high-performance multi-tenant infrastructure. Let multiple staff members chat simultaneously from one official WhatsApp number, assign incoming leads, leave internal private notes, and sync contacts directly with your CRM.",
-    tags: ["Shared Team Inbox", "Multi-Agent WhatsApp", "Lead Auto-Assignment", "Collision Prevention", "Official Meta Cloud API"],
-    image: "/showcase/waveconnect-team-inbox.webp",
+    tagline: "Official WhatsApp Business API platform. Bulk broadcasts, automation and one shared inbox for your whole sales & support team.",
+    description: "ChatBox is a WhatsApp Business API platform for Indian businesses. Get your official WhatsApp API number with green tick verification help, send bulk WhatsApp broadcast campaigns with approved message templates, automate replies, and let multiple agents chat from one number in a shared team inbox that syncs with your CRM.",
+    tags: ["WhatsApp Business API", "Shared Team Inbox", "Bulk WhatsApp Broadcast", "WhatsApp Automation", "Green Tick Verification", "Multi-Agent WhatsApp", "WhatsApp CRM"],
+    image: "/showcase/chatbox-team-inbox.webp",
     mockupType: "browser",
-    previewSubtitle: "chat.wavesandwires.in / live-team-inbox",
+    previewSubtitle: "techwale.in/chatbox",
     previewMetric: { val: "50+ Agents", label: "Simultaneous Multi-User Chat" },
     features: [
       "Multi-Agent Support: Multiple team members operate from a single official WhatsApp number",
@@ -55,6 +55,8 @@ export const servicesData: ServiceItem[] = [
       "Collision Prevention: Live indicators show when a colleague is already typing a response",
       "Automated Routing & Assignment: Direct round-robin or department-based lead routing (Sales, Support)",
       "Bulk Broadcast Campaigns: Send personalized WhatsApp updates and offers with official opt-in templates",
+      "WhatsApp Automation: Auto-replies, away messages, canned responses and rule-based chat routing",
+      "Click-to-WhatsApp Ads: Leads from Facebook and Instagram ads land straight in the shared team inbox",
       "Instant CRM Webhooks: Automatically push new WhatsApp conversations and contact details to your database"
     ],
     deliverables: [
@@ -63,16 +65,16 @@ export const servicesData: ServiceItem[] = [
       "Agent accounts setup with granular permissions and team segregation",
       "REST API access token for automated outbound alerts and CRM synchronization"
     ],
-    techStack: ["Docker", "WaveConnect Engine", "Node.js", "PostgreSQL", "Redis", "Meta Cloud API"],
+    techStack: ["Docker", "ChatBox Engine", "Node.js", "PostgreSQL", "Redis", "Meta Cloud API"],
     icon: "MessageSquare",
-    logo: "/brand/waveconnect-logo.webp",
+    logo: "/brand/chatbox-logo.webp",
     badge: "Most Popular",
     liveStatus: "🟢 Live Production Ready",
     externalUrl: "https://chat.wavesandwires.in",
-    externalUrlLabel: "Launch WaveConnect Live Console",
+    externalUrlLabel: "Launch ChatBox Live Console",
     demoNote: "Production multi-tenant platform active at chat.wavesandwires.in",
     architectureNotes: "Containerized Rails engine with asynchronous Sidekiq message queues and Redis pub/sub for sub-50ms message delivery.",
-    targetAudience: "Sales teams, customer support departments, retail stores, and service companies handling 50+ inquiries daily.",
+    targetAudience: "D2C and e-commerce brands, real estate, education, healthcare, travel and service businesses that sell and support customers on WhatsApp.",
     plans: [
       {
         name: "Basic",
@@ -114,17 +116,17 @@ export const servicesData: ServiceItem[] = [
     ]
   },
   {
-    id: "teamwa",
-    title: "TeamWA Panel — Centralized WhatsApp & Call Monitoring Hub",
-    shortName: "TeamWA Panel",
+    id: "chatsy",
+    title: "ChatSy — Employee WhatsApp Monitoring & Call Tracking Software",
+    shortName: "ChatSy",
     category: "whatsapp",
-    categoryLabel: "Employee Oversight",
-    tagline: "Track and audit every employee's sales conversations across all office phones in one unified screen.",
-    description: "A centralized command dashboard for business owners. Every sales executive links their office phone via a dedicated QR link, and management gets a real-time global feed of all client chats, sent proposals, deleted messages, and deals closing on ground.",
-    tags: ["TeamWA Panel", "Employee Monitoring", "Multi-Session Baileys", "Audit Dashboard", "Sales Ticker", "Anti-Leak Security"],
-    image: "/showcase/teamwa-panel.webp",
+    categoryLabel: "WhatsApp Team Monitoring",
+    tagline: "Employee WhatsApp monitoring for sales teams. Every chat and call on your company phones, in one manager dashboard.",
+    description: "ChatSy is WhatsApp monitoring software for business owners and sales managers. Each sales executive links their company phone with a QR scan, and you get one dashboard with every customer chat, call log, deleted message and keyword alert across your team, so leads stop leaking and follow-ups stop getting missed.",
+    tags: ["Employee WhatsApp Monitoring", "WhatsApp Team Monitor", "Sales Team Tracking", "Call Log Tracking", "Deleted Message Backup", "Keyword Alerts", "Multiple WhatsApp Numbers"],
+    image: "/showcase/chatsy-dashboard.webp",
     mockupType: "browser",
-    previewSubtitle: "teamwa.wavesandwires.in / multi-session-live",
+    previewSubtitle: "techwale.in/chatsy",
     previewMetric: { val: "175,630+ Messages", label: "Multi-Session Live Chat Stream" },
     features: [
       "Centralized Command Center: Boss views all employee chats across the company in a single web dashboard",
@@ -132,7 +134,7 @@ export const servicesData: ServiceItem[] = [
       "Department Filtering: Segregate chats by tags like 'Field Sales', 'Support', 'North Region', or 'Accounts'",
       "Live Message Ticker: Real-time streaming WebSocket feed of every inbound and outbound message",
       "Data Preservation: Deleted messages and sent media records stored securely in your private SQLite/Postgres DB",
-      "Zero Per-Seat License: Connect all office phones at flat monthly costs without per-phone penalties"
+      "Flat Plan Pricing: 2, 6 or 15 phones per plan at one monthly price, with no per-message charges"
     ],
     deliverables: [
       "1-Click Ubuntu VPS Deployment with automated self-healing PM2 process supervisor",
@@ -142,14 +144,14 @@ export const servicesData: ServiceItem[] = [
     ],
     techStack: ["Node.js 22 LTS", "@whiskeysockets/baileys", "SQLite (WAL Mode)", "Socket.io", "Tailwind CSS"],
     icon: "Users",
-    logo: "/brand/teamwa-logo.webp",
+    logo: "/brand/chatsy-logo.webp",
     badge: "High Security",
     liveStatus: "🟢 Production Tested",
     externalUrl: "https://chat.wavesandwires.in/team-chat/docs.html",
-    externalUrlLabel: "View TeamWA Live Panel & Demo",
+    externalUrlLabel: "View ChatSy Live Panel & Demo",
     demoNote: "1-Click automated deployment ready on Ubuntu 24.04 LTS",
     architectureNotes: "Ultra-efficient memory footprint (~180MB RAM per active Baileys session) with SQLite Write-Ahead Logging preventing lock contentions.",
-    targetAudience: "Brokerages, real estate agencies, trading desks, sales teams, and businesses safeguarding client relationships.",
+    targetAudience: "Sales teams, real estate agencies, brokerages, education counsellors, distributors and any business whose staff sell to customers on company WhatsApp numbers.",
     plans: [
       {
         name: "Basic",
@@ -192,16 +194,16 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "vendorflow",
-    title: "VendorFlow Gateway — WhatsApp Stock & Vendor Automation",
+    title: "VendorFlow — WhatsApp Inventory & Vendor Stock Management Bot",
     shortName: "VendorFlow",
     category: "bot",
-    categoryLabel: "Vendor Automation",
-    tagline: "Vendors upload stock & mark sold directly via WhatsApp chat or Excel. Zero manual data entry.",
-    description: "The engine that powers Numberwale's multi-vendor supply chain. Vendors simply text numbers, discounts, and port types into their WhatsApp group, or upload an Excel file. The neural AI parser automatically standardizes the inventory and syncs your database instantly.",
-    tags: ["Vendor WhatsApp Bot", "Automated Inventory Ingestion", "Excel Bulk Upload", "PDF Ledger Statements", "Groq AI Parsing"],
+    categoryLabel: "WhatsApp Inventory Automation",
+    tagline: "WhatsApp inventory automation for wholesalers and multi-vendor businesses. Vendors send stock and price lists in chat, your catalog updates itself.",
+    description: "VendorFlow is a WhatsApp bot for vendor and supplier stock management. Vendors post stock, rates and discounts in their WhatsApp group the way they already do, or drop an Excel price list. VendorFlow reads it, updates your inventory and website, marks items sold the moment a vendor says so, and sends vendors their ledger statements on WhatsApp. It runs the live Numberwale.com vendor network every day.",
+    tags: ["WhatsApp Inventory Management", "Vendor Stock Management", "Supplier Price List Automation", "Bulk Excel Upload", "Multi-Vendor Inventory", "Vendor Ledger on WhatsApp"],
     image: "/showcase/vendorflow-command-hub.webp",
     mockupType: "browser",
-    previewSubtitle: "vendorflow.numberwale.com / enterprise-hub",
+    previewSubtitle: "techwale.in/vendorflow",
     previewMetric: { val: "108+ Active Groups", label: "1,010 Sold · 2,580 Added Live" },
     features: [
       "Natural Language Parsing: Vendors write '9820011111 - 2500 RTP Less 10%' — bot parses price, port, and discount flawlessly",
@@ -219,13 +221,14 @@ export const servicesData: ServiceItem[] = [
     ],
     techStack: ["Node.js", "Baileys", "Groq AI (LLaMA-3)", "MongoDB / PostgreSQL", "ExcelJS", "PDFKit"],
     icon: "Workflow",
+    logo: "/brand/vendorflow-logo.webp",
     badge: "TechWale Native",
     liveStatus: "🟢 Production Proven",
     externalUrl: "https://chat.wavesandwires.in/team-chat/docs.html",
     externalUrlLabel: "Inspect VendorFlow API & Specs",
     demoNote: "Powers the live Numberwale.com vendor network processing thousands of numbers daily.",
-    architectureNotes: "Dual-layer extraction: High-speed Regex engine handles standard formats at 0ms latency; Groq AI neural fallback handles unformatted text.",
-    targetAudience: "Wholesalers, distributors, mobile number brokers, hardware suppliers, and multi-vendor marketplaces.",
+    architectureNotes: "Dual-layer extraction: a fast rule-based parser handles standard formats in milliseconds; a Groq AI fallback handles unformatted text.",
+    targetAudience: "Wholesalers, distributors, multi-vendor marketplaces, electronics and hardware suppliers, and any business that gets stock and rates from many vendors on WhatsApp.",
     plans: [
       {
         name: "Basic",
@@ -268,30 +271,31 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "crm-erp",
-    title: "Business CRM & Enterprise Admin ERP",
+    title: "Business CRM — Lead Management CRM with GST Billing & ERP",
     shortName: "Business CRM",
     category: "crm",
-    categoryLabel: "Core Operations",
-    tagline: "From lightweight lead management to complete enterprise ERP with GST, TDS, and financial workflows.",
-    description: "Tailor-made management dashboards engineered for commercial operations. Choose between the fast, clean lightweight lead CRM or the battle-hardened TechWale ERP equipped with sequential GST invoicing, TDS calculation, credit notes, and automated commission reconciliation.",
-    tags: ["Custom CRM", "TechWale ERP", "GST Invoicing", "TDS Calculation", "Vendor Settlements", "Role-Based RBAC"],
+    categoryLabel: "CRM & GST Billing",
+    tagline: "Lead management, GST invoicing, TDS and vendor ledgers in one CRM built for Indian businesses.",
+    description: "A sales CRM and GST billing software in one dashboard. Track every lead from the first WhatsApp message to a closed deal, make numbered GST invoices, record TDS and credit notes, settle vendor payouts and see your real profit, with separate logins for each staff role.",
+    tags: ["Lead Management CRM", "GST Billing Software", "TDS & Credit Notes", "Vendor Ledgers", "Staff Roles", "Sales Reports"],
     image: "/showcase/crm-admin-command-center.webp",
     mockupType: "browser",
-    previewSubtitle: "admin.numberwale.com / core-erp",
-    previewMetric: { val: "100% Tax Compliant", label: "Automated GST, TDS & Invoices" },
+    previewSubtitle: "techwale.in/crm-erp",
+    previewMetric: { val: "GST-ready", label: "Invoices, TDS and credit notes" },
     features: [
-      "Custom Lead Pipeline: Track inquiries from initial WhatsApp touchpoint to closed deal",
-      "Sequential GST Invoicing: Strict compliant tax documents generated via automated financial calculators",
-      "TDS & Margin Logic: Auto-calculates tax deductions, vendor payouts, and net profit per transaction",
-      "Credit Notes & Adjustments: Atomic balance adjustments protecting accounting integrity",
-      "Role-Based Access Control (RBAC): Separate logins for SuperAdmin, Sales Executive, Accounts, and Logistics",
-      "Deep Analytics & Audit Logs: Complete history of every inventory change, price shift, and order status transition"
+      "Lead Management: Track every enquiry from the first WhatsApp message to a closed deal",
+      "GST Invoicing: Numbered B2B and B2C tax invoices made from the order in one click",
+      "TDS & Profit: TDS, vendor payouts and your margin on each sale worked out for you",
+      "Credit Notes: Cancellations and refunds linked to the original invoice",
+      "Staff Roles: Separate logins for owners, sales, accounts and logistics",
+      "Reports & History: Sales reports, staff performance and a full log of every change"
     ],
     deliverables: [
-      "Secure cloud-hosted React CRM interface customized with your business branding",
-      "Database setup with automated daily backups and zero data loss architecture",
-      "Staff user management and onboarding tutorial walkthrough",
-      "Excel and PDF export capabilities across all leads, orders, and financial summaries"
+      "A cloud CRM dashboard with your business name and logo",
+      "Your products, tax rates and staff roles set up for you",
+      "Automatic daily backups of your data",
+      "Staff logins and an onboarding walkthrough for your team",
+      "Excel and PDF export for leads, orders, invoices and ledgers"
     ],
     techStack: ["React 19", "TypeScript", "Tailwind CSS", "Node.js / Express", "MongoDB / Supabase", "shadcn/ui"],
     icon: "Database",
@@ -299,16 +303,16 @@ export const servicesData: ServiceItem[] = [
     liveStatus: "🟢 Production Grade",
     externalUrl: "https://chat.wavesandwires.in",
     externalUrlLabel: "View Live Admin Dashboard Demo",
-    demoNote: "Proven architecture handling complex telecom and distribution financials with 100% tax accuracy.",
-    architectureNotes: "Strict pre-save hooks and atomic MongoDB/PostgreSQL updates ensure zero rounding errors on currency and taxes.",
-    targetAudience: "Trading firms, high-ticket dealerships, agencies, and businesses outgrowing messy Excel sheets.",
+    demoNote: "Runs daily sales, GST invoicing and vendor payouts on the live Numberwale.com admin panel.",
+    architectureNotes: "Invoice numbers come from a single locked counter, so two staff billing at once never get the same number.",
+    targetAudience: "Traders, distributors, dealers, agencies and service businesses whose leads live on WhatsApp and whose billing still lives in Excel.",
     plans: [
       {
-        name: "Basic CRM (WW Style)",
+        name: "Basic CRM",
         setupFee: "₹4,999",
         monthlyFee: "₹799 / mo",
         features: [
-          "Lightweight React + Supabase Dashboard",
+          "Simple, fast lead management dashboard",
           "Lead Management & Customer Directory",
           "Order Status Pipeline (New, In-Progress, Closed)",
           "1-Click Export to Excel",
@@ -337,7 +341,7 @@ export const servicesData: ServiceItem[] = [
           "Automated TDS, GST & Vendor Settlement Engine",
           "Credit Notes & Adjustment Ledger",
           "Advanced Analytics & Executive Performance Reports",
-          "Unlimited Staff Accounts & Full Sovereign DB Setup"
+          "Unlimited Staff Accounts & Your Own Private Database"
         ]
       }
     ]

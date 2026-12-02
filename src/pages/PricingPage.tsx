@@ -17,10 +17,10 @@ const waLink = (text: string) =>
 
 const comparisonRows = [
   { feature: "Online store", starter: "Basic store", dealer: "Add-on", enterprise: "Full e-commerce store" },
-  { feature: "CRM and invoicing", starter: "Basic lead CRM", dealer: "Operations CRM", enterprise: "Full ERP with GST and TDS" },
-  { feature: "WaveConnect team inbox", starter: "2 agents", dealer: "4–5 agents", enterprise: "15 agents, unlimited teams" },
-  { feature: "TeamWA phone and call monitor", starter: "Add-on", dealer: "4–6 phones", enterprise: "Up to 15 phones" },
-  { feature: "VendorFlow stock bot", starter: "Add-on", dealer: "AI and Excel upload", enterprise: "Includes PDF ledgers" },
+  { feature: "Business CRM with GST billing", starter: "Basic lead CRM", dealer: "Operations CRM", enterprise: "Full ERP with GST and TDS" },
+  { feature: "ChatBox WhatsApp API & team inbox", starter: "2 agents", dealer: "4–5 agents", enterprise: "15 agents, unlimited teams" },
+  { feature: "ChatSy WhatsApp & call monitoring", starter: "Add-on", dealer: "4–6 phones", enterprise: "Up to 15 phones" },
+  { feature: "VendorFlow WhatsApp inventory bot", starter: "Add-on", dealer: "AI and Excel upload", enterprise: "Includes PDF ledgers" },
   { feature: "AI sales assistant", starter: "Basic menu replies", dealer: "Add-on", enterprise: "Full AI assistant" },
   { feature: "Hosting, SSL and speed network", starter: "Included", dealer: "Included", enterprise: "Included, high availability" },
   { feature: "Daily database backups", starter: "Included", dealer: "Included", enterprise: "Included, with fast recovery" },
@@ -33,15 +33,12 @@ export const PricingPage: React.FC = () => {
       <PageHero
         title="Simple, flat pricing."
         accent="No surprises"
-        sub="One monthly price per plan, however many people use it. Pick a ready-made bundle, or choose just the platforms you need."
+        sub="One monthly price per plan, with no per-user charges. Pick a ready-made bundle, or choose just the platforms you need."
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
           {[["#bundles", "Bundles"], ["#platforms", "Single platforms"], ["#faq", "Questions"]].map(([href, label]) => (
             <a key={href} href={href} className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">{label}</a>
           ))}
-          <Link to="/compare" className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
-            Compare vs Wati & Gallabox
-          </Link>
         </div>
       </PageHero>
 

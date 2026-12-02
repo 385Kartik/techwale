@@ -14,7 +14,7 @@ export const homeFaqs = [
   },
   {
     question: "Do you use the official WhatsApp API?",
-    answer: "WaveConnect connects through the official Meta WhatsApp Cloud API. Other tools, like TeamWA, link your team's office phones using a quick QR scan.",
+    answer: "ChatBox connects through the official Meta WhatsApp Cloud API. Other tools, like ChatSy, link your team's office phones using a quick QR scan.",
   },
   {
     question: "Can I start small and add more later?",
@@ -31,12 +31,12 @@ export const pricingFaqs = [
   {
     question: "Who pays for official WhatsApp conversation charges?",
     answer:
-      "Meta charges a small fee per conversation for the official WhatsApp Business API. You pay it directly to Meta with no markup from us. Tools that link phones by QR code, like TeamWA and our vendor bots, have no per-message charges.",
+      "Meta charges a small fee per template message for the official WhatsApp Business API, and replies within 24 hours of a customer message are free. You pay it directly to Meta with no markup from us. Tools that link phones by QR code, like ChatSy and our vendor bots, have no per-message charges.",
   },
   {
-    question: "Can I try VendorFlow or WaveConnect before paying?",
+    question: "Can I try VendorFlow or ChatBox before paying?",
     answer:
-      "Yes. We offer a 7-day risk-free trial for VendorFlow and WaveConnect, so you can see automatic stock updates and shared chat routing for yourself.",
+      "Yes. We offer a 7-day risk-free trial for VendorFlow and ChatBox, so you can see automatic stock updates and shared chat routing for yourself.",
   },
   {
     question: "How fast will we be live?",
