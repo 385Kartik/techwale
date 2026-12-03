@@ -81,19 +81,19 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
       "Lead management CRM with GST invoicing, TDS, credit notes and vendor ledgers in one dashboard. Staff roles, Excel export, WhatsApp leads. From ₹799/mo.",
   },
   storefront: {
-    title: "Fast E-Commerce Website with UPI Payments | TechWale",
+    title: "WebCraft: Fast E-Commerce Website with UPI Payments | TechWale",
     description:
-      "A quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. From ₹2,999 per year.",
+      "WebCraft builds a quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. From ₹2,999 per year.",
   },
   "ai-customer-bot": {
-    title: "WhatsApp AI Chatbot in Hindi & English | TechWale",
+    title: "AI Sales Bot: WhatsApp AI Chatbot in Hindi & English | TechWale",
     description:
       "An AI WhatsApp assistant that answers customers 24/7, recommends products and passes hot leads to your team. Hindi, Hinglish and English.",
   },
   "browser-extension": {
-    title: "Price Comparison Chrome Extension Development | TechWale",
+    title: "PriceChecker: Marketplace Price Comparison Extension | TechWale",
     description:
-      "Compare prices on Amazon, Flipkart and Croma in one click, capture product data and auto-fill forms with a custom Chrome extension.",
+      "PriceChecker compares prices on Amazon, Flipkart and Croma in one click, captures product data and auto-fills forms with a custom Chrome extension.",
   },
 };
 

@@ -349,7 +349,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "storefront",
     title: "High-Performance Website & E-Commerce Portal",
-    shortName: "Storefront Web",
+    shortName: "WebCraft",
     category: "web",
     categoryLabel: "Web & E-Commerce",
     tagline: "Sub-second React customer portal with real-time inventory search, smart filters & instant checkout.",
@@ -478,7 +478,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "browser-extension",
     title: "Multi-Store Chrome Scraper & Automation Extension",
-    shortName: "Chrome Extension",
+    shortName: "PriceChecker",
     category: "tool",
     categoryLabel: "Workflow Tools",
     tagline: "Live price comparison scraper across Amazon, Flipkart & Croma with automated form filling.",
