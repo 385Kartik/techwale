@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
@@ -31,7 +31,26 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
   const { pathname } = useLocation();
+
+  const openDropdown = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setDropdownOpen(false);
+      closeTimerRef.current = null;
+    }, 200);
+  };
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -66,8 +85,8 @@ export const Navbar: React.FC = () => {
 
         <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
           <div
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
+            onMouseEnter={openDropdown}
+            onMouseLeave={scheduleCloseDropdown}
             onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}
           >
             <button
@@ -83,7 +102,11 @@ export const Navbar: React.FC = () => {
 
             {/* full-width panel under the header; pt-3 keeps hover alive across the gap */}
             {dropdownOpen && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full w-[min(880px,calc(100vw-2rem))] pt-1">
+              <div
+                onMouseEnter={openDropdown}
+                onMouseLeave={scheduleCloseDropdown}
+                className="absolute left-1/2 -translate-x-1/2 top-full w-[min(880px,calc(100vw-2rem))] pt-2 -mt-2"
+              >
                 <div className="rounded-xl bg-white shadow-[0_30px_70px_-20px_rgba(15,23,42,0.25)] ring-1 ring-black/5 overflow-hidden whitespace-normal">
                   <div className="grid grid-cols-2 gap-1 p-3">
                     {servicesData.map((s) => (
