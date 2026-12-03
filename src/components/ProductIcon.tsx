@@ -25,8 +25,8 @@ export const ProductIcon: React.FC<{ id: string }> = ({ id }) => {
   const Icon = icons[id] ?? Zap;
   return (
     <span
-      className={`h-11 shrink-0 rounded-xl flex items-center justify-center overflow-hidden ${
-        logos[id] ? "w-28 bg-white ring-1 ring-black/10 px-2 py-1.5" : `w-11 ${ring}`
+      className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center overflow-hidden ${
+        logos[id] ? "bg-white ring-1 ring-black/10 p-1" : ring
       }`}
     >
       {logos[id] ? <img src={logos[id]} alt="" className="w-full h-full object-contain" /> : <Icon className="w-5 h-5" />}

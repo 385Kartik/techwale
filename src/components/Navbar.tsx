@@ -74,8 +74,8 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
-        isScrolled || mobileOpen ? "bg-paper/90 backdrop-blur-xl shadow-[0_1px_0_rgba(23,19,15,0.10)] py-2" : "bg-transparent py-4"
+      className={`sticky top-0 z-50 w-full py-2 transition-colors duration-200 ${
+        isScrolled || mobileOpen ? "bg-paper/95 backdrop-blur-xl shadow-[0_1px_0_rgba(23,19,15,0.10)]" : "bg-transparent"
       }`}
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-6">
