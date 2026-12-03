@@ -4,6 +4,7 @@ import { companyContact } from "@/data/company";
 import { servicesData } from "@/data/services";
 import { getStartedSteps } from "@/data/plainCopy";
 import { FluidGradientBackground } from "@/components/FluidGradientBackground";
+import { saveLead } from "@/lib/leadsStore";
 import { Phone, Mail, MapPin, Check } from "lucide-react";
 
 const field =
@@ -28,6 +29,15 @@ export const ContactPage: React.FC = () => {
       `Need: ${value("message")}`,
     ].filter(Boolean);
     const url = `https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+    void saveLead({
+      name: value("name"),
+      email: value("email") || "—",
+      countryCode: "",
+      phone: value("phone") || "—",
+      products: [value("product") || "General Enquiry"],
+      deliverables: value("message") ? [value("message")] : [],
+      source: "contact",
+    });
     window.open(url, "_blank", "noopener");
     setSentUrl(url);
   };

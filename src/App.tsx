@@ -5,10 +5,12 @@ import { RouteMeta } from "@/components/RouteMeta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { FloatingScrollbar } from "@/components/FloatingScrollbar";
+import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import {
   AboutPage,
+  AdminLeadsPage,
   ContactPage,
   CustomSoftwarePage,
   IntegrationsPage,
@@ -64,6 +66,7 @@ export const App: React.FC = () => {
               <Route path="/integrations" element={<IntegrationsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/admin" element={<AdminLeadsPage />} />
               <Route path="/legal/:slug" element={<LegalPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
@@ -72,6 +75,7 @@ export const App: React.FC = () => {
         <Footer />
         <WhatsAppFloatingButton />
         <FloatingScrollbar />
+        <LeadCapturePopup />
       </div>
     </>
   );

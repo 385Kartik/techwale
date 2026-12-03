@@ -22,6 +22,7 @@ export const LegalPage = page(() => import("@/pages/LegalPage").then((m) => m.Le
 export const ServiceDetailPage = page(() => import("@/pages/ServiceDetailPage").then((m) => m.ServiceDetailPage));
 export const ToolsPage = page(() => import("@/pages/ToolsPage").then((m) => m.ToolsPage));
 export const CustomSoftwarePage = page(() => import("@/pages/CustomSoftwarePage").then((m) => m.CustomSoftwarePage));
+export const AdminLeadsPage = page(() => import("@/pages/AdminLeadsPage").then((m) => m.AdminLeadsPage));
 
 const all = [
   ServicesPage,
@@ -33,6 +34,7 @@ const all = [
   ServiceDetailPage,
   ToolsPage,
   CustomSoftwarePage,
+  AdminLeadsPage,
 ];
 
 export const preloadAll = () => Promise.all(all.map((p) => p.preload()));
@@ -45,6 +47,7 @@ const byPath: Record<string, { preload: () => Promise<void> }> = {
   "/contact": ContactPage,
   "/tools": ToolsPage,
   "/custom-software": CustomSoftwarePage,
+  "/admin": AdminLeadsPage,
 };
 
 export const preloadRoute = (pathname: string): Promise<void> => {

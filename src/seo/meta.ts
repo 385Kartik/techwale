@@ -134,6 +134,16 @@ export const getSeo = (pathname: string): Seo => {
     };
   }
 
+  if (path === "/admin") {
+    return {
+      path,
+      title: `Admin Leads | ${SITE_NAME}`,
+      description: "TechWale internal leads administration panel.",
+      image: og("default"),
+      noindex: true,
+    };
+  }
+
   return {
     path,
     title: `Page not found | ${SITE_NAME}`,
