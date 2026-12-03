@@ -53,7 +53,7 @@ export const POPUP_PRODUCTS: PopupProductOption[] = [
   },
   {
     id: "storefront",
-    label: "Storefront Web (E-Commerce)",
+    label: "WebCraft (E-Commerce)",
     tagline: "I need a fast online store with UPI",
     deliverables: plainFeatures.storefront?.map((f) => f.title) ?? [],
   },
@@ -65,7 +65,7 @@ export const POPUP_PRODUCTS: PopupProductOption[] = [
   },
   {
     id: "browser-extension",
-    label: "Chrome Extension",
+    label: "PriceChecker (Chrome Extension)",
     tagline: "Compare competitor prices & auto-fill forms",
     deliverables: plainFeatures["browser-extension"]?.map((f) => f.title) ?? [],
   },
