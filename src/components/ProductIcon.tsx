@@ -3,13 +3,13 @@ import { Database, Globe, Bot, Zap } from "lucide-react";
 import { plainCopy, defaultCopy } from "@/data/plainCopy";
 
 const logos: Record<string, string> = {
-  chatbox: "/brand/chatbox-logo.jpg",
-  chatsy: "/brand/chatsy-logo.jpg",
-  vendorflow: "/brand/vendorflow-logo.jpg",
-  "crm-erp": "/brand/crm-erp-logo.jpg",
-  storefront: "/brand/webcraft-logo.jpg",
-  "ai-customer-bot": "/brand/ai-sales-bot-logo.jpg",
-  "browser-extension": "/brand/price-checker-logo.jpg",
+  chatbox: "/brand/chatbox-logo.jpg?v=2",
+  chatsy: "/brand/chatsy-logo.jpg?v=2",
+  vendorflow: "/brand/vendorflow-logo.jpg?v=2",
+  "crm-erp": "/brand/crm-erp-logo.jpg?v=2",
+  storefront: "/brand/webcraft-logo.jpg?v=2",
+  "ai-customer-bot": "/brand/ai-sales-bot-logo.jpg?v=2",
+  "browser-extension": "/brand/price-checker-logo.jpg?v=2",
 };
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
