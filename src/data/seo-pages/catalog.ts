@@ -163,4 +163,13 @@ export const catalog: DocMeta[] = [
     metaDescription: "Why WhatsApp bans or restricts business numbers, how quality rating and messaging limits work on the API, and the steps that keep your number safe.",
     updated: UPDATED,
   },
+  {
+    kind: "guide",
+    path: "/guides/click-to-whatsapp-ads",
+    name: "Click-to-WhatsApp ads",
+    metaTitle: "Click-to-WhatsApp Ads: Setup Guide for India | TechWale",
+    metaDescription: "How to set up Click-to-WhatsApp ads in Meta Ads Manager, what the free 7-day entry point window covers, and how to answer every ad lead fast on WhatsApp.",
+    updated: UPDATED,
+    og: "chatbox",
+  },
 ];
