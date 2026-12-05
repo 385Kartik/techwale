@@ -9,7 +9,8 @@ import { pathToFileURL } from "node:url";
 const root = process.cwd();
 const dist = resolve(root, "dist");
 const ssr = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")).href);
-const { render, getSeo, getSchema, INDEXABLE_PATHS, SITE_URL, SITE_NAME, servicesData, companyContact } = ssr;
+const { render, getSeo, getSchema, INDEXABLE_PATHS, SITE_URL, SITE_NAME, servicesData, companyContact, seoDocs } = ssr;
+const [solutions, industries, guides] = ["solution", "industry", "guide"].map((k) => seoDocs.filter((d) => d.kind === k));
 
 const template = await readFile(resolve(dist, "index.html"), "utf8");
 const HEAD = /<!--seo-head-->[\s\S]*?<!--\/seo-head-->/;
@@ -72,14 +73,18 @@ for (const path of INDEXABLE_PATHS) {
 await page("/404", "404.html");
 
 const today = new Date().toISOString().slice(0, 10);
-const priority = (p) =>
-  p === "/"
-    ? "1.0"
-    : p.startsWith("/legal/")
-      ? "0.2"
-      : p.startsWith("/services") || ["/pricing", "/tools", "/custom-software"].includes(p)
-        ? "0.9"
-        : "0.6";
+const docOf = (p) => seoDocs.find((d) => d.path === p);
+const priority = (p) => {
+  const doc = docOf(p);
+  if (p === "/") return "1.0";
+  if (p.startsWith("/legal/")) return "0.2";
+  if (doc) return doc.kind === "solution" ? "0.9" : doc.kind === "industry" ? "0.8" : "0.7";
+  if (p.startsWith("/services") || ["/pricing", "/tools", "/custom-software"].includes(p)) return "0.9";
+  if (["/guides", "/industries"].includes(p)) return "0.7";
+  return "0.6";
+};
+// Search pages carry their own fact-check date; everything else changes with each deploy.
+const lastmod = (p) => docOf(p)?.updated ?? today;
 
 await writeFile(
   resolve(dist, "sitemap.xml"),
@@ -88,7 +93,7 @@ await writeFile(
 ${INDEXABLE_PATHS.map((p) => {
   const s = servicesData.find((x) => p === `/services/${x.id}`);
   const image = s ? `\n    <image:image><image:loc>${SITE_URL}${s.image}</image:loc></image:image>` : "";
-  return `  <url>\n    <loc>${SITE_URL}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority(p)}</priority>${image}\n  </url>`;
+  return `  <url>\n    <loc>${SITE_URL}${p}</loc>\n    <lastmod>${lastmod(p)}</lastmod>\n    <priority>${priority(p)}</priority>${image}\n  </url>`;
 }).join("\n")}
 </urlset>
 `
@@ -134,6 +139,15 @@ Pricing (per month; yearly / quarterly / monthly billing): Starter ₹1,299 / �
 Business CRM is TechWale's lead management CRM with GST billing for Indian businesses: lead se lekar GST bill tak, ek hi jagah. Leads are auto-assigned, reshuffled and followed up with reminders; website form and JustDial leads come in automatically; orders, payments and GST bills sit in the same dashboard, with a separate CA login, server hosting and daily backups. Sales + Billing adds Gallabox WhatsApp integration and ad campaign reports. Complete adds vendor accounts and commissions, Razorpay/PhonePe payments and website orders.
 Pricing: Lead ₹999 per month, Sales + Billing ₹1,499, Complete ₹1,999. Extra users ₹999 per 2 users per month. Prices exclude 18% GST. Annual agreement with one month free on annual advance payment; quarterly billing is 10% higher. One-time setup fee quoted after a demo, paid 50% at start and 50% at go-live.
 Not included: mobile app, calling or call recording, government e-invoicing and Tally sync.
+
+## WhatsApp solutions
+${solutions.map((d) => `- [${d.name}](${SITE_URL}${d.path}): ${d.metaDescription}`).join("\n")}
+
+## By industry
+${industries.map((d) => `- [${d.name}](${SITE_URL}${d.path}): ${d.metaDescription}`).join("\n")}
+
+## Guides
+${guides.map((d) => `- [${d.name}](${SITE_URL}${d.path}): ${d.answer}`).join("\n")}
 
 ## More
 - [Pricing](${SITE_URL}/pricing): ${getSeo("/pricing").description}

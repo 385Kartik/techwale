@@ -1259,7 +1259,7 @@ function autofillCustomerForm(customerData) {
       },
       {
         without: "Third-party WhatsApp software marks up Meta's official conversation charges.",
-        with: "Meta's charges at official rates with 0% markup. Replies inside the 24-hour customer service window stay free."
+        with: "Meta's charges at official rates with 0% markup. The first 1,000 customer-service replies per number each month stay free."
       }
     ],
     keyBenefits: [
@@ -1423,7 +1423,7 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
       },
       {
         q: "How much does the WhatsApp Business API cost?",
-        a: "There are two parts. Meta charges for template messages by category (marketing, utility and authentication) at its official India rates, and replies within 24 hours of a customer's message are free. ChatBox adds your plan price, from ₹1,199/month on yearly billing, with 0% markup on Meta charges and no setup fee."
+        a: "There are two parts. Meta charges for template messages by category (marketing, utility and authentication) at its official India rates, and the first 1,000 customer-service replies per number each month are free (Meta charges beyond that since 1 October 2026). ChatBox adds your plan price, from ₹1,199/month on yearly billing, with 0% markup on Meta charges and no setup fee."
       },
       {
         q: "How do I get the WhatsApp green tick?",

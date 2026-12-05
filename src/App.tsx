@@ -17,9 +17,11 @@ import {
   LegalPage,
   PricingPage,
   ServiceDetailPage,
+  SeoDocPage,
   ServicesPage,
   ToolsPage,
 } from "@/routes";
+import { SEO_DOC_PATHS } from "@/seo/meta";
 
 // Scroll to top on route navigation (links with a #section keep their own position)
 const ScrollToTop: React.FC = () => {
@@ -68,6 +70,9 @@ export const App: React.FC = () => {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/admin" element={<AdminLeadsPage />} />
               <Route path="/legal/:slug" element={<LegalPage />} />
+              {[...SEO_DOC_PATHS].map((p) => (
+                <Route key={p} path={p} element={<SeoDocPage />} />
+              ))}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

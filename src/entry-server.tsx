@@ -9,6 +9,7 @@ export { getSeo, INDEXABLE_PATHS, SITE_URL, SITE_NAME } from "./seo/meta";
 export { getSchema } from "./seo/schema";
 export { servicesData } from "./data/services";
 export { companyContact } from "./data/company";
+export { seoDocs } from "./data/seo-pages/content";
 
 export async function render(path: string): Promise<string> {
   await preloadAll();

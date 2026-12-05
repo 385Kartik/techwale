@@ -9,6 +9,9 @@ import { companyContact } from "@/data/company";
 import { homeFaqs, pricingFaqs } from "@/data/faqs";
 import { customSoftwareFaqs, toolsFaqs } from "@/data/compareData";
 import { getSeo, SITE_NAME, SITE_URL } from "./meta";
+import { hubs, isHub } from "@/data/seo-pages";
+import { getDoc } from "@/data/seo-pages/content";
+import { plainText } from "@/components/RichText";
 
 type Node = Record<string, unknown>;
 
@@ -83,6 +86,8 @@ const serviceList = (): Node => ({
 const breadcrumbs = (path: string, name: string): Node => {
   const trail: [string, string][] = [["Home", "/"]];
   if (path.startsWith("/services/")) trail.push(["Platforms", "/services"]);
+  if (path.startsWith("/guides/")) trail.push(["Guides", "/guides"]);
+  if (path.startsWith("/industries/")) trail.push(["Industries", "/industries"]);
   trail.push([name, path]);
   return {
     "@type": "BreadcrumbList",
@@ -234,7 +239,8 @@ export const getSchema = (pathname: string): Node | null => {
   if (path === "/") {
     graph.push(serviceList(), faqPage(homeFaqs));
   } else {
-    graph.push(breadcrumbs(path, service?.shortName ?? seo.title.split(/[|:]/)[0].trim()));
+    const docName = getDoc(path)?.name ?? (isHub(path) ? hubs[path].name : undefined);
+    graph.push(breadcrumbs(path, service?.shortName ?? docName ?? seo.title.split(/[|:]/)[0].trim()));
   }
 
   if (path === "/services") graph.push(serviceList());
@@ -262,6 +268,51 @@ export const getSchema = (pathname: string): Node | null => {
 
   if (path === "/custom-software") {
     graph.push(faqPage(customSoftwareFaqs), serviceList());
+  }
+
+  if (isHub(path)) {
+    graph.push({
+      "@type": "ItemList",
+      itemListElement: hubs[path].docs.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.name, url: url(d.path) })),
+    });
+  }
+
+  const doc = getDoc(path);
+  if (doc) {
+    graph.push(faqPage(doc.faqs));
+    if (doc.kind === "guide") {
+      graph.push({
+        "@type": "Article",
+        "@id": `${url(path)}#article`,
+        headline: `${doc.h1} ${doc.accent}`,
+        description: doc.metaDescription,
+        abstract: doc.answer,
+        datePublished: doc.published,
+        dateModified: doc.updated,
+        inLanguage: "en-IN",
+        mainEntityOfPage: { "@id": `${url(path)}#webpage` },
+        image: seo.image,
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        articleSection: "Guides",
+        wordCount: [doc.answer, ...doc.sections.flatMap((s) => [s.heading, ...(s.body ?? []), ...(s.bullets ?? []), ...(s.steps ?? []).map((st) => `${st.title} ${st.body}`)])]
+          .map(plainText)
+          .join(" ")
+          .split(/\s+/).length,
+      });
+    } else {
+      graph.push({
+        "@type": "Service",
+        "@id": `${url(path)}#service`,
+        name: doc.name,
+        serviceType: doc.name,
+        description: doc.metaDescription,
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "Country", name: "India" },
+        url: url(path),
+        ...(doc.kind === "industry" ? { audience: { "@type": "BusinessAudience", name: `${doc.name} businesses` } } : {}),
+      });
+    }
   }
 
   if (service) {

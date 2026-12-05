@@ -36,7 +36,7 @@ export const pricingFaqs = [
   {
     question: "Who pays for official WhatsApp conversation charges?",
     answer:
-      "Meta charges a small fee per template message on the official WhatsApp Business API, and replies within 24 hours of a customer's message are free. You pay these at Meta's official rates. ChatSy links phones by QR code and has no per-message charges.",
+      "Meta charges a small fee per template message on the official WhatsApp Business API, and the first 1,000 customer-service replies per number each month are free. You pay these at Meta's official rates. ChatSy links phones by QR code and has no per-message charges.",
   },
   {
     question: "What are AI credits in Vani AI?",

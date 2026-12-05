@@ -1,0 +1,72 @@
+# Keyword map
+
+One page per search intent. Before writing a page, check its keyword is not already owned below.
+
+## Tracked keywords → page that owns them
+
+| Keyword | Page |
+|---|---|
+| whatsapp crm | /whatsapp-crm |
+| whatsapp crm india | /whatsapp-crm |
+| best whatsapp crm | /guides/how-to-choose-a-whatsapp-crm |
+| whatsapp business api | /whatsapp-business-api |
+| whatsapp business api provider india | /whatsapp-business-api |
+| whatsapp team inbox | /whatsapp-team-inbox |
+| multiple agents one whatsapp number | /whatsapp-team-inbox |
+| whatsapp chatbot for business | /whatsapp-chatbot |
+| whatsapp chatbot hindi | /whatsapp-chatbot |
+| bulk whatsapp marketing | /whatsapp-broadcast |
+| whatsapp broadcast | /whatsapp-broadcast |
+| whatsapp green tick | /whatsapp-green-tick |
+| whatsapp business api pricing india | /guides/whatsapp-business-api-pricing-india |
+| whatsapp business app vs api | /guides/whatsapp-business-app-vs-api |
+| zoho crm whatsapp integration | /guides/zoho-crm-whatsapp-integration |
+| whatsapp message templates | /guides/whatsapp-message-templates |
+| whatsapp business number banned | /guides/whatsapp-business-number-banned |
+| whatsapp crm for real estate | /industries/real-estate |
+| whatsapp for education | /industries/education |
+| whatsapp for d2c | /industries/ecommerce-d2c |
+| whatsapp inventory management | /industries/wholesale-distribution |
+| whatsapp for clinics | /industries/healthcare |
+| whatsapp crm for travel agency | /industries/travel |
+| employee whatsapp monitoring | /services/chatsy |
+| crm with gst billing | /services/crm-erp |
+| whatsapp link generator | /tools |
+| click to whatsapp ads | /guides/click-to-whatsapp-ads |
+
+## Competitors to watch (sitemaps)
+
+- https://gallabox.com/sitemap.xml
+- https://www.wati.io/sitemap.xml
+- https://www.interakt.shop/sitemap.xml
+- https://aisensy.com/sitemap.xml
+- https://www.zoho.com/crm/whatsapp-integration.html (Zoho's WhatsApp page, for feature changes; returned 404 on 2026-12-05, find the new URL)
+
+## Backlog (write top first; move to the table above when published)
+
+Guides
+1. Meta business verification: documents accepted in India
+2. How to move an existing number to the WhatsApp Business API
+3. WhatsApp opt-in: how to collect it the right way
+4. WhatsApp quality rating and messaging limits explained
+5. WhatsApp display name rejected: why and how to fix
+6. WhatsApp catalogue for business: setup and selling tips
+7. WhatsApp Flows: forms inside WhatsApp, with examples
+8. Is employee WhatsApp monitoring legal in India? (DPDP Act, 2023)
+9. JustDial lead management: stop losing JustDial enquiries
+10. WhatsApp marketing ideas for Diwali and festive sales
+11. WhatsApp abandoned cart recovery for Indian D2C stores
+12. COD order confirmation on WhatsApp: cut RTO for Indian D2C (Interakt covers it, 2026-12-05)
+13. Facebook lead ads to WhatsApp: reply to form leads instantly (Gallabox, Interakt cover it)
+14. WhatsApp drip campaigns: follow-ups that don't annoy (Gallabox, Interakt; ChatBox Growth has drip)
+15. WhatsApp payment reminders and collections for Indian SMBs (Gallabox, Interakt)
+16. WhatsApp voice calling for business (Interakt covers it; ChatBox Pro has voice calls)
+
+Industries
+1. Automobile dealers (Gallabox has /industry/automotive)
+2. Insurance and loan agents (NBFC / DSA) (Gallabox has /industry/finance)
+3. Jewellers
+4. Restaurants and cloud kitchens
+5. Salons and spas
+6. Interior designers
+7. Logistics and transport (Gallabox has /industry/logistics-transportation)

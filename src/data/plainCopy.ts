@@ -212,7 +212,7 @@ export const plainExplainer: Record<string, { heading: string; paragraphs: strin
     paragraphs: [
       "The WhatsApp Business API (now called the WhatsApp Cloud API) is Meta's official way for businesses to message customers at scale. The free WhatsApp Business app works on one phone with a few linked devices. The API has no such limit: your whole team can reply from one number, you can send bulk broadcasts to opted-in customers, and you can automate replies and connect WhatsApp to your CRM.",
       "ChatBox is the software that sits on top of the API. You get a shared inbox for WhatsApp and Instagram, a chatbot, campaigns and lead tools, and we handle the Meta setup: business verification, display name approval, message template approval and the green tick application.",
-      "Meta charges for template messages by category (marketing, utility and authentication). Replies to a customer within 24 hours of their last message are free. With ChatBox you pay Meta's official rates with 0% markup, plus your plan price, with no setup fee.",
+      "Meta charges for template messages by category (marketing, utility and authentication). The first 1,000 customer-service replies per number each month are free; Meta charges for replies beyond that since 1 October 2026. With ChatBox you pay Meta's official rates with 0% markup, plus your plan price, with no setup fee.",
     ],
     terms: [
       "WhatsApp Business API",
