@@ -399,7 +399,7 @@ export const solutions: SolutionContent[] = [
       },
     ],
     products: ["chatbox"],
-    related: ["/whatsapp-business-api", "/guides/whatsapp-message-templates", "/guides/whatsapp-business-api-pricing-india", "/industries/ecommerce-d2c"],
+    related: ["/whatsapp-business-api", "/guides/whatsapp-message-templates", "/guides/whatsapp-business-api-pricing-india", "/guides/click-to-whatsapp-ads", "/industries/ecommerce-d2c"],
     waText: "Hi TechWale! I want to run WhatsApp broadcast campaigns from my official number.",
   },
   {

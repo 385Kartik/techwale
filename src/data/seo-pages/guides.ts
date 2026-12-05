@@ -62,7 +62,7 @@ export const guides: GuideContent[] = [
         bullets: [
           "Keep order and payment messages strictly informational so they stay in the utility category.",
           "Send marketing to segments that bought or engaged recently, not your whole list.",
-          "Use Click-to-WhatsApp ads for acquisition; the entry point window makes those conversations free.",
+          "Use [Click-to-WhatsApp ads](/guides/click-to-whatsapp-ads) for acquisition; the free entry point window makes those conversations free for up to 7 days.",
           "Reply fast, so conversations stay inside the customer service window.",
         ],
       },
@@ -86,7 +86,7 @@ export const guides: GuideContent[] = [
         answer: "No. Meta never charges for messages a customer sends to your business.",
       },
     ],
-    related: ["/whatsapp-business-api", "/whatsapp-broadcast", "/guides/whatsapp-message-templates", "/pricing"],
+    related: ["/whatsapp-business-api", "/whatsapp-broadcast", "/guides/whatsapp-message-templates", "/guides/click-to-whatsapp-ads", "/pricing"],
     waText: "Hi TechWale! I want to estimate my WhatsApp Business API cost.",
     published: "2026-12-05",
     readMinutes: 6,
@@ -405,5 +405,117 @@ export const guides: GuideContent[] = [
     waText: "Hi TechWale! I want to move to the official WhatsApp API safely.",
     published: "2026-12-05",
     readMinutes: 5,
+  },
+  {
+    path: "/guides/click-to-whatsapp-ads",
+    h1: "Click-to-WhatsApp ads:",
+    accent: "a setup guide for Indian businesses",
+    sub: "How to run Facebook and Instagram ads that open a WhatsApp chat, what Meta does not charge for afterwards, and how to answer every ad lead before it goes cold.",
+    answer:
+      "Click-to-WhatsApp ads are Facebook and Instagram ads that open a WhatsApp chat with your business instead of a website. You create them in Meta Ads Manager by choosing Messaging Apps, then WhatsApp, as the conversion location. When you reply to a customer who came from one of these ads on the WhatsApp phone app, Meta opens a free entry point window of up to 7 days in which your messages are not charged.",
+    products: ["chatbox", "ai-customer-bot"],
+    sections: [
+      {
+        heading: "What a Click-to-WhatsApp ad is",
+        body: [
+          "A normal ad sends people to a website or a lead form. A Click-to-WhatsApp ad has a button that opens WhatsApp with a chat to your business number already started. The customer types or sends the first message, and the conversation continues on WhatsApp like any other chat.",
+          "Meta says these ads can run across Facebook and Instagram placements, including News Feed, Stories and Marketplace. For Indian buyers who would rather ask a question on WhatsApp than fill a form, that one tap removes most of the friction between seeing an ad and talking to you.",
+        ],
+      },
+      {
+        heading: "Who they work best for",
+        bullets: [
+          "**Businesses that close sales in conversation:** real estate, education and coaching, travel packages, clinics, car and two-wheeler dealers, and B2B suppliers whose customers always ask a few questions before buying.",
+          "**D2C brands with questions before purchase:** sizing, delivery time, cash on delivery, offers.",
+          "**Local service businesses:** salons, repair services and interior designers who book appointments over chat.",
+        ],
+        body: [
+          "If your product sells with no questions asked, a website or catalogue ad may convert better. If your customers usually call or message before they buy, a Click-to-WhatsApp ad meets them where they already are. Industry examples: [real estate](/industries/real-estate), [education](/industries/education) and [travel](/industries/travel).",
+        ],
+      },
+      {
+        heading: "What you need before you start",
+        bullets: [
+          "A WhatsApp business number that your team can answer from. For more than one or two people, that means the [WhatsApp Business API](/whatsapp-business-api) with a shared inbox, so ad leads don't all land on one phone.",
+          "A Facebook Page for your business and access to Meta Ads Manager.",
+          "A way to reply within minutes during business hours, and an automatic reply for the hours you are closed.",
+          "A clear offer: one product, one price range, one reason to message now.",
+        ],
+      },
+      {
+        heading: "How to set one up in Meta Ads Manager",
+        steps: [
+          { title: "Create a campaign", body: "In Ads Manager, click Create and choose a campaign objective that matches your goal, such as leads or sales." },
+          { title: "Pick WhatsApp as the conversion location", body: "At ad set level, under Conversion, choose Messaging Apps and then WhatsApp, and connect the business number the chats should go to." },
+          { title: "Set budget and schedule", body: "Meta suggests running the ad for at least seven days so delivery can settle. Start with a daily budget you can sustain for that week." },
+          { title: "Choose your audience", body: "Target by location, age and interests. For a local business, keep the radius to the area you actually serve." },
+          { title: "Write the ad and the first message", body: "Add your image or video and ad text, then customise the responses Meta lets you set for the chat. Keep them specific to the ad, for example \"Hi, I want the price list for 2 BHK flats\", so your team knows exactly what the customer wants." },
+          { title: "Publish and watch the inbox", body: "Once the ad is live, the real work moves to WhatsApp. Check how quickly chats get a first reply, not only how many arrive." },
+        ],
+        body: [
+          "Menu names in Ads Manager change from time to time. Meta's own help article, \"How to create ads that click to WhatsApp in Ads Manager\", has the current steps.",
+        ],
+      },
+      {
+        heading: "The free entry point window",
+        body: [
+          "This is the part most businesses miss. According to Meta's [WhatsApp pricing documentation](https://developers.facebook.com/docs/whatsapp/pricing) (checked December 2026), when a customer messages you from a Click-to-WhatsApp ad and you reply within the 24-hour customer service window, Meta opens a **free entry point window** that can stay open for **up to 7 days** from your reply.",
+          "Inside that window, marketing, utility, authentication and service messages to that customer are not charged. Two conditions matter: the customer must have messaged from the WhatsApp app on Android or iPhone (chats started from WhatsApp Web or desktop don't qualify), and you must reply inside the 24-hour window for it to open.",
+          "In practice, that gives you a week to send the brochure, follow up after a site visit or share an offer without paying Meta per message. After it closes, normal per-message rates apply. See current rupee rates in our [WhatsApp Business API pricing guide](/guides/whatsapp-business-api-pricing-india).",
+        ],
+      },
+      {
+        heading: "Answer every ad lead fast",
+        body: [
+          "You pay for the click whether or not anyone replies. A chat that waits two hours for an answer is often a customer who has already messaged someone else. The setup on your side matters as much as the ad.",
+        ],
+        bullets: [
+          "**Shared inbox:** every salesperson sees new chats and picks them up, instead of leads sitting on one phone. See [WhatsApp team inbox](/whatsapp-team-inbox).",
+          "**Instant first reply:** a [chatbot or auto-reply](/whatsapp-chatbot) greets the customer, asks one or two qualifying questions and shares the basics while a person gets ready.",
+          "**Assignment and notes:** route chats to the right person and keep private notes, so a lead isn't asked the same question twice.",
+          "**Follow-ups:** tag ad leads and send approved follow-up templates to the ones who went quiet.",
+        ],
+      },
+      {
+        heading: "How TechWale helps",
+        body: [
+          "[ChatBox](/services/chatbox) gives your team the official WhatsApp Business API with a shared inbox, chatbot and auto-replies, product catalogue in chat, and broadcast and drip campaigns, with Meta charges passed at official rates with 0% markup and no setup fee. Lead and appointment management is on the Pro plan.",
+          "If your ads bring in more questions than your team can answer, [Vani AI](/services/ai-customer-bot) replies from your catalogue and offers in Hindi, Hinglish or English, day and night, and hands hot leads to your team.",
+        ],
+      },
+      {
+        heading: "Mistakes to avoid",
+        bullets: [
+          "Running ads to a number nobody watches after 7 pm.",
+          "A vague ad (\"Contact us for best deals\") that brings chats with no clear intent.",
+          "Replying after the 24-hour window, which loses both the lead and the free entry point window.",
+          "Adding ad leads to marketing broadcasts with no opt-in. Ask before you add them to regular campaigns; it protects your [number's quality rating](/guides/whatsapp-business-number-banned).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are Click-to-WhatsApp ad conversations free?",
+        answer:
+          "You pay Meta for the ad itself. The WhatsApp messages can be free: if the customer messages from the WhatsApp mobile app and you reply within 24 hours, Meta opens a free entry point window of up to 7 days in which your messages to that customer are not charged.",
+      },
+      {
+        question: "Where do Click-to-WhatsApp ads appear?",
+        answer: "On Facebook and Instagram, including News Feed, Stories and Marketplace placements, according to Meta.",
+      },
+      {
+        question: "Do I need the WhatsApp Business API to run Click-to-WhatsApp ads?",
+        answer:
+          "Not to run the ad, but the API makes the leads manageable. With the API, your whole team answers from one number in a shared inbox, a chatbot replies instantly, and follow-up templates go out on schedule.",
+      },
+      {
+        question: "How long should I run a Click-to-WhatsApp ad?",
+        answer: "Meta recommends running an ad for at least seven days for best results, so its delivery system has time to learn who responds.",
+      },
+    ],
+    related: ["/whatsapp-business-api", "/whatsapp-team-inbox", "/guides/whatsapp-business-api-pricing-india", "/whatsapp-chatbot", "/industries/real-estate"],
+    waText: "Hi TechWale! I want to run Click-to-WhatsApp ads and answer the leads properly.",
+    published: "2026-12-05",
+    readMinutes: 6,
   },
 ];

@@ -1,0 +1,156 @@
+# Competitor sitemap baseline. First captured 2026-12-05 by the daily SEO agent.
+# Next runs: diff new sitemap URLs against this list. Coverage notes per site below.
+# Gallabox: complete (183 URLs, single sitemap). Interakt: 7 of 17 child sitemaps complete
+# (whatsapp-business, whatsapp_marketing, whatsapp_crm, whatsapp_automation, whatsapp-ai-agent,
+# integration, casestudie); page/blog/resource_centre only partly read; 7 others not read.
+# Wati and AiSensy: sitemaps too large to read in full by fetch; only sample URLs recorded.
+# Zoho https://www.zoho.com/crm/whatsapp-integration.html returned 404.
+
+## gallabox.com (complete)
+https://gallabox.com/ai-chatbot
+https://gallabox.com/ai-whatsapp-template-generator
+https://gallabox.com/agencies
+https://gallabox.com/build-your-shop-on-whatsapp
+https://gallabox.com/case-study
+https://gallabox.com/click-to-whatsapp-ads
+https://gallabox.com/events/ai-and-the-power-of-now-meta-2026
+https://gallabox.com/industry/automotive/whatsapp
+https://gallabox.com/industry/ecommerce/whatsapp
+https://gallabox.com/industry/education/whatsapp
+https://gallabox.com/industry/finance/whatsapp
+https://gallabox.com/industry/food-beverage/whatsapp
+https://gallabox.com/industry/healthcare/whatsapp
+https://gallabox.com/industry/logistics-transportation/whatsapp
+https://gallabox.com/industry/professional-services/whatsapp
+https://gallabox.com/industry/real-estate/residential-real-estate/multichannel-messages
+https://gallabox.com/industry/real-estate/whatsapp
+https://gallabox.com/industry/travel/whatsapp
+https://gallabox.com/integrations/calendar/whatsapp
+https://gallabox.com/integrations/crm/whatsapp
+https://gallabox.com/integrations/ecommerce/whatsapp
+https://gallabox.com/integrations/payment/whatsapp
+https://gallabox.com/pricing
+https://gallabox.com/resources/free-whatsapp-message-templates
+https://gallabox.com/resources/whatsapp-for-ecommerce-ebook
+https://gallabox.com/resources/whatsapp-for-education-ebook
+https://gallabox.com/resources/whatsapp-for-healthcare-ebook
+https://gallabox.com/resources/whatsapp-for-marketing-ebook
+https://gallabox.com/resources/whatsapp-for-real-estate-ebook
+https://gallabox.com/resources/whatsapp-for-support-ebook
+https://gallabox.com/resources/whatsapp-for-travel-ebook
+https://gallabox.com/resources/why-whatsapp-for-business-ebook
+https://gallabox.com/solutions/customer-support
+https://gallabox.com/solutions/enterprise
+https://gallabox.com/solutions/marketing-teams
+https://gallabox.com/solutions/sales-team
+https://gallabox.com/solutions/small-medium-business
+https://gallabox.com/webinars/automate-sales-drip-marketing
+https://gallabox.com/webinars/building-whatsapp-chatbot
+https://gallabox.com/webinars/losing-sales-whatsapp
+https://gallabox.com/webinars/whatsapp-automation-for-travel-companies
+https://gallabox.com/webinars/whatsapp-funnels
+https://gallabox.com/webinars/whatsapp-healthcare
+https://gallabox.com/webinars/whatsapp-playbook
+https://gallabox.com/webinars/whatsapp-real-estate
+https://gallabox.com/webinars/why-60-percent-real-estate-leads-never-close
+https://gallabox.com/whatsapp-ai-chatbot
+https://gallabox.com/whatsapp-automation
+https://gallabox.com/whatsapp-broadcast
+https://gallabox.com/whatsapp-business-pricing-July-2025-update
+https://gallabox.com/whatsapp-business-pricing-october-2025-update
+https://gallabox.com/whatsapp-chat-button
+https://gallabox.com/whatsapp-chatbot
+https://gallabox.com/whatsapp-chatbot-templates
+https://gallabox.com/whatsapp-conversation-pricing-calculator
+https://gallabox.com/whatsapp-drip-marketing
+https://gallabox.com/whatsapp-flows
+https://gallabox.com/whatsapp-integrations
+https://gallabox.com/whatsapp-integrations/calendly
+https://gallabox.com/whatsapp-integrations/facebook-leads-to-whatsapp
+https://gallabox.com/whatsapp-integrations/google-sheets
+https://gallabox.com/whatsapp-integrations/hubspot
+https://gallabox.com/whatsapp-integrations/lead-squared
+https://gallabox.com/whatsapp-integrations/moengage
+https://gallabox.com/whatsapp-integrations/odoo
+https://gallabox.com/whatsapp-integrations/pipedrive
+https://gallabox.com/whatsapp-integrations/razorpay
+https://gallabox.com/whatsapp-integrations/shopify
+https://gallabox.com/whatsapp-integrations/webengage
+https://gallabox.com/whatsapp-integrations/zapier
+https://gallabox.com/whatsapp-integrations/zoho
+https://gallabox.com/whatsapp-integrations/zoho-books
+https://gallabox.com/whatsapp-integrations/woocommerce
+https://gallabox.com/whatsapp-link-generator
+https://gallabox.com/whatsapp-marketing
+https://gallabox.com/whatsapp-partner-program
+https://gallabox.com/whatsapp-payments
+https://gallabox.com/whatsapp-qr-code-generator
+https://gallabox.com/whatsapp-shared-inbox
+# plus 7 /alternatives/*, 7 /compare/*, 6 *-alternative pages (out of scope: no comparison pages),
+# ~62 /case-study/* pages, legal/company pages (about, contact, terms, privacy, refund, cookie, demo, news).
+
+## interakt.shop (topic child sitemaps, complete)
+https://www.interakt.shop/whatsapp-business-api/reduce-rto-with-whatsapp-business-api-cod-confirmations/
+https://www.interakt.shop/whatsapp-business-api/click-to-whatsapp-ads/
+https://www.interakt.shop/whatsapp-business-api/opt-in-requirements-compliance/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-unsubscribe-optout/
+https://www.interakt.shop/whatsapp-business-api/account-approval/
+https://www.interakt.shop/whatsapp-business-api/message-templates-approval/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-payments-2025/
+https://www.interakt.shop/whatsapp-business-api/payment-collection-tips/
+https://www.interakt.shop/whatsapp-business-api/appointment-booking-scheduling/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-api-abandoned-cart/
+https://www.interakt.shop/whatsapp-business-api/product-catalog-whatsapp-api/
+https://www.interakt.shop/whatsapp-business-api/healthcare-patient-communication/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-business-api-for-legal-firms-client-communication-case-updates/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-business-api-for-local-service-businesses/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-business-api-education-admissions-engagement/
+https://www.interakt.shop/whatsapp-business-api/logistics-delivery-tracking/
+https://www.interakt.shop/whatsapp-business-api/travel-hospitality-use-cases/
+https://www.interakt.shop/whatsapp-business-api/event-registration/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-api-real-estate-leads/
+https://www.interakt.shop/whatsapp-business-api/whatsapp-subscription-messages/
+https://www.interakt.shop/whatsapp-business-api/hidden-fees/
+https://www.interakt.shop/whatsapp-business-api/pricing/cost-breakdown/
+https://www.interakt.shop/whatsapp-business-api/setup-guide/
+https://www.interakt.shop/whatsapp-marketing/whatsapp-marketing-abandoned-cart-recovery/
+https://www.interakt.shop/whatsapp-marketing/whatsapp-marketing-reactivate-dormant-customers/
+https://www.interakt.shop/whatsapp-marketing/whatsapp-drip-campaigns-that-nurture-leads-automatically-without-losing-personal-touch/
+https://www.interakt.shop/whatsapp-marketing/whatsapp-marketing-for-fitness-wellness/
+https://www.interakt.shop/whatsapp-marketing/whatsapp-marketing-messages-ban/
+https://www.interakt.shop/whatsapp-crm/
+https://www.interakt.shop/whatsapp-crm/how-it-works/
+https://www.interakt.shop/whatsapp-automation/
+https://www.interakt.shop/whatsapp-ai-agents/
+https://www.interakt.shop/whatsapp-ai-agents/real-estate/
+https://www.interakt.shop/whatsapp-ai-agents/healthcare/
+https://www.interakt.shop/whatsapp-ai-agents/appointment-scheduling/
+https://www.interakt.shop/integrations/whatsapp-business-api-integration-with-zoho-crm/
+https://www.interakt.shop/integrations/zoho-bigin-whatsapp-integration/
+https://www.interakt.shop/integrations/zoho-billing-whatsapp-integration/
+https://www.interakt.shop/integrations/whatsapp-business-api-integration-with-facebook-leads-form/
+https://www.interakt.shop/integrations/whatsapp-integration-for-google-sheets/
+https://www.interakt.shop/integrations/razorpay/
+https://www.interakt.shop/integrations/payu/
+https://www.interakt.shop/integrations/instamojo/
+https://www.interakt.shop/whatsapp-voice-calling/
+# plus ~80 more generic /whatsapp-business-api/* and /whatsapp-marketing/* posts, 27 /whatsapp-ai-agents/*,
+# ~71 /case-study/* (topic-level list above keeps what maps to our backlog; full list in the 2026-12-05 run log).
+
+## wati.io (sample only)
+https://www.wati.io/whatsapp-business-api/
+https://www.wati.io/ecommerce/
+https://www.wati.io/whatsapp-automation/
+https://www.wati.io/whatsapp-chatbot/
+https://www.wati.io/whatsapp-marketing/
+https://www.wati.io/en/blog/whatsapp-broadcast-vs-whatsapp-group/
+https://www.wati.io/en/blog/whatsapp-bulk-messages/
+
+## aisensy.com (sample only)
+https://aisensy.com/features/whatsapp-automation
+https://aisensy.com/features/whatsapp-broadcasting
+https://aisensy.com/features/whatsapp-scheduler
+https://aisensy.com/features/whatsapp-flows
+https://aisensy.com/industries/healthcare
+https://aisensy.com/industries/education
+https://aisensy.com/whatsapp-chatbot-template/real-estate
