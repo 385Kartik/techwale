@@ -14,7 +14,7 @@ export const ServicesPage: React.FC = () => (
     <PageHero
       title="Seven tools for businesses that live on"
       accent="WhatsApp"
-      sub="Pick the one that fixes today's problem, or combine them as you grow. Every plan is a flat monthly price with no per-user fees."
+      sub="Pick the one that fixes today's problem, or combine them as you grow. Clear monthly plans with no hidden charges, and no setup fee on most platforms."
     />
 
     <section className="pb-8">

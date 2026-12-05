@@ -55,7 +55,7 @@ export const AboutPage: React.FC = () => (
             Most Indian businesses already run their daily sales, follow-ups, and vendor updates on WhatsApp and Excel — until chats get lost, staff use personal phones, and stock sheets fall out of sync.
           </p>
           <p className="text-slate-600 leading-relaxed">
-            TechWale replaces that daily chaos with battle-tested software already running inside live commercial operations. Everything connects to one system, deploys in 24–48 hours, and runs at a flat monthly rate with zero per-user fees.
+            TechWale replaces that daily chaos with battle-tested software already running inside live commercial operations. Everything connects to one system, deploys in 24–48 hours, and runs on clear monthly plans with no hidden charges.
           </p>
         </div>
 

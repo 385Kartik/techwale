@@ -119,7 +119,7 @@ export const ChatFinder: React.FC = () => {
                     />
                     <div className="p-3">
                       <div className="font-display text-lg font-bold leading-tight">{service.shortName}</div>
-                      <div className="text-[13px] text-slate-600">from {service.plans[0]?.monthlyFee}, no per-user fees</div>
+                      <div className="text-[13px] text-slate-600">from {service.plans[0]?.monthlyFee}{service.plans[0]?.setupFee === "Free" ? ", no setup fee" : ""}</div>
                     </div>
                     <Link
                       to={`/services/${service.id}`}

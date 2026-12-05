@@ -4,6 +4,10 @@ export interface PricingTier {
   monthlyFee: string;
   periodLabel?: string;
   recommended?: boolean;
+  /** Per-month price for each billing period, when the plan has period pricing. */
+  billing?: { yearly: number; quarterly: number; monthly: number };
+  /** Add-on shown under the price, e.g. AI credits. */
+  extra?: string;
   features: string[];
 }
 
@@ -31,6 +35,8 @@ export interface ServiceItem {
   externalUrlLabel: string;
   demoNote?: string;
   plans: PricingTier[];
+  /** Short notes shown under the plans: add-ons, custom plans, taxes. */
+  pricingNotes?: string[];
   architectureNotes: string;
   targetAudience: string;
 }
@@ -38,26 +44,26 @@ export interface ServiceItem {
 export const servicesData: ServiceItem[] = [
   {
     id: "chatbox",
-    title: "ChatBox — WhatsApp Business API & Shared Team Inbox",
+    title: "ChatBox — WhatsApp Business API & Instagram Team Inbox",
     shortName: "ChatBox",
     category: "whatsapp",
     categoryLabel: "WhatsApp Platform",
-    tagline: "Official WhatsApp Business API platform. Bulk broadcasts, automation and one shared inbox for your whole sales & support team.",
-    description: "ChatBox is a WhatsApp Business API platform for Indian businesses. Get your official WhatsApp API number with green tick verification help, send bulk WhatsApp broadcast campaigns with approved message templates, automate replies, and let multiple agents chat from one number in a shared team inbox that syncs with your CRM.",
-    tags: ["WhatsApp Business API", "Shared Team Inbox", "Bulk WhatsApp Broadcast", "WhatsApp Automation", "Green Tick Verification", "Multi-Agent WhatsApp", "WhatsApp CRM"],
+    tagline: "Official WhatsApp Business API and Instagram DMs in one shared inbox. Chatbot, campaigns and lead management for your whole team.",
+    description: "ChatBox is a WhatsApp Business API and Instagram inbox for Indian businesses. Get your official WhatsApp API number with green tick verification help, bring Instagram DMs into the same inbox, send broadcast campaigns with approved templates, run a chatbot for common questions, and let your team share chats with notes and assignment. Plans go by team size, with no setup fee.",
+    tags: ["WhatsApp Business API", "Instagram DM Inbox", "Shared Team Inbox", "WhatsApp Chatbot", "Bulk WhatsApp Broadcast", "Drip Campaigns", "WhatsApp Voice Calls", "Green Tick Verification"],
     image: "/showcase/chatbox-team-inbox.webp",
     mockupType: "browser",
     previewSubtitle: "techwale.in/chatbox",
-    previewMetric: { val: "50+ Agents", label: "Simultaneous Multi-User Chat" },
+    previewMetric: { val: "WhatsApp + Instagram", label: "One inbox for your whole team" },
     features: [
-      "Multi-Agent Support: Multiple team members operate from a single official WhatsApp number",
-      "Internal Private Notes: Staff can coordinate inside customer tickets without the customer seeing notes",
-      "Collision Prevention: Live indicators show when a colleague is already typing a response",
-      "Automated Routing & Assignment: Direct round-robin or department-based lead routing (Sales, Support)",
-      "Bulk Broadcast Campaigns: Send personalized WhatsApp updates and offers with official opt-in templates",
-      "WhatsApp Automation: Auto-replies, away messages, canned responses and rule-based chat routing",
-      "Click-to-WhatsApp Ads: Leads from Facebook and Instagram ads land straight in the shared team inbox",
-      "Instant CRM Webhooks: Automatically push new WhatsApp conversations and contact details to your database"
+      "Shared Team Inbox: Your team answers WhatsApp and Instagram chats from one place, with assignment and private notes",
+      "Instagram DMs: Instagram messages land in the same inbox as WhatsApp, so nothing gets missed",
+      "Chatbot & Auto-Replies: Answer common questions, send greetings and away messages without anyone typing",
+      "Product Catalogue: Share your products inside the chat so customers can browse and ask",
+      "Broadcast & Drip Campaigns: Send approved offers and follow-ups to opted-in customers on a schedule",
+      "AI Chat Summaries: Read a long conversation in two lines before you reply",
+      "Leads & Appointments: Track leads and book appointments straight from the chat (Pro)",
+      "WhatsApp Voice Calls: Take and make WhatsApp calls on your business number (Pro)"
     ],
     deliverables: [
       "White-labeled client workspace deployed on high-speed cloud infrastructure",
@@ -73,46 +79,58 @@ export const servicesData: ServiceItem[] = [
     externalUrl: "https://chat.wavesandwires.in",
     externalUrlLabel: "Launch ChatBox Live Console",
     demoNote: "Production multi-tenant platform active at chat.wavesandwires.in",
-    architectureNotes: "Containerized Rails engine with asynchronous Sidekiq message queues and Redis pub/sub for sub-50ms message delivery.",
+    architectureNotes: "Messages are queued and delivered in the background, so a busy campaign never slows down your team's replies.",
     targetAudience: "D2C and e-commerce brands, real estate, education, healthcare, travel and service businesses that sell and support customers on WhatsApp.",
     plans: [
       {
-        name: "Basic",
-        setupFee: "₹1,499",
-        monthlyFee: "₹699 / mo",
+        name: "Starter",
+        setupFee: "Free",
+        monthlyFee: "₹1,199 / mo",
+        billing: { yearly: 1199, quarterly: 1499, monthly: 1799 },
         features: [
-          "Up to 2 Active Support Agents",
-          "Single Unified WhatsApp Inbox",
-          "Canned Quick Replies & Templates",
-          "Contact Labeling & Tagging",
-          "Standard Community Support"
+          "Up to 5 team members",
+          "1 WhatsApp or Instagram channel",
+          "Shared inbox with notes and assignment",
+          "Chatbot and auto-replies",
+          "Product catalogue in chat",
+          "Support reply within 48 hours"
         ]
       },
       {
-        name: "Plus",
-        setupFee: "₹2,499",
-        monthlyFee: "₹1,299 / mo",
+        name: "Growth",
+        setupFee: "Free",
+        monthlyFee: "₹1,499 / mo",
+        billing: { yearly: 1499, quarterly: 1899, monthly: 2199 },
         recommended: true,
         features: [
-          "Up to 5 Active Support Agents",
-          "Auto-Assignment & Round Robin",
-          "Internal Team Collaboration Notes",
-          "Real-time Lead Webhook to CRM",
-          "Basic Analytics & Agent Performance Reports"
+          "Up to 7 team members",
+          "Everything in Starter",
+          "Multiple WhatsApp and Instagram channels",
+          "AI chat summaries",
+          "Drip campaigns",
+          "Business configuration APIs"
         ]
       },
       {
         name: "Pro",
-        setupFee: "₹4,499",
-        monthlyFee: "₹2,199 / mo",
+        setupFee: "Free",
+        monthlyFee: "₹1,899 / mo",
+        billing: { yearly: 1899, quarterly: 2199, monthly: 2399 },
         features: [
-          "Up to 15 Active Support Agents",
-          "Unlimited Department Inboxes",
-          "Custom Broadcast Campaign Engine",
-          "Full REST API Access for Custom Integrations",
-          "Dedicated Priority Technical Manager"
+          "Up to 10 team members",
+          "Everything in Growth",
+          "WhatsApp voice calls",
+          "Lead management",
+          "Appointment management",
+          "Advanced integrations",
+          "Special days and holiday setup"
         ]
       }
+    ],
+    pricingNotes: [
+      "More than 10 team members? We make a custom plan for you.",
+      "Meta's WhatsApp conversation charges are paid at Meta's official rates.",
+      "No setup fee on any plan."
     ]
   },
   {
@@ -134,7 +152,7 @@ export const servicesData: ServiceItem[] = [
       "Department Filtering: Segregate chats by tags like 'Field Sales', 'Support', 'North Region', or 'Accounts'",
       "Live Message Ticker: Real-time streaming WebSocket feed of every inbound and outbound message",
       "Data Preservation: Deleted messages and sent media records stored securely in your private SQLite/Postgres DB",
-      "Flat Plan Pricing: 2, 6 or 15 phones per plan at one monthly price, with no per-message charges"
+      "Simple Plans: 5, 7 or 10 phones per plan at one monthly price, with no setup fee or per-message charges"
     ],
     deliverables: [
       "1-Click Ubuntu VPS Deployment with automated self-healing PM2 process supervisor",
@@ -154,42 +172,53 @@ export const servicesData: ServiceItem[] = [
     targetAudience: "Sales teams, real estate agencies, brokerages, education counsellors, distributors and any business whose staff sell to customers on company WhatsApp numbers.",
     plans: [
       {
-        name: "Basic",
-        setupFee: "₹1,999",
-        monthlyFee: "₹799 / mo",
+        name: "Starter",
+        setupFee: "Free",
+        monthlyFee: "₹699 / mo",
         features: [
-          "Track up to 2 Employee Phones (~₹400/phone)",
-          "Unified WhatsApp Web Style Viewer",
-          "Shareable Employee QR Scan Links",
-          "Live Message Stream Feed",
-          "7-Day Message History Retention"
+          "Track up to 5 employee phones",
+          "Every chat and call log in one dashboard",
+          "QR link to connect each employee phone",
+          "Deleted message backup",
+          "Keyword alerts",
+          "Department and team tags",
+          "Media viewer and chat export"
         ]
       },
       {
-        name: "Plus",
-        setupFee: "₹3,499",
-        monthlyFee: "₹1,799 / mo",
+        name: "Growth",
+        setupFee: "Free",
+        monthlyFee: "₹899 / mo",
         recommended: true,
         features: [
-          "Track up to 6 Employee Phones (~₹300/phone)",
-          "Department & Team Tagging",
-          "Media & Image Attachment Viewer",
-          "Keyword Alerts ('payment', 'discount', 'deal')",
-          "30-Day Encrypted Chat History"
+          "Track up to 7 employee phones",
+          "Every chat and call log in one dashboard",
+          "QR link to connect each employee phone",
+          "Deleted message backup",
+          "Keyword alerts",
+          "Department and team tags",
+          "Media viewer and chat export"
         ]
       },
       {
         name: "Pro",
-        setupFee: "₹5,999",
-        monthlyFee: "₹3,499 / mo",
+        setupFee: "Free",
+        monthlyFee: "₹1,199 / mo",
         features: [
-          "Track up to 15 Employee Phones (~₹233/phone)",
-          "Unlimited Chat History Archival",
-          "One-Click Chat Export to PDF / Excel",
-          "CRM Webhook Auto-Sync for Client Records",
-          "Priority Re-Session Recovery & SLA Support"
+          "Track up to 10 employee phones",
+          "Every chat and call log in one dashboard",
+          "QR link to connect each employee phone",
+          "Deleted message backup",
+          "Keyword alerts",
+          "Department and team tags",
+          "Media viewer and chat export"
         ]
       }
+    ],
+    pricingNotes: [
+      "Every plan has every ChatSy feature. Plans differ only by the number of phones.",
+      "Need more phones? Add one for ₹149/mo each, or ask us for a custom plan with unlimited phones.",
+      "No setup fee on any plan."
     ]
   },
   {
@@ -206,12 +235,12 @@ export const servicesData: ServiceItem[] = [
     previewSubtitle: "techwale.in/vendorflow",
     previewMetric: { val: "108+ Active Groups", label: "1,010 Sold · 2,580 Added Live" },
     features: [
-      "Natural Language Parsing: Vendors write '9820011111 - 2500 RTP Less 10%' — bot parses price, port, and discount flawlessly",
+      "Natural Language Parsing: Vendors write '9820011111 - 2500 RTP Less 10%' — bot reads the price, port and discount",
       "Bulk Excel & CSV Ingestion: Vendors drop spreadsheets into WhatsApp with caption 'Less 15%' and entire catalog updates",
       "Instant 'Mark Sold': Typing 'Sold 98200XXXXX' instantly marks the item sold across all portals to prevent double booking",
       "Automated PDF Ledger Statements: Vendors can request account statements directly on WhatsApp and receive instant PDF balance sheets",
-      "Multi-Brand Isolation: Automate hundreds of suppliers using structured group tags VendorName(brandTag) email",
-      "Groq & LLaMA AI Engine: Fallback neural classifier understands messy Hinglish, abbreviations, and informal supplier texts"
+      "Multi-Brand Tags: Keep hundreds of suppliers and brands apart with simple group tags",
+      "AI Reading: Understands messy Hinglish, short forms and informal supplier messages"
     ],
     deliverables: [
       "Configured VendorFlow WhatsApp Gateway integrated with your database API",
@@ -231,42 +260,51 @@ export const servicesData: ServiceItem[] = [
     targetAudience: "Wholesalers, distributors, multi-vendor marketplaces, electronics and hardware suppliers, and any business that gets stock and rates from many vendors on WhatsApp.",
     plans: [
       {
-        name: "Basic",
-        setupFee: "₹1,999",
-        monthlyFee: "₹1,499 / mo",
+        name: "Starter",
+        setupFee: "Free",
+        monthlyFee: "₹1,999 / mo",
+        billing: { yearly: 1999, quarterly: 2299, monthly: 2499 },
         features: [
-          "Chat & Text Stock Ingestion",
-          "Automated 'Mark Sold' / Delete Commands",
-          "Balance & Inventory Inquiries via Chat",
-          "High-Speed Regex Parsing Engine",
-          "Up to 10 Active Vendor Groups"
+          "Up to 30 vendor catalogues",
+          "Stock and rate updates from chat",
+          "'Mark sold' and delete commands",
+          "Stock and balance enquiries on chat",
+          "Understands Hinglish and short forms"
         ]
       },
       {
-        name: "Standard",
-        setupFee: "₹3,499",
-        monthlyFee: "₹1,999 / mo",
+        name: "Growth",
+        setupFee: "Free",
+        monthlyFee: "₹2,499 / mo",
+        billing: { yearly: 2499, quarterly: 2799, monthly: 2999 },
         recommended: true,
         features: [
-          "Everything in Basic Plan",
-          "Bulk Excel (.xlsx, .xls) & CSV Upload",
-          "Global Caption Discounts ('Less 15% RTP')",
-          "Groq Neural AI Fallback for messy messages",
-          "Up to 35 Active Vendor Groups"
+          "Up to 50 vendor catalogues",
+          "Everything in Starter",
+          "Excel and CSV price list upload",
+          "Caption discounts ('Less 15%')",
+          "AI reading of messy messages",
+          "Margin and commission rules"
         ]
       },
       {
-        name: "Pro Suite",
-        setupFee: "₹4,999",
-        monthlyFee: "₹2,499 / mo",
+        name: "Pro",
+        setupFee: "Free",
+        monthlyFee: "₹2,999 / mo",
+        billing: { yearly: 2999, quarterly: 3299, monthly: 3499 },
         features: [
-          "Everything in Standard Plan",
-          "Automated PDF Ledger & Statement Generation",
-          "Full CRM Webhook & Real-Time DB Sync",
-          "Unlimited Vendor Groups & Multi-Brand Tags",
-          "Priority Dispatch Queue & Dedicated SLA"
+          "Up to 100 vendor catalogues",
+          "Everything in Growth",
+          "PDF ledger statements on WhatsApp",
+          "Sync with your website, CRM or database",
+          "Multi-brand tags",
+          "Priority support"
         ]
       }
+    ],
+    pricingNotes: [
+      "More than 100 vendor catalogues? Talk to us for an unlimited plan.",
+      "No setup fee on any plan."
     ]
   },
   {
@@ -275,27 +313,27 @@ export const servicesData: ServiceItem[] = [
     shortName: "Business CRM",
     category: "crm",
     categoryLabel: "CRM & GST Billing",
-    tagline: "Lead management, GST invoicing, TDS and vendor ledgers in one CRM built for Indian businesses.",
-    description: "A sales CRM and GST billing software in one dashboard. Track every lead from the first WhatsApp message to a closed deal, make numbered GST invoices, record TDS and credit notes, settle vendor payouts and see your real profit, with separate logins for each staff role.",
-    tags: ["Lead Management CRM", "GST Billing Software", "TDS & Credit Notes", "Vendor Ledgers", "Staff Roles", "Sales Reports"],
+    tagline: "Lead se lekar GST bill tak, ek hi jagah. Leads, orders, payments and GST billing in one CRM built for Indian businesses.",
+    description: "A lead management CRM with GST billing for Indian businesses. Leads from your website and JustDial are assigned to staff automatically, with reminders so no follow-up is missed. Orders, payments and GST invoices sit in the same dashboard, your CA gets their own login, and your data is backed up every day.",
+    tags: ["Lead Management CRM", "GST Billing Software", "Lead Auto-Assignment", "JustDial Leads", "CA Login", "WhatsApp Integration"],
     image: "/showcase/crm-admin-command-center.webp",
     mockupType: "browser",
     previewSubtitle: "techwale.in/crm-erp",
-    previewMetric: { val: "GST-ready", label: "Invoices, TDS and credit notes" },
+    previewMetric: { val: "GST-ready", label: "Leads, orders and GST bills" },
     features: [
-      "Lead Management: Track every enquiry from the first WhatsApp message to a closed deal",
-      "GST Invoicing: Numbered B2B and B2C tax invoices made from the order in one click",
-      "TDS & Profit: TDS, vendor payouts and your margin on each sale worked out for you",
-      "Credit Notes: Cancellations and refunds linked to the original invoice",
-      "Staff Roles: Separate logins for owners, sales, accounts and logistics",
-      "Reports & History: Sales reports, staff performance and a full log of every change"
+      "Lead Management: Leads are auto-assigned, reshuffled when untouched, and followed up with reminders",
+      "Lead Sources: Website forms and JustDial leads come straight into the CRM",
+      "Orders & Payments: Every order and payment recorded against the customer",
+      "GST Billing: GST invoices made from the order, with a separate login for your CA",
+      "WhatsApp & Ad Reports: Gallabox WhatsApp integration and ad campaign reports (Sales + Billing)",
+      "Vendors & Online Payments: Vendor accounts, commissions, Razorpay/PhonePe and website orders (Complete)"
     ],
     deliverables: [
-      "A cloud CRM dashboard with your business name and logo",
-      "Your products, tax rates and staff roles set up for you",
-      "Automatic daily backups of your data",
-      "Staff logins and an onboarding walkthrough for your team",
-      "Excel and PDF export for leads, orders, invoices and ledgers"
+      "A cloud CRM with your business name and logo",
+      "Your products, tax rates, lead sources and staff permissions set up for you",
+      "Data migration and staff training",
+      "Go-live with 7 days of monitoring",
+      "Server hosting and daily backups"
     ],
     techStack: ["React 19", "TypeScript", "Tailwind CSS", "Node.js / Express", "MongoDB / Supabase", "shadcn/ui"],
     icon: "Database",
@@ -308,42 +346,47 @@ export const servicesData: ServiceItem[] = [
     targetAudience: "Traders, distributors, dealers, agencies and service businesses whose leads live on WhatsApp and whose billing still lives in Excel.",
     plans: [
       {
-        name: "Basic CRM",
-        setupFee: "₹4,999",
-        monthlyFee: "₹799 / mo",
+        name: "Lead",
+        setupFee: "Setup quoted after demo",
+        monthlyFee: "₹999 / mo",
         features: [
-          "Simple, fast lead management dashboard",
-          "Lead Management & Customer Directory",
-          "Order Status Pipeline (New, In-Progress, Closed)",
-          "1-Click Export to Excel",
-          "Up to 3 Staff Accounts Included"
+          "Lead auto-assignment, reshuffling and reminders",
+          "Lead status, source and staff permissions",
+          "Dashboard and lead reports",
+          "Website form and JustDial leads",
+          "Orders, payments and GST billing",
+          "CA login",
+          "Server hosting and daily backup"
         ]
       },
       {
-        name: "Plus CRM (Operations)",
-        setupFee: "₹14,999",
-        monthlyFee: "₹1,799 / mo",
+        name: "Sales + Billing",
+        setupFee: "Setup quoted after demo",
+        monthlyFee: "₹1,499 / mo",
         recommended: true,
         features: [
-          "Complete Sales & Inventory Management",
-          "Role-Based Staff Permissions (Admin / Sales)",
-          "GST Ready Invoicing & Receipt Generator",
-          "Automated Lead Assignment & WhatsApp Alerts",
-          "Up to 10 Staff Accounts Included"
+          "Everything in Lead",
+          "Gallabox WhatsApp integration",
+          "Ad campaign reports"
         ]
       },
       {
-        name: "Pro ERP",
-        setupFee: "₹24,999",
-        monthlyFee: "₹2,999 / mo",
+        name: "Complete",
+        setupFee: "Setup quoted after demo",
+        monthlyFee: "₹1,999 / mo",
         features: [
-          "Full Enterprise Financial & Inventory Engine",
-          "Automated TDS, GST & Vendor Settlement Engine",
-          "Credit Notes & Adjustment Ledger",
-          "Advanced Analytics & Executive Performance Reports",
-          "Unlimited Staff Accounts & Your Own Private Database"
+          "Everything in Sales + Billing",
+          "Vendor accounts and commissions",
+          "Razorpay and PhonePe payments",
+          "Website orders"
         ]
       }
+    ],
+    pricingNotes: [
+      "Extra users: ₹999 per 2 users per month.",
+      "Prices exclude 18% GST.",
+      "Annual agreement. Pay the year in advance and get one month free. Quarterly billing is 10% higher.",
+      "Setup fee is paid 50% at the start and 50% at go-live."
     ]
   },
   {
@@ -413,30 +456,30 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "ai-customer-bot",
-    title: "Customer AI WhatsApp Assistant",
-    shortName: "AI Sales Bot",
+    title: "Vani AI — WhatsApp AI Sales Bot & Chatbot",
+    shortName: "Vani AI",
     category: "bot",
     categoryLabel: "AI Customer Agent",
-    tagline: "24/7 conversational sales bot. Deflects repetitive questions, recommends products, and books qualified leads.",
-    description: "An autonomous AI sales agent operating round the clock on your business WhatsApp. Trained on your exact product pricing, catalog details, and FAQs, it answers customer questions, recommends best-fitting solutions, and hands over hot leads directly to your human sales reps.",
-    tags: ["24/7 AI Bot", "Autonomous Sales", "Groq / OpenAI", "Product Recommendations", "Lead Capture"],
+    tagline: "An AI sales assistant on your WhatsApp. Answers customers from your catalogue and offers, day and night, and passes hot leads to your team.",
+    description: "Vani AI is a WhatsApp AI chatbot for Indian businesses. Upload your catalogue and business details, and Vani answers customer questions, searches products and shares offers in Hindi, Hinglish or English. When a chat needs a person, it forwards it to your team and creates a lead in your CRM. Your team can pause Vani any time and reply themselves.",
+    tags: ["WhatsApp AI Chatbot", "AI Sales Bot", "Catalogue Search", "Lead Capture", "Hinglish AI", "Human Handoff"],
     image: "/showcase/whatsapp-vendor-bot.webp",
     mockupType: "phone",
     previewSubtitle: "24/7 Conversational AI Assistant",
-    previewMetric: { val: "24/7 Active", label: "Zero Wait Time Customer Deflection" },
+    previewMetric: { val: "24/7", label: "Answers customers any time" },
     features: [
-      "24/7 Instant Responses: Zero customer wait time, answering leads in under 2 seconds even at 3:00 AM",
-      "Catalog Intelligence: Searches your live database to recommend relevant products with exact prices",
-      "Interactive Button Menus: Guided conversation paths for pricing, booking consultations, or tracking orders",
-      "Seamless Human Handoff: Escalates complex deals to your live sales agents with complete conversation history",
-      "CRM Lead Auto-Sync: Name, phone number, and buyer intent automatically pushed into your sales CRM",
-      "Multilingual Support: Speaks fluent Hindi, Hinglish, and English naturally without robotic friction"
+      "Answers from Your Business: Replies using your business details, offers and catalogue",
+      "Catalogue Search: Customers ask for a product and Vani finds it with the price",
+      "Team Control: Pause Vani, turn it on or off, or whitelist numbers it should not reply to",
+      "Agent Forwarding: Hands the chat to your team when a customer needs a person (Growth)",
+      "CRM Leads: Creates a lead in your CRM and recognises existing customers (Growth)",
+      "Hindi, Hinglish & English: Talks the way your customers write"
     ],
     deliverables: [
-      "Custom AI Assistant trained on your company FAQs, product catalogs, and sales objection playbooks",
-      "Meta Cloud API or Baileys engine setup tailored to your messaging volume",
-      "Live operator takeover dashboard for your sales team",
-      "Weekly automated analytics on conversation volumes and top customer inquiries"
+      "Vani connected to your WhatsApp number",
+      "Your catalogue and business details loaded",
+      "Office timings, holidays and reply rules set up",
+      "A usage view showing AI credits used"
     ],
     techStack: ["Groq / LLaMA-3", "OpenAI Fallback", "Node.js", "Meta Cloud API", "Vector Embeddings"],
     icon: "Bot",
@@ -444,35 +487,58 @@ export const servicesData: ServiceItem[] = [
     liveStatus: "🟢 Next-Gen AI",
     externalUrl: "https://chat.wavesandwires.in",
     externalUrlLabel: "Test Live AI Bot Interactive Demo",
-    demoNote: "Understands Hinglish, informal slang, and unstructured customer queries with high semantic accuracy.",
-    architectureNotes: "Hybrid pipeline: Instant cached answers for common questions, sub-second Groq inference for dynamic customer inquiries.",
-    targetAudience: "Businesses getting 30+ repetitive customer chats daily where quick response times directly dictate revenue.",
+    demoNote: "Understands Hinglish and informal customer messages.",
+    architectureNotes: "Common questions are answered from saved replies; everything else goes to the AI model, which uses AI credits.",
+    targetAudience: "Shops, D2C brands and service businesses that get many repeat questions on WhatsApp and want quick replies at any hour.",
     plans: [
       {
-        name: "Basic Menu Bot",
-        setupFee: "₹1,999",
-        monthlyFee: "₹799 / mo",
+        name: "Starter",
+        setupFee: "Free",
+        monthlyFee: "₹1,299 / mo",
+        billing: { yearly: 1299, quarterly: 1499, monthly: 1799 },
+        extra: "+ ₹200/mo for 2,000 AI credits",
         features: [
-          "Interactive Menu & Button-Driven Flow",
-          "Automated Business Hours & Welcome Greeting",
-          "Instant FAQ Deflection (Pricing, Hours, Address)",
-          "Lead Collection & Direct WhatsApp Notification",
-          "Up to 1,000 Inbound Conversations / Month"
+          "AI chat using your business details and offers",
+          "Catalogue upload or feed, with product search",
+          "WhatsApp connection",
+          "Pause, on/off and whitelist for your team",
+          "AI credits and usage view"
         ]
       },
       {
-        name: "Plus AI Agent",
-        setupFee: "₹3,999",
-        monthlyFee: "₹1,499 / mo",
+        name: "Growth",
+        setupFee: "Free",
+        monthlyFee: "₹1,799 / mo",
+        billing: { yearly: 1799, quarterly: 1999, monthly: 2299 },
         recommended: true,
+        extra: "+ ₹500/mo for 5,000 AI credits",
         features: [
-          "Autonomous Neural AI trained on your Company Data",
-          "Dynamic Product Recommendation & Live DB Search",
-          "Natural Hindi, Hinglish & English Speech",
-          "Smart Human Handoff with Full Ticket Context",
-          "Automated Lead Push to CRM Webhooks"
+          "Everything in Starter",
+          "Forwards chats to your team",
+          "Creates leads in your CRM",
+          "Recognises existing customers",
+          "Office timings and holidays",
+          "Chat history"
+        ]
+      },
+      {
+        name: "Pro",
+        setupFee: "Free",
+        monthlyFee: "₹2,299 / mo",
+        billing: { yearly: 2299, quarterly: 2499, monthly: 2799 },
+        extra: "+ ₹1,000/mo for 10,000 AI credits",
+        features: [
+          "Everything in Growth",
+          "Live products from your TechWale store",
+          "Related products and coupons",
+          "Order status on chat"
         ]
       }
+    ],
+    pricingNotes: [
+      "AI credits are charged separately from the plan, as shown under each price.",
+      "Custom plan: industry rules, custom lead pipelines and integrations. Talk to us.",
+      "No setup fee on any plan."
     ]
   },
   {

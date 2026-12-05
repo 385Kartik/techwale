@@ -20,17 +20,17 @@ const staticPages: Record<string, { title: string; description: string }> = {
   "/": {
     title: "WhatsApp Business API, Team Inbox & CRM Software in India | TechWale",
     description:
-      "Official WhatsApp Business API with shared team inbox and bulk broadcasts, employee chat monitoring, vendor automation and GST-ready CRM for Indian businesses. Flat monthly price, no per-user fees.",
+      "Official WhatsApp Business API with shared team inbox and bulk broadcasts, employee chat monitoring, vendor automation, AI sales bot and GST-ready CRM for Indian businesses. Clear plans, no setup fee on most.",
   },
   "/services": {
     title: "WhatsApp & Business Software Platforms | TechWale",
     description:
-      "Seven ready-to-use platforms: team inbox, sales monitoring, vendor stock bot, CRM & ERP, online store, AI chatbot and Chrome extension. Flat pricing.",
+      "Seven ready-to-use platforms: team inbox, sales monitoring, vendor stock bot, CRM & ERP, online store, AI chatbot and Chrome extension. Clear monthly plans.",
   },
   "/pricing": {
-    title: "Pricing: WhatsApp CRM & Automation Plans from ₹499/mo | TechWale",
+    title: "Pricing: WhatsApp, AI Bot & CRM Plans from ₹499/mo | TechWale",
     description:
-      "Compare flat monthly plans and all-in-one bundles from TechWale. No per-seat fees, setup in 24–48 hours, and 2 months free on annual billing.",
+      "Compare TechWale plans for ChatBox, ChatSy, VendorFlow, Vani AI and Business CRM. Yearly, quarterly and monthly prices, no setup fee on most platforms.",
   },
   "/tools": {
     title: "Free WhatsApp Link Generator, QR Code & Widget Tool | TechWale",
@@ -61,24 +61,24 @@ const staticPages: Record<string, { title: string; description: string }> = {
 
 const serviceSeo: Record<string, { title: string; description: string }> = {
   chatbox: {
-    title: "WhatsApp Business API, Team Inbox & Bulk Broadcast | ChatBox",
+    title: "WhatsApp Business API & Instagram Team Inbox | ChatBox",
     description:
-      "Official WhatsApp Business API with shared team inbox, bulk broadcasts and automation. A flat-price Wati, Gallabox and KwikEngage alternative from ₹699/mo.",
+      "Official WhatsApp Business API and Instagram DMs in one team inbox, with chatbot, campaigns and lead tools. A Wati and Gallabox alternative from ₹1,199/mo.",
   },
   chatsy: {
     title: "Employee WhatsApp Monitoring Software for Sales Teams | ChatSy",
     description:
-      "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, get keyword alerts. From ₹799/mo.",
+      "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, get keyword alerts. From ₹699/mo.",
   },
   vendorflow: {
     title: "WhatsApp Inventory & Vendor Stock Management Bot | VendorFlow",
     description:
-      "Vendors send stock, price lists or Excel sheets on WhatsApp and your inventory updates itself. Mark items sold in chat, send vendor ledgers. From ₹1,499/mo.",
+      "Vendors send stock, price lists or Excel sheets on WhatsApp and your inventory updates itself. Mark items sold in chat, send vendor ledgers. From ₹1,999/mo.",
   },
   "crm-erp": {
     title: "CRM with GST Billing & Lead Management India | Business CRM",
     description:
-      "Lead management CRM with GST invoicing, TDS, credit notes and vendor ledgers in one dashboard. Staff roles, Excel export, WhatsApp leads. From ₹799/mo.",
+      "Lead management CRM with auto-assignment, reminders, JustDial and website leads, orders, payments and GST billing in one dashboard. From ₹999/mo.",
   },
   storefront: {
     title: "WebCraft: Fast E-Commerce Website with UPI Payments | TechWale",
@@ -86,9 +86,9 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
       "WebCraft builds a quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. From ₹2,999 per year.",
   },
   "ai-customer-bot": {
-    title: "AI Sales Bot: WhatsApp AI Chatbot in Hindi & English | TechWale",
+    title: "Vani AI: WhatsApp AI Sales Bot in Hindi & English | TechWale",
     description:
-      "An AI WhatsApp assistant that answers customers 24/7, recommends products and passes hot leads to your team. Hindi, Hinglish and English.",
+      "Vani AI answers customers on WhatsApp 24/7 from your catalogue and offers, and passes hot leads to your team. Hindi, Hinglish and English. From ₹1,299/mo plus AI credits.",
   },
   "browser-extension": {
     title: "PriceChecker: Marketplace Price Comparison Extension | TechWale",

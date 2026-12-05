@@ -119,12 +119,12 @@ export const Navbar: React.FC = () => {
                       </Link>
                     ))}
                     <Link to="/pricing" className="flex flex-col justify-center rounded-lg p-4 bg-haldi/60 hover:bg-haldi transition-colors">
-                      <span className="text-sm font-semibold text-slate-900">All-in-one bundles</span>
-                      <span className="text-[13px] text-slate-600">Several platforms already connected, at one price.</span>
+                      <span className="text-sm font-semibold text-slate-900">See all prices</span>
+                      <span className="text-[13px] text-slate-600">Every plan for every platform, on one page.</span>
                     </Link>
                   </div>
                   <div className="flex items-center justify-between bg-paper px-6 py-3 text-sm">
-                    <span className="text-slate-500">Flat monthly price. No per-user fees.</span>
+                    <span className="text-slate-500">Clear plans. No setup fee on most platforms.</span>
                     <Link to="/services" className="btn-arrow inline-flex items-center gap-2 font-semibold text-slate-900 hover:text-leaf">
                       Compare all platforms <ArrowRight className="w-4 h-4" />
                     </Link>

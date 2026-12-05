@@ -12,12 +12,12 @@ export const toolsFaqs = [
   {
     question: "How do I handle hundreds of chats once customers click my WhatsApp link?",
     answer:
-      "Once your link brings in leads, a single phone quickly becomes a bottleneck. ChatBox connects your official WhatsApp number to a shared team inbox with auto-assignment, private notes, and an AI sales bot for ₹699/month flat.",
+      "Once your link brings in leads, a single phone quickly becomes a bottleneck. ChatBox connects your official WhatsApp number to a shared team inbox that also brings in Instagram DMs, with assignment, private notes and a chatbot, from ₹1,199/month with no setup fee.",
   },
   {
     question: "How much does the WhatsApp Business API cost in India?",
     answer:
-      "Meta charges per template message by category (marketing, utility or authentication), and replies within the 24-hour customer service window are free. With TechWale ChatBox, you pay Meta's official rates directly with 0% markup plus a flat ₹699–₹2,199/month platform fee.",
+      "Meta charges per template message by category (marketing, utility or authentication), and replies within the 24-hour customer service window are free. With TechWale ChatBox, you pay Meta's official rates with 0% markup, plus a plan from ₹1,199/month on yearly billing, with no setup fee.",
   },
 ];
 

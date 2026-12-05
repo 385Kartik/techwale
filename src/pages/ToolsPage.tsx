@@ -172,7 +172,7 @@ export const ToolsPage: React.FC = () => {
               <h3 className="font-display text-xl font-bold">Getting too many leads on one phone?</h3>
               <p className="mt-2 text-sm text-ink/80 leading-relaxed">
                 Connect your official WhatsApp number to TechWale ChatBox so your whole sales team can reply from
-                their own laptops — flat ₹699/month, zero per-user fees.
+                their own laptops, from ₹1,199/month with no setup fee.
               </p>
               <a
                 href={`https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(

@@ -59,7 +59,7 @@ export const POPUP_PRODUCTS: PopupProductOption[] = [
   },
   {
     id: "ai-customer-bot",
-    label: "AI Sales Bot (24/7)",
+    label: "Vani AI (24/7)",
     tagline: "Customers message us after hours",
     deliverables: plainFeatures["ai-customer-bot"]?.map((f) => f.title) ?? [],
   },

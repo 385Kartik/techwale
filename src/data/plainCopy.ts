@@ -9,9 +9,9 @@ export interface PlainCopy {
 
 export const plainCopy: Record<string, PlainCopy> = {
   chatbox: {
-    headline: "WhatsApp Business API with one shared inbox for your whole team",
-    sub: "Send bulk WhatsApp broadcasts, automate replies and let your sales and support team answer every customer from one official, green-tick-ready WhatsApp number. 0% markup on Meta charges.",
-    short: "Official WhatsApp Business API, bulk broadcasts and a shared team inbox on one number.",
+    headline: "WhatsApp Business API and Instagram in one shared inbox for your team",
+    sub: "Answer WhatsApp and Instagram chats from one inbox, run a chatbot for common questions and send campaigns from your official, green-tick-ready WhatsApp number. Plans from ₹1,199/mo with no setup fee.",
+    short: "Official WhatsApp Business API and Instagram DMs in one shared team inbox, with chatbot and campaigns.",
     accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-emerald-100 text-emerald-700" },
   },
   chatsy: {
@@ -28,8 +28,8 @@ export const plainCopy: Record<string, PlainCopy> = {
   },
   "crm-erp": {
     headline: "CRM with GST billing: leads, invoices and accounts in one dashboard",
-    sub: "Every WhatsApp enquiry becomes a lead your team follows up. When the deal closes, a numbered GST invoice is made in one click, TDS and vendor payouts are worked out, and your real profit shows on the dashboard. No more Excel sheets passed around the office.",
-    short: "Lead management CRM with GST invoicing, TDS and vendor ledgers in one dashboard.",
+    sub: "Lead se lekar GST bill tak, ek hi jagah. Leads from your website and JustDial are assigned to your staff with reminders, and orders, payments and GST bills sit in the same dashboard. Your CA gets their own login. No more Excel sheets passed around the office.",
+    short: "Lead management CRM with orders, payments and GST billing in one dashboard.",
     accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-sky-100 text-sky-700" },
   },
   storefront: {
@@ -39,9 +39,9 @@ export const plainCopy: Record<string, PlainCopy> = {
     accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-violet-100 text-violet-700" },
   },
   "ai-customer-bot": {
-    headline: "A WhatsApp assistant that answers customers 24/7",
-    sub: "It replies to common questions, suggests products with real prices and hands serious buyers to your team, even at 3 AM.",
-    short: "An AI assistant that replies to customers on WhatsApp around the clock.",
+    headline: "Vani AI: a WhatsApp sales assistant that answers customers 24/7",
+    sub: "Vani answers from your catalogue and offers, finds products with prices and passes serious buyers to your team, even at 3 AM. Plans from ₹1,299/mo plus AI credits, with no setup fee.",
+    short: "Vani AI replies to customers on WhatsApp from your catalogue, around the clock.",
     accent: { soft: "bg-stone-50", solid: "bg-slate-900 hover:bg-slate-800", text: "text-orange-700", ring: "bg-rose-100 text-rose-700" },
   },
   "browser-extension": {
@@ -64,16 +64,16 @@ export const getStartedSteps = [
 export const plainFeatures: Record<string, { title: string; desc: string }[]> = {
   chatbox: [
     { title: "Whole team on one number", desc: "Many people reply from the same official WhatsApp number, each from their own computer." },
+    { title: "WhatsApp and Instagram together", desc: "Instagram DMs land in the same inbox as WhatsApp chats, so your team works from one screen." },
     { title: "Private team notes", desc: "Leave notes inside a chat for your colleagues. The customer never sees them." },
-    { title: "No double replies", desc: "You can see when a teammate is already typing, so two people never answer the same customer." },
-    { title: "Chats go to the right person", desc: "New chats are shared out automatically between your sales and support teams." },
-    { title: "Bulk WhatsApp broadcasts", desc: "Send offers, updates and reminders to thousands of opted-in customers at once with WhatsApp's approved message templates." },
+    { title: "Chats go to the right person", desc: "Assign chats to your sales or support staff so every customer has an owner." },
+    { title: "Chatbot and auto-replies", desc: "Greetings, away messages and answers to common questions go out without anyone typing." },
+    { title: "Product catalogue in chat", desc: "Share your products inside WhatsApp so customers can browse and ask about them." },
+    { title: "Broadcasts and drip campaigns", desc: "Send approved offers and timed follow-ups to opted-in customers (drip campaigns on Growth and Pro)." },
+    { title: "AI chat summaries", desc: "Get a short summary of a long chat before you reply (Growth and Pro)." },
+    { title: "Leads and appointments", desc: "Track leads and book appointments from the chat (Pro)." },
+    { title: "WhatsApp voice calls", desc: "Take and make WhatsApp calls on your business number (Pro)." },
     { title: "Official WhatsApp Business API", desc: "Your number runs on Meta's official WhatsApp Cloud API, with help applying for the green tick. No ban risk from unofficial tools." },
-    { title: "Automatic replies", desc: "Away messages, quick canned replies and automation rules answer common questions and tag chats for you." },
-    { title: "Leads from Click-to-WhatsApp ads", desc: "People who tap your Facebook or Instagram ad land in the shared inbox, ready for your sales team." },
-    { title: "Order and cart reminders", desc: "Send order confirmations, COD confirmations, delivery updates and abandoned cart reminders from your store through our API." },
-    { title: "Reports and analytics", desc: "See delivered and read rates for every campaign, plus how fast each agent replies." },
-    { title: "Connects to your CRM", desc: "New conversations and contact details are saved straight to your CRM, Google Sheets or your own database." },
   ],
   chatsy: [
     { title: "Every WhatsApp number on one screen", desc: "See all your employees' WhatsApp chats together in one manager dashboard, instead of checking phone by phone." },
@@ -84,7 +84,7 @@ export const plainFeatures: Record<string, { title: string; desc: string }[]> = 
     { title: "Keyword alerts", desc: "Get flagged when words like 'payment', 'discount', 'cash' or 'UPI' come up, so offline deals and wrong promises are caught early." },
     { title: "Sort chats by team", desc: "Tag phones by Field Sales, Support, a region or Accounts, and give each manager access only to their team." },
     { title: "Leads stay with the company", desc: "When an employee leaves or changes phone, every customer chat and follow-up stays in your archive." },
-    { title: "Flat price per plan", desc: "Plans cover 2, 6 or 15 phones at one monthly price. No per-message charges." },
+    { title: "Simple plans by phones", desc: "Plans cover 5, 7 or 10 phones with every feature included. Add more phones for ₹149/mo each." },
   ],
   vendorflow: [
     { title: "Reads normal vendor messages", desc: "A vendor types an item, rate and discount the way they usually do. VendorFlow turns it into a clean inventory entry." },
@@ -98,15 +98,15 @@ export const plainFeatures: Record<string, { title: string; desc: string }[]> = 
     { title: "Syncs with your website and CRM", desc: "Inventory changes go live on your website, and Pro pushes them to your CRM or database through webhooks." },
   ],
   "crm-erp": [
-    { title: "Every lead in one list", desc: "Enquiries from WhatsApp, your website and phone calls land in one lead list, so nothing gets lost in someone's chat." },
-    { title: "Assign and follow up", desc: "Hand each lead to a salesperson, set follow-up reminders and see who is working on what." },
-    { title: "GST invoice in one click", desc: "Make B2B invoices with the buyer's GSTIN or B2C bills straight from the order, numbered in order with no gaps or duplicates." },
-    { title: "TDS handled", desc: "When a business buyer deducts TDS, record it on the order and track the pending TDS certificate in accounts." },
-    { title: "Credit notes and refunds", desc: "Cancellations and part refunds create a credit note linked to the original invoice, so your books stay correct." },
-    { title: "Vendor payouts and ledgers", desc: "Vendor cost on each sale goes to that supplier's ledger, so you always know what you owe whom." },
-    { title: "Your real profit", desc: "See sales, vendor cost and net profit for today, this week or this month on one dashboard." },
-    { title: "The right access for each person", desc: "Separate logins for owners, sales, accounts and logistics. Sales staff never see vendor rates or your margin." },
-    { title: "Reports your CA can use", desc: "Export leads, invoices, credit notes and ledgers to Excel or PDF, with state-wise and staff-wise sales reports." },
+    { title: "Leads assigned automatically", desc: "New leads go to the right salesperson, and untouched leads are reshuffled to someone else." },
+    { title: "Follow-up reminders", desc: "Every lead gets a status, a source and a reminder, so no follow-up is missed." },
+    { title: "Website and JustDial leads", desc: "Enquiries from your website form and JustDial come straight into the CRM." },
+    { title: "Orders, payments and GST bills", desc: "Record orders and payments against each customer and make GST bills from the same screen." },
+    { title: "A login for your CA", desc: "Your CA gets their own login to see bills, so nothing has to be retyped at month end." },
+    { title: "The right access for each person", desc: "Set permissions for each staff role, so everyone sees only what they need." },
+    { title: "Dashboard and lead reports", desc: "See leads by status, source and staff on one dashboard." },
+    { title: "WhatsApp and ad reports", desc: "Gallabox WhatsApp integration and ad campaign reports (Sales + Billing and Complete)." },
+    { title: "Vendors and online payments", desc: "Vendor accounts, commissions, Razorpay and PhonePe payments and website orders (Complete)." },
   ],
   storefront: [
     { title: "Instant search", desc: "Customers find what they want in a catalog of thousands of products without waiting." },
@@ -117,11 +117,13 @@ export const plainFeatures: Record<string, { title: string; desc: string }[]> = 
     { title: "Easy to find on Google", desc: "Pages are set up so they show up properly in Google and when shared on social media." },
   ],
   "ai-customer-bot": [
-    { title: "Replies day and night", desc: "Customers get an answer in seconds, even at 3 AM." },
-    { title: "Knows your products", desc: "It looks at your live catalog and suggests the right products with the correct prices." },
-    { title: "Simple button menus", desc: "Customers tap options to check prices, book a consultation or track an order." },
-    { title: "Hands over to your team", desc: "When a customer needs a person, your agent takes over with the full chat history." },
-    { title: "Saves leads for you", desc: "The customer's name, number and what they want are added to your CRM automatically." },
+    { title: "Answers from your business", desc: "Vani replies using your business details, offers and catalogue, day and night." },
+    { title: "Finds products for customers", desc: "Upload your catalogue or connect a feed, and Vani searches it to share products with prices." },
+    { title: "Your team stays in control", desc: "Pause Vani, switch it on or off, or whitelist numbers it should not reply to." },
+    { title: "Hands over to your team", desc: "When a customer needs a person, Vani forwards the chat to your agent (Growth and Pro)." },
+    { title: "Leads in your CRM", desc: "Vani creates a lead in your CRM and recognises customers who have bought before (Growth and Pro)." },
+    { title: "Office timings and holidays", desc: "Set working hours and holidays so customers get the right reply (Growth and Pro)." },
+    { title: "Live store products and order status", desc: "Pro connects to your TechWale store for live products, related items, coupons and order status." },
     { title: "Hindi, Hinglish and English", desc: "It talks to customers in the language they use, in a natural way." },
   ],
   "browser-extension": [
@@ -139,8 +141,8 @@ export const plainExplainer: Record<string, { heading: string; paragraphs: strin
     heading: "What is a CRM with GST billing?",
     paragraphs: [
       "Most growing businesses in India run sales on WhatsApp and billing in Excel or a separate billing app. Leads sit in different people's phones, follow-ups get missed, invoice numbers clash when two people bill at once, and at month end someone retypes everything for the CA.",
-      "A CRM with GST billing puts both jobs in one place. Business CRM tracks every lead from the first message to a closed deal, then makes the GST invoice from that same order. TDS, credit notes, vendor payouts and your profit on each sale are worked out from the same data, so nothing is typed twice and the owner sees the real numbers every day.",
-      "The Plus and Pro plans run on the same system that powers the live Numberwale.com admin panel for daily sales, GST invoices and vendor payouts. During setup we add your business name, products, tax rates and staff roles, so your team can start on day one.",
+      "A CRM with GST billing puts both jobs in one place. Business CRM assigns every lead, reminds your staff to follow up, and makes the GST bill from the same order. Payments and vendor commissions sit with the order too, so nothing is typed twice and the owner sees the real numbers every day.",
+      "Setup starts with a 45-minute demo. We then note your requirements, set up the CRM, move your existing data and train your staff. After go-live we monitor everything for 7 days so your team settles in.",
     ],
     terms: [
       "CRM software",
@@ -149,9 +151,9 @@ export const plainExplainer: Record<string, { heading: string; paragraphs: strin
       "WhatsApp CRM",
       "GST billing software",
       "GST invoice software",
-      "TDS tracking",
-      "Credit notes",
-      "Vendor ledger",
+      "Lead auto-assignment",
+      "JustDial leads",
+      "CA login",
       "Role-based staff access",
       "CRM for small business",
       "ERP for small business",
@@ -209,8 +211,8 @@ export const plainExplainer: Record<string, { heading: string; paragraphs: strin
     heading: "What is the WhatsApp Business API?",
     paragraphs: [
       "The WhatsApp Business API (now called the WhatsApp Cloud API) is Meta's official way for businesses to message customers at scale. The free WhatsApp Business app works on one phone with a few linked devices. The API has no such limit: your whole team can reply from one number, you can send bulk broadcasts to opted-in customers, and you can automate replies and connect WhatsApp to your CRM.",
-      "ChatBox is the software that sits on top of the API. You get a shared team inbox, broadcast campaigns, automation rules and reports, and we handle the Meta setup: business verification, display name approval, message template approval and the green tick application.",
-      "Meta charges for template messages by category (marketing, utility and authentication). Replies to a customer within 24 hours of their last message are free. With ChatBox you pay Meta's official rates with 0% markup, plus one flat monthly plan price with no per-user charges.",
+      "ChatBox is the software that sits on top of the API. You get a shared inbox for WhatsApp and Instagram, a chatbot, campaigns and lead tools, and we handle the Meta setup: business verification, display name approval, message template approval and the green tick application.",
+      "Meta charges for template messages by category (marketing, utility and authentication). Replies to a customer within 24 hours of their last message are free. With ChatBox you pay Meta's official rates with 0% markup, plus your plan price, with no setup fee.",
     ],
     terms: [
       "WhatsApp Business API",
@@ -227,6 +229,25 @@ export const plainExplainer: Record<string, { heading: string; paragraphs: strin
       "COD order confirmation",
       "WhatsApp CRM",
       "Multi-agent WhatsApp",
+      "Instagram DM inbox",
+    ],
+  },
+  "ai-customer-bot": {
+    heading: "What is a WhatsApp AI sales bot?",
+    paragraphs: [
+      "Customers ask the same questions on WhatsApp all day: price, stock, timings, delivery. A WhatsApp AI sales bot reads each message and replies on its own using your business details and catalogue, so customers get an answer even when your team is busy or offline.",
+      "Vani AI is TechWale's AI sales assistant. You load your business information, offers and catalogue, and Vani answers in Hindi, Hinglish or English. When a customer needs a person, Vani forwards the chat to your team and creates a lead in your CRM. Your team can pause it at any time.",
+      "Plans are priced by features, and AI usage is billed as AI credits added to the plan. A credit is not the same as a reply: a long reply can use more credits than a short one. Ask us for a free trial with 50 credits to see how it works on your own questions.",
+    ],
+    terms: [
+      "WhatsApp AI chatbot",
+      "AI sales bot",
+      "WhatsApp chatbot for business",
+      "Catalogue search on WhatsApp",
+      "Hinglish chatbot",
+      "Lead capture",
+      "Human handoff",
+      "AI credits",
     ],
   },
 };
