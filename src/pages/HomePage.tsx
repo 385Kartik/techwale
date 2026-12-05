@@ -1,13 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { servicesData } from "@/data/services";
-import { bundledPackages } from "@/data/pricing";
 import { plainCopy, plainFeatures, getStartedSteps, defaultCopy } from "@/data/plainCopy";
 import { companyContact, companyMetrics } from "@/data/company";
 import { homeFaqs } from "@/data/faqs";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { ChatFinder } from "@/components/ChatFinder";
-import { Receipt } from "@/components/Receipt";
+import { planPrice } from "@/components/PlanPricing";
 import { ProductIcon } from "@/components/ProductIcon";
 import { WhatsAppIcon } from "@/components/Icons";
 import { ArrowRight, ArrowUpRight, Check, CheckCheck } from "lucide-react";
@@ -56,7 +55,7 @@ export const HomePage: React.FC = () => {
             </h1>
             <p className="mt-7 text-lg sm:text-xl text-slate-700 max-w-xl leading-relaxed">
               One number for your whole team, every sales chat on one screen, vendor stock and GST bills handled.
-              One flat monthly price.
+              Clear monthly plans, no hidden charges.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
@@ -72,7 +71,7 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
             <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-slate-700">
-              {["No per-user fees", "Live in 24–48 hours", "Your data stays yours"].map((t) => (
+              {["No setup fee on most plans", "Live in 24–48 hours", "Your data stays yours"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-1.5">
                   <CheckCheck className="w-4 h-4 text-sky-600" />
                   {t}
@@ -237,35 +236,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ═══════ BUNDLES AS BILLS ═══════ */}
+      {/* ═══════ PRICE LIST ═══════ */}
       <section id="packages" className="bg-paper-2 py-24 sm:py-32">
         <div className={shell}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <h2 className={`${h2} lg:col-span-8`}>
-              Your bill. <span className="mark">No surprises</span>
+              Clear prices. <span className="mark">No surprises</span>
             </h2>
-            <p className="lg:col-span-4 text-lg text-slate-600">Ready-made bundles with several platforms already connected.</p>
+            <p className="lg:col-span-4 text-lg text-slate-600">Starting price of every platform. Pay yearly for the lowest price.</p>
           </div>
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-stretch">
-            {bundledPackages.map((p, i) => (
-              <Receipt
-                key={p.id}
-                no={101 + i}
-                badge={p.badge}
-                name={p.name}
-                items={p.includedServices.map((m) => ({ label: m.serviceName, note: m.tier }))}
-                setupFee={p.setupFee}
-                monthlyFee={p.monthlyFee}
-                savings={p.annualSavingsNote}
-                href={waLink(`Hi TechWale! I am interested in the "${p.name}" (${p.monthlyFee}). Please share details.`)}
-                cta={p.ctaText}
-                popular={p.popular}
-              />
-            ))}
-          </div>
+          <ul className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {servicesData.map((s) => {
+              const p = s.plans[0];
+              if (!p) return null;
+              const price = p.billing ? `${planPrice(p, "yearly").price} / mo` : p.monthlyFee;
+              return (
+                <li key={s.id}>
+                  <Link to={`/services/${s.id}#pricing`} className="group flex h-full items-center gap-4 rounded-xl bg-white p-5 ring-1 ring-black/5 hover:ring-leaf/40 transition-shadow">
+                    <ProductIcon id={s.id} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-slate-900">{s.shortName}</span>
+                      <span className="block text-sm text-slate-500">
+                        from <span className="font-semibold text-slate-900">{price}</span>
+                        {p.billing ? " yearly" : ""}{p.setupFee === "Free" ? ", no setup fee" : ""}
+                      </span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-leaf shrink-0" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
           <div className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
             <Link to="/pricing" className="btn-arrow inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
-              Or price each platform on its own <ArrowRight className="w-4 h-4" />
+              See every plan and feature <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/tools" className="btn-arrow inline-flex items-center gap-1.5 font-semibold underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">
               Free WhatsApp Link & QR Tool <ArrowRight className="w-4 h-4" />

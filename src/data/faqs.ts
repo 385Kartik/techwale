@@ -1,50 +1,56 @@
 /** FAQs shown on pages and also published as FAQ structured data, so both always match. */
 export const homeFaqs = [
   {
-    question: "Do you charge per user or per agent?",
-    answer: "No. Every plan is a flat monthly price. You can add more team members without paying per-seat licences.",
+    question: "Is there a setup fee?",
+    answer: "No setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Business CRM has a one-time setup fee that we quote after a free demo, based on your data and workflow.",
   },
   {
     question: "How fast can we go live?",
-    answer: "Turnkey packs are deployed in 24–48 hours with a dedicated onboarding engineer guiding you through setup.",
+    answer: "ChatBox, ChatSy, VendorFlow and Vani AI usually go live in 24–48 hours. Business CRM goes live after setup, data migration and staff training, followed by 7 days of monitoring.",
   },
   {
     question: "Who owns our customer data?",
-    answer: "You do. Conversations, leads and financials live in your own private database, not in a shared third-party cloud.",
+    answer: "You do. Your chats, leads and bills belong to you, and you can take an export of your data if you ever leave.",
   },
   {
     question: "Do you use the official WhatsApp API?",
-    answer: "ChatBox connects through the official Meta WhatsApp Cloud API. Other tools, like ChatSy, link your team's office phones using a quick QR scan.",
+    answer: "ChatBox connects through the official Meta WhatsApp Cloud API. ChatSy links your team's office phones with a quick QR scan.",
   },
   {
     question: "Can I start small and add more later?",
-    answer: "Yes. Start with a single platform or a starter pack and add engines as you grow. Annual billing also gives you two months free.",
+    answer: "Yes. Start with one platform on a small plan and move up as your team grows. On ChatSy you can add phones for ₹149/mo each, and on Business CRM extra users cost ₹999 per 2 users per month.",
   },
 ];
 
 export const pricingFaqs = [
   {
-    question: "Are there any hidden per-seat or per-agent fees?",
+    question: "Is there a setup fee?",
     answer:
-      "No. Many tools charge ₹1,500 to ₹3,000 per user every month. TechWale plans are a flat monthly price, so you can add your whole team on supported plans at no extra per-seat cost.",
+      "No setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Business CRM has a one-time setup fee quoted after a free demo, paid 50% at the start and 50% at go-live.",
+  },
+  {
+    question: "Is it cheaper to pay yearly?",
+    answer:
+      "Yes. ChatBox, VendorFlow and Vani AI have yearly, quarterly and monthly prices, and yearly is the lowest. For example, ChatBox Starter is ₹1,199/mo on yearly billing and ₹1,799/mo on monthly billing. Business CRM gives one month free when you pay the year in advance.",
   },
   {
     question: "Who pays for official WhatsApp conversation charges?",
     answer:
-      "Meta charges a small fee per template message for the official WhatsApp Business API, and replies within 24 hours of a customer message are free. You pay it directly to Meta with no markup from us. Tools that link phones by QR code, like ChatSy and our vendor bots, have no per-message charges.",
+      "Meta charges a small fee per template message on the official WhatsApp Business API, and replies within 24 hours of a customer's message are free. You pay these at Meta's official rates. ChatSy links phones by QR code and has no per-message charges.",
   },
   {
-    question: "Can I try VendorFlow or ChatBox before paying?",
+    question: "What are AI credits in Vani AI?",
     answer:
-      "Yes. We offer a 7-day risk-free trial for VendorFlow and ChatBox, so you can see automatic stock updates and shared chat routing for yourself.",
+      "Vani AI uses AI credits when it writes a reply with the AI model. Each plan has a credit pack added to the price: ₹200/mo for 2,000 credits on Starter, ₹500/mo for 5,000 on Growth and ₹1,000/mo for 10,000 on Pro. One reply can use more than one credit, depending on its length.",
   },
   {
-    question: "How fast will we be live?",
-    answer: "Usually within 24 to 48 hours from the day you confirm your order.",
-  },
-  {
-    question: "Is there a discount for paying yearly?",
+    question: "What if my team grows?",
     answer:
-      "Yes. Every annual plan comes with 2 months free. You pay for 10 months and get 12 months of hosting and maintenance.",
+      "Move to the next plan any time. ChatBox plans go up to 10 team members, with a custom plan beyond that. ChatSy phones beyond your plan cost ₹149/mo each. Business CRM extra users cost ₹999 per 2 users per month.",
+  },
+  {
+    question: "Are prices inclusive of GST?",
+    answer:
+      "Business CRM prices exclude 18% GST. For other platforms, ask us on WhatsApp and we will share the final amount with GST before you pay.",
   },
 ];

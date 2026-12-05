@@ -5,7 +5,6 @@
 import { servicesData } from "@/data/services";
 import { serviceDetailsExtras } from "@/data/serviceDetailsExtras";
 import { plainCopy, plainFeatures } from "@/data/plainCopy";
-import { bundledPackages } from "@/data/pricing";
 import { companyContact } from "@/data/company";
 import { homeFaqs, pricingFaqs } from "@/data/faqs";
 import { customSoftwareFaqs, toolsFaqs } from "@/data/compareData";
@@ -26,7 +25,7 @@ const organization: Node = {
   slogan: companyContact.tagline,
   email: companyContact.email,
   telephone: companyContact.phonePrimary,
-  priceRange: "₹499–₹6,999/mo",
+  priceRange: "₹499–₹3,499/mo",
   knowsAbout: [
     "WhatsApp Business API",
     "WhatsApp Shared Team Inbox",
@@ -111,6 +110,9 @@ const softwareDescriptors: Record<string, { alternateName?: string[]; applicatio
       "Click-to-WhatsApp ads",
       "abandoned cart recovery on WhatsApp",
       "COD order confirmation",
+      "Instagram DM inbox",
+      "WhatsApp chatbot",
+      "WhatsApp drip campaigns",
       "Wati alternative",
       "Gallabox alternative",
       "KwikEngage alternative",
@@ -173,14 +175,26 @@ const softwareDescriptors: Record<string, { alternateName?: string[]; applicatio
       "GST invoice software",
       "CRM with GST invoicing",
       "ERP software for small business",
-      "TDS tracking",
-      "credit note software",
+      "lead auto-assignment",
+      "JustDial lead CRM",
       "vendor ledger software",
       "Zoho CRM alternative",
       "LeadSquared alternative",
       "Kylas alternative",
       "Vyapar alternative",
       "myBillBook alternative",
+    ],
+  },
+  "ai-customer-bot": {
+    alternateName: ["Vani", "AI Sales Bot", "TechWale Vani AI"],
+    applicationSubCategory: "WhatsApp AI chatbot",
+    keywords: [
+      "WhatsApp AI chatbot",
+      "AI sales bot",
+      "WhatsApp chatbot for business",
+      "Hinglish chatbot",
+      "catalogue search on WhatsApp",
+      "AI lead capture",
     ],
   },
 };
@@ -190,7 +204,7 @@ const offer = (name: string, monthlyFee: string, setupFee: string, page: string)
   name,
   price: rupees(monthlyFee),
   priceCurrency: "INR",
-  description: `${monthlyFee}, one-time setup ${setupFee}`,
+  description: setupFee === "Free" ? `${monthlyFee}, no setup fee` : setupFee.startsWith("₹") ? `${monthlyFee}, one-time setup ${setupFee}` : `${monthlyFee}. ${setupFee}`,
   url: url(page),
 });
 
@@ -228,8 +242,8 @@ export const getSchema = (pathname: string): Node | null => {
   if (path === "/pricing") {
     graph.push(faqPage(pricingFaqs), {
       "@type": "OfferCatalog",
-      name: "TechWale bundles",
-      itemListElement: bundledPackages.map((p) => offer(p.name, p.monthlyFee, p.setupFee, "/pricing")),
+      name: "TechWale plans",
+      itemListElement: servicesData.flatMap((s) => s.plans.map((p) => offer(`${s.shortName} ${p.name}`, p.monthlyFee, p.setupFee, `/services/${s.id}`))),
     });
   }
 

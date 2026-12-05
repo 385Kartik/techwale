@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { BillingToggle, PlanPrice, PricingNotes, planPrice, planPriceText, yearlySaving, type BillingPeriod } from "@/components/PlanPricing";
 import { WhatsAppIcon } from "@/components/Icons";
 import { useParams, Link } from "react-router-dom";
 import { servicesData } from "@/data/services";
@@ -43,6 +44,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
   const currentId = propServiceId || paramId || "";
   const service = servicesData.find((s) => s.id === currentId);
   const extras = serviceDetailsExtras[currentId];
+  const [period, setPeriod] = useState<BillingPeriod>("yearly");
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -65,7 +67,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
   const features = plainFeatures[service.id] ?? service.features.map(split);
   const explainer = plainExplainer[service.id];
   const demoLink = waLink(`Hi TechWale team! I'd like a quick demo of ${service.shortName}.`);
-  const startPrice = service.plans[0]?.monthlyFee;
+  const startPlan = service.plans[0];
+  const startPrice = startPlan ? (startPlan.billing ? `${planPrice(startPlan, "yearly").price} / mo` : startPlan.monthlyFee) : undefined;
+  const hasBilling = service.plans.some((p) => p.billing);
   const at = servicesData.indexOf(service);
   const others = [1, 2, 3].map((n) => servicesData[(at + n) % servicesData.length]);
   const isPhone = service.mockupType === "phone";
@@ -101,7 +105,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
             </div>
             {startPrice && (
               <p className="mt-5 text-sm text-slate-500">
-                Starts at <span className="font-semibold text-slate-900">{startPrice}</span>. Flat price, no per-user fees.
+                Starts at <span className="font-semibold text-slate-900">{startPrice}</span>{startPlan?.billing ? " on yearly billing" : ""}. {startPlan?.setupFee === "Free" ? "No setup fee." : "No hidden charges."}
               </p>
             )}
           </div>
@@ -260,8 +264,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Simple, flat pricing</h2>
-              <p className="mt-4 text-lg text-slate-500">One monthly price per plan. No per-user charges.</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Simple, honest pricing</h2>
+              <p className="mt-4 text-lg text-slate-500">{hasBilling ? "Pay yearly for the lowest price. Switch the billing period to compare." : "One clear monthly price per plan."}</p>
+              {hasBilling && (
+                <div className="mt-6 flex justify-center">
+                  <BillingToggle value={period} onChange={setPeriod} saving={yearlySaving(service.plans)} />
+                </div>
+              )}
             </div>
           </Reveal>
           <div className={`mt-12 grid grid-cols-1 gap-6 ${service.plans.length >= 3 ? "md:grid-cols-3" : service.plans.length === 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "max-w-md mx-auto"}`}>
@@ -270,11 +279,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
                 <div className={`h-full flex flex-col rounded-2xl p-8 ${plan.recommended ? "bg-haldi/40 shadow-[var(--shadow-lift)]" : "bg-white ring-1 ring-black/5"}`}>
                   {plan.recommended && <span className="text-sm font-semibold text-chili-ink mb-2">Most popular</span>}
                   <h3 className="text-lg font-semibold">{plan.name}</h3>
-                  <div className="mt-5 flex items-baseline gap-2">
-                    <span className="text-4xl font-semibold tracking-tight">{plan.monthlyFee.split(" ")[0]}</span>
-                    <span className="text-sm text-slate-400">{plan.monthlyFee.includes("/") ? plan.monthlyFee.slice(plan.monthlyFee.indexOf("/")) : ""}</span>
+                  <div className="mt-5">
+                    <PlanPrice plan={plan} period={period} large />
                   </div>
-                  <div className="mt-1 text-xs text-slate-400">One-time setup {plan.setupFee}</div>
                   <ul className="mt-6 pt-6 border-t border-black/5 space-y-3 flex-1">
                     {plan.features.map((f) => (
                       <li key={f} className="flex gap-3 text-sm text-slate-700">
@@ -284,7 +291,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
                     ))}
                   </ul>
                   <a
-                    href={waLink(`Hi TechWale team! I want to start with the "${plan.name}" plan (${plan.monthlyFee}) of ${service.shortName}.`)}
+                    href={waLink(`Hi TechWale team! I want to start with the "${plan.name}" plan (${planPriceText(plan, period)}) of ${service.shortName}.`)}
                     target="_blank"
                     rel="noreferrer"
                     className={`btn-arrow mt-8 inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-leaf hover:bg-[#095c42]" : "bg-ink hover:bg-leaf"}`}
@@ -295,6 +302,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
               </Reveal>
             ))}
           </div>
+          <PricingNotes notes={service.pricingNotes} className="mt-8 max-w-3xl mx-auto" />
         </div>
       </section>
 

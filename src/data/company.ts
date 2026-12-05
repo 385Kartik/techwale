@@ -6,9 +6,9 @@ export interface Metric {
 
 export const companyMetrics: Metric[] = [
   { value: "7", label: "Ready platforms", description: "Team inbox, sales monitoring, vendor bot, CRM, online store, AI bot and Chrome extension." },
-  { value: "48h", label: "Setup time", description: "Bundles go live in 24–48 hours with a dedicated onboarding engineer." },
-  { value: "₹0", label: "Per-user fees", description: "Add your whole team at one flat monthly price." },
-  { value: "2", label: "Months free", description: "Pay yearly and get two months at no extra cost." }
+  { value: "48h", label: "Setup time", description: "Most platforms go live in 24–48 hours with an engineer guiding you." },
+  { value: "₹0", label: "Setup fee", description: "No setup fee on ChatBox, ChatSy, VendorFlow and Vani AI." },
+  { value: "33%", label: "Less on yearly", description: "Yearly billing costs up to 33% less than monthly." }
 ];
 
 export const corePhilosophy = [
@@ -19,7 +19,7 @@ export const corePhilosophy = [
   },
   {
     title: "Predictable, Lean Pricing",
-    description: "Expanding your team shouldn't trigger punitive billing penalties. Our platforms are priced with lean per-agent and per-message rates built for scale.",
+    description: "Plans go by team size or usage, with yearly billing for the lowest price and no setup fee on most platforms.",
     metric: "Transparent ROI"
   },
   {

@@ -1,111 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { Link } from "react-router-dom";
-import { bundledPackages } from "@/data/pricing";
 import { servicesData } from "@/data/services";
 import { plainCopy, defaultCopy } from "@/data/plainCopy";
 import { companyContact } from "@/data/company";
 import { PageHero } from "@/components/PageHero";
-import { Receipt } from "@/components/Receipt";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { pricingFaqs } from "@/data/faqs";
 import { Reveal } from "@/components/Reveal";
+import { BillingToggle, PlanPrice, PricingNotes, planPriceText, yearlySaving, type BillingPeriod } from "@/components/PlanPricing";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
 const waLink = (text: string) =>
   `https://wa.me/${companyContact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-const comparisonRows = [
-  { feature: "Online store", starter: "Basic store", dealer: "Add-on", enterprise: "Full e-commerce store" },
-  { feature: "Business CRM with GST billing", starter: "Basic lead CRM", dealer: "Operations CRM", enterprise: "Full ERP with GST and TDS" },
-  { feature: "ChatBox WhatsApp API & team inbox", starter: "2 agents", dealer: "4–5 agents", enterprise: "15 agents, unlimited teams" },
-  { feature: "ChatSy WhatsApp & call monitoring", starter: "Add-on", dealer: "4–6 phones", enterprise: "Up to 15 phones" },
-  { feature: "VendorFlow WhatsApp inventory bot", starter: "Add-on", dealer: "AI and Excel upload", enterprise: "Includes PDF ledgers" },
-  { feature: "AI sales assistant", starter: "Basic menu replies", dealer: "Add-on", enterprise: "Full AI assistant" },
-  { feature: "Hosting, SSL and speed network", starter: "Included", dealer: "Included", enterprise: "Included, high availability" },
-  { feature: "Daily database backups", starter: "Included", dealer: "Included", enterprise: "Included, with fast recovery" },
-  { feature: "Support on WhatsApp", starter: "Standard", dealer: "Priority", enterprise: "Dedicated senior engineer" },
-];
+const saving = yearlySaving(servicesData.flatMap((s) => s.plans));
 
 export const PricingPage: React.FC = () => {
+  const [period, setPeriod] = useState<BillingPeriod>("yearly");
   return (
     <div className="w-full bg-paper text-ink">
       <PageHero
-        title="Simple, flat pricing."
+        title="Simple, honest pricing."
         accent="No surprises"
-        sub="One monthly price per plan, with no per-user charges. Pick a ready-made bundle, or choose just the platforms you need."
+        sub="Plans by team size or usage, with no setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Pay yearly for the lowest price."
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
-          {[["#bundles", "Bundles"], ["#platforms", "Single platforms"], ["#faq", "Questions"]].map(([href, label]) => (
+          {[["#platforms", "All platforms"], ["#faq", "Questions"]].map(([href, label]) => (
             <a key={href} href={href} className="underline underline-offset-[6px] decoration-2 decoration-haldi hover:decoration-leaf">{label}</a>
           ))}
         </div>
       </PageHero>
 
-      {/* ═══════ BUNDLES ═══════ */}
-      <section id="bundles" className="bg-paper-2 px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
+      {/* ═══════ EVERY PLATFORM, ONE AFTER ANOTHER ═══════ */}
+      <section id="platforms" className="bg-paper-2 px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto">
           <Reveal>
-            <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">All-in-one bundles</h2>
-              <p className="mt-4 text-lg text-slate-500">Several platforms already connected, set up for you in 24–48 hours</p>
-            </div>
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-stretch">
-            {bundledPackages.map((p, i) => (
-              <Receipt
-                key={p.id}
-                no={101 + i}
-                badge={p.badge}
-                name={p.name}
-                items={p.includedServices.map((m) => ({ label: m.serviceName, note: m.tier }))}
-                setupFee={p.setupFee}
-                monthlyFee={p.monthlyFee}
-                savings={p.annualSavingsNote}
-                href={waLink(`Hi TechWale! I want to deploy the "${p.name}" (${p.setupFee} setup, ${p.monthlyFee}). Please proceed.`)}
-                cta={p.ctaText}
-                popular={p.popular}
-              />
-            ))}
-          </div>
-
-          {/* comparison */}
-          <Reveal className="mt-16">
-            <h3 className="text-2xl font-semibold tracking-tight">Compare the bundles</h3>
-            <div className="mt-6 overflow-x-auto rounded-xl ring-1 ring-black/5">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead>
-                  <tr className="bg-paper-2 text-slate-500">
-                    <th className="py-3 px-5 font-semibold">What you get</th>
-                    <th className="py-3 px-5 font-semibold">Starter</th>
-                    <th className="py-3 px-5 font-semibold text-chili-ink">Trader</th>
-                    <th className="py-3 px-5 font-semibold">Power Suite</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/5">
-                  {comparisonRows.map((r) => (
-                    <tr key={r.feature}>
-                      <td className="py-3 px-5 font-medium text-slate-900">{r.feature}</td>
-                      <td className="py-3 px-5 text-slate-600">{r.starter}</td>
-                      <td className="py-3 px-5 text-slate-900 bg-orange-50/50">{r.dealer}</td>
-                      <td className="py-3 px-5 text-slate-600">{r.enterprise}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ═══════ INDIVIDUAL PLATFORMS, ONE AFTER ANOTHER ═══════ */}
-      <section id="platforms" className="px-4 sm:px-8 py-20 sm:py-28 scroll-mt-20">
-        <div className="max-w-[1200px] mx-auto">
-          <Reveal>
-            <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Or choose one platform</h2>
-              <p className="mt-4 text-lg text-slate-600">Start with just what you need. You can add more later.</p>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+              <div className="max-w-2xl">
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">Choose your platform</h2>
+                <p className="mt-4 text-lg text-slate-600">Start with what you need today and add more as you grow.</p>
+              </div>
+              <BillingToggle value={period} onChange={setPeriod} saving={saving} />
             </div>
           </Reveal>
 
@@ -137,11 +73,9 @@ export const PricingPage: React.FC = () => {
                         >
                           {plan.recommended && <span className="text-xs font-semibold text-chili-ink mb-1">Most popular</span>}
                           <h4 className="text-lg font-semibold">{plan.name}</h4>
-                          <div className="mt-3 flex items-baseline gap-2">
-                            <span className="text-3xl font-semibold tracking-tight">{plan.monthlyFee.split(" ")[0]}</span>
-                            <span className="text-sm text-slate-400">{plan.monthlyFee.includes("/") ? plan.monthlyFee.slice(plan.monthlyFee.indexOf("/")) : ""}</span>
+                          <div className="mt-3">
+                            <PlanPrice plan={plan} period={period} />
                           </div>
-                          <div className="mt-1 text-xs text-slate-500">One-time setup {plan.setupFee}</div>
                           <ul className="mt-5 space-y-3 flex-1">
                             {plan.features.map((f) => (
                               <li key={f} className="flex gap-3 text-sm text-slate-700">
@@ -151,7 +85,7 @@ export const PricingPage: React.FC = () => {
                             ))}
                           </ul>
                           <a
-                            href={waLink(`Hi TechWale! I want to start ${s.shortName} on the ${plan.name} plan (setup ${plan.setupFee}, ${plan.monthlyFee}).`)}
+                            href={waLink(`Hi TechWale! I want to start ${s.shortName} on the ${plan.name} plan (${planPriceText(plan, period)}).`)}
                             target="_blank"
                             rel="noreferrer"
                             className={`btn-arrow mt-6 inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white transition-colors ${plan.recommended ? "bg-leaf hover:bg-[#095c42]" : "bg-ink hover:bg-leaf"}`}
@@ -161,6 +95,7 @@ export const PricingPage: React.FC = () => {
                         </div>
                       ))}
                     </div>
+                    <PricingNotes notes={s.pricingNotes} className="mt-6" />
                   </div>
                 </Reveal>
               );

@@ -8,7 +8,7 @@ export const appLogins: { id: string; name: string; url: string }[] = [
   { id: "vendorflow", name: "VendorFlow", url: "https://vendorflow.techwale.in" },
   { id: "crm-erp", name: "Business CRM", url: "https://crm.techwale.in" },
   { id: "storefront", name: "WebCraft", url: "https://store.techwale.in" },
-  { id: "ai-customer-bot", name: "AI Sales Bot", url: "https://bot.techwale.in" },
+  { id: "ai-customer-bot", name: "Vani AI", url: "https://bot.techwale.in" },
   { id: "browser-extension", name: "PriceChecker", url: "https://extension.techwale.in" },
 ];
 

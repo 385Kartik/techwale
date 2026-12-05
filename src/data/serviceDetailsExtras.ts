@@ -56,6 +56,18 @@ export interface ServiceExtra {
   }[];
 }
 
+/** ChatSy price for a number of phones: plan band, plus ₹149 per phone beyond 10. */
+const chatsyPrice = (phones: number) =>
+  phones <= 5 ? 699 : phones <= 7 ? 899 : 1199 + (phones - 10 > 0 ? (phones - 10) * 149 : 0);
+
+/** ChatBox plan for a team size (yearly and monthly per-month rates). */
+const chatboxPlan = (members: number) =>
+  members <= 5
+    ? { name: "Starter", seats: 5, yearly: 1199, monthly: 1799 }
+    : members <= 7
+      ? { name: "Growth", seats: 7, yearly: 1499, monthly: 2199 }
+      : { name: "Pro", seats: 10, yearly: 1899, monthly: 2399 };
+
 export const serviceDetailsExtras: Record<string, ServiceExtra> = {
   // ─── 01. CHATSY (SALES CHAT & CALL OVERSIGHT) ───
   chatsy: {
@@ -70,7 +82,7 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
       },
       {
         without: "Hidden spy apps that need APK installs on the phone, get flagged as malware and put you on the wrong side of employee privacy law.",
-        with: "A visible 10-second WhatsApp Linked Devices QR scan the employee does themselves. No app install, plans from ₹799/mo."
+        with: "A visible 10-second WhatsApp Linked Devices QR scan the employee does themselves. No app install, plans from ₹699/mo."
       },
       {
         without: "Zero record of phone calls, audio discussions, or verbal commitments made by field executives.",
@@ -84,8 +96,8 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
     keyBenefits: [
       { stat: "100%", label: "Data Sovereignty", desc: "Private SQLite WAL storage hosted on your dedicated cloud VPS" },
       { stat: "10 Sec", label: "QR Scan Link", desc: "Staff onboard by scanning a secure link without app installations" },
-      { stat: "0 ms", label: "Message Delay", desc: "Live WebSocket ticker flashes every incoming & outgoing text instantly" },
-      { stat: "₹233", label: "Per Phone on Pro", desc: "15 phones for one flat ₹3,499/mo, with no per-message charges" }
+      { stat: "Live", label: "Message Feed", desc: "Every incoming and outgoing message shows up on your screen as it happens" },
+      { stat: "₹120", label: "Per Phone on Pro", desc: "10 phones for ₹1,199/mo, with no setup fee or per-message charges" }
     ],
     useCases: [
       {
@@ -212,23 +224,23 @@ PRAGMA synchronous = NORMAL;`
       }
     ],
     calculatorMetric: {
-      title: "Phone Monitoring & Anti-Leak Savings",
-      label: "Office Phones Tracked",
+      title: "Your ChatSy Price",
+      label: "Employee Phones to Track",
       unit: "Phones",
-      min: 2,
+      min: 1,
       max: 30,
       step: 1,
       defaultVal: 8,
       calcStat1: (phones) => ({
-        value: `₹${((phones * 1200) - 799).toLocaleString("en-IN")}/mo`,
-        label: "Net Monthly Software Savings"
+        value: `₹${chatsyPrice(phones).toLocaleString("en-IN")}/mo`,
+        label: "Your Monthly Price"
       }),
       calcStat2: (phones) => ({
-        value: `${Math.round(phones * 1.5 * 30)} hrs`,
-        label: "Supervision Hours Saved / Mo"
+        value: `₹${Math.round(chatsyPrice(phones) / phones).toLocaleString("en-IN")}`,
+        label: "Cost per Phone / Mo"
       }),
       insight: (phones) =>
-        `Plans cover 2 phones for ₹799/mo, 6 phones for ₹1,799/mo and 15 phones for ₹3,499/mo. ${phones > 15 ? "For more than 15 phones we quote a custom plan." : `Your team of ${phones} phones fits a standard plan.`}`
+        `Plans cover 5 phones for ₹699/mo, 7 phones for ₹899/mo and 10 phones for ₹1,199/mo, with every feature on every plan. ${phones > 10 ? `For ${phones} phones, the Pro plan plus ${phones - 10} extra phone${phones - 10 > 1 ? "s" : ""} at ₹149/mo each comes to ₹${chatsyPrice(phones).toLocaleString("en-IN")}/mo. Ask us about a custom plan for unlimited phones.` : `Your team of ${phones} phone${phones > 1 ? "s" : ""} fits the ${phones <= 5 ? "Starter" : phones <= 7 ? "Growth" : "Pro"} plan.`}`
     },
     faqs: [
       {
@@ -245,7 +257,7 @@ PRAGMA synchronous = NORMAL;`
       },
       {
         q: "Can I monitor multiple WhatsApp numbers from one dashboard?",
-        a: "Yes. Every linked phone shows up in the same dashboard. You can filter chats by employee, team tag or region, and search all customer conversations at once. Plans cover 2, 6 or 15 phones."
+        a: "Yes. Every linked phone shows up in the same dashboard. You can filter chats by employee, team tag or region, and search all customer conversations at once. Plans cover 5, 7 or 10 phones, and you can add more for ₹149/mo each."
       },
       {
         q: "Does it work with WhatsApp Business app numbers?",
@@ -277,7 +289,7 @@ PRAGMA synchronous = NORMAL;`
       },
       {
         q: "How long is chat history kept?",
-        a: "Basic keeps 7 days of history, Plus keeps 30 days and Pro keeps unlimited history with export to PDF or Excel. Keep data only as long as your business needs it and say so in your monitoring policy."
+        a: "Chats stay in your dashboard and can be exported to PDF or Excel. Tell us how long you want to keep them, and keep data only as long as your business needs it. Say so in your monitoring policy."
       },
       {
         q: "Is our business conversation data shared with any third party?",
@@ -467,15 +479,19 @@ async function handleVendorSold(productNumber, vendorId) {
       },
       {
         q: "Can VendorFlow update my website and existing inventory software?",
-        a: "Yes. Stock changes go live on your website, and the Pro Suite pushes every update to your CRM, database or inventory system through real-time webhooks and an API."
+        a: "Yes. Stock changes go live on your website, and the Pro plan pushes every update to your CRM, database or inventory system through webhooks and an API."
       },
       {
-        q: "Is there a free trial?",
-        a: "Yes. You can try VendorFlow free for 7 days with a few of your real vendor groups, so you can see stock updates happen before you pay."
+        q: "What counts as a vendor catalogue?",
+        a: "One vendor catalogue is one supplier whose stock and rates VendorFlow keeps for you. Starter covers up to 30 vendors, Growth up to 50 and Pro up to 100. If you work with more than 100 vendors, talk to us about an unlimited plan."
+      },
+      {
+        q: "How much does VendorFlow cost?",
+        a: "Starter is ₹1,999/mo, Growth ₹2,499/mo and Pro ₹2,999/mo on yearly billing. Quarterly and monthly billing cost a little more per month. There is no setup fee."
       },
       {
         q: "Do vendors need to download an app or type in a rigid format?",
-        a: "No! Vendors simply post in their existing WhatsApp groups the way they always have. Our dual-layer engine (regex + Groq AI) parses informal text, abbreviations, and mixed pricing formats effortlessly."
+        a: "No! Vendors simply post in their existing WhatsApp groups the way they always have. VendorFlow reads informal text, short forms and mixed price formats, and the AI reading on Growth and Pro handles the messiest messages."
       },
       {
         q: "What happens when a vendor texts 'Sold 98200XXXXX'?",
@@ -501,40 +517,40 @@ async function handleVendorSold(productNumber, vendorId) {
     painPoints: [
       {
         without: "Leads sit in different salespeople's WhatsApp chats. When someone leaves or forgets to follow up, the customer is gone.",
-        with: "Every enquiry lands in one lead list with an owner and a follow-up date, so the whole team can see what is pending."
+        with: "Every lead is assigned to a salesperson with a reminder, and untouched leads are reshuffled to someone else."
       },
       {
-        without: "Two people make invoices at the same time and end up with the same number, or a number gets skipped before GST filing.",
-        with: "Invoice numbers come from one locked counter, so they run in order with no gaps or duplicates, whoever is billing."
+        without: "Leads from your website and JustDial come in on different screens, and some never get a call back.",
+        with: "Website form and JustDial leads come straight into one lead list with their source."
       },
       {
-        without: "TDS, discounts and GST are worked out by hand on a calculator, and the totals don't match what the buyer paid.",
-        with: "The CRM works out discount, TDS and GST on every order the same way, and shows the balance still to be collected."
+        without: "Orders, payments and bills are kept in separate Excel sheets that never match.",
+        with: "Orders, payments and GST bills sit together against each customer."
       },
       {
-        without: "Sales staff can see what you pay vendors and how much margin you keep on every deal.",
-        with: "Role-based logins: sales sees customer prices, while vendor rates, payouts and profit stay with the owner and accounts."
+        without: "At month end the accountant collects bills from Excel, WhatsApp and email and asks you for everything again.",
+        with: "Your CA gets their own login to see the bills directly."
       },
       {
-        without: "At month end the accountant collects invoices from Excel, WhatsApp and email and retypes them for GST filing.",
-        with: "Export all invoices and credit notes to Excel, split into B2B and B2C, and hand the file straight to your CA."
+        without: "Sales staff can see everything, including numbers they should not.",
+        with: "Permissions for each staff role, so everyone sees only what their job needs."
       }
     ],
     keyBenefits: [
-      { stat: "1 click", label: "GST Invoice", desc: "Make a B2B or B2C tax invoice straight from the order" },
-      { stat: "0 gaps", label: "Invoice Numbering", desc: "Invoice numbers run in order with no skips or duplicates" },
-      { stat: "100%", label: "Your Data", desc: "Leads, orders and ledgers stay in your own database, export anytime" },
-      { stat: "Role-based", label: "Staff Logins", desc: "Each person sees only what their job needs, never your margins" }
+      { stat: "Auto", label: "Lead Assignment", desc: "Leads go to the right salesperson with reminders" },
+      { stat: "1 place", label: "Leads to GST Bill", desc: "Lead se lekar GST bill tak, ek hi jagah" },
+      { stat: "CA", label: "Login Included", desc: "Your CA sees the bills without asking you" },
+      { stat: "Daily", label: "Backups", desc: "Your data is backed up every day, and it stays yours" }
     ],
     useCases: [
       {
         title: "Traders, Distributors & Dealers",
-        description: "Track enquiries from WhatsApp, bill B2B buyers with their GSTIN, record TDS and keep every supplier's payout ledger up to date.",
+        description: "Track every enquiry, follow up on time, record orders and payments and make GST bills from one dashboard.",
         badge: "B2B Billing"
       },
       {
         title: "Multi-Vendor Marketplaces",
-        description: "On each sale, vendor cost goes to the supplier's ledger, TDS is recorded and your margin is logged as profit automatically.",
+        description: "On the Complete plan, vendor accounts and commissions sit with each order, and website orders and Razorpay/PhonePe payments come in automatically.",
         badge: "Vendor Ledgers"
       },
       {
@@ -558,7 +574,7 @@ async function handleVendorSold(productNumber, vendorId) {
       {
         step: "02",
         title: "Pre-Order Validation & Cart Engine",
-        desc: "Rate-limited checkout engine applies coupon codes, validates TDS status, and locks inventory availability.",
+        desc: "The order is checked, coupon codes are applied and stock is reserved before payment.",
         badge: "Rate Limited"
       },
       {
@@ -583,9 +599,9 @@ async function handleVendorSold(productNumber, vendorId) {
     techSpecs: [
       { label: "Platform", value: "Cloud web app", detail: "Works in any browser on desktop or mobile, nothing to install" },
       { label: "GST Invoices", value: "B2B and B2C PDF invoices", detail: "B2B with buyer GSTIN, B2C bills, numbered in order with no gaps" },
-      { label: "Tax Handling", value: "GST, TDS and credit notes", detail: "Discount, TDS and GST worked out the same way on every order" },
-      { label: "Payments", value: "Razorpay and PhonePe", detail: "Online payments are matched to orders automatically" },
-      { label: "Exports", value: "Excel and PDF", detail: "Leads, invoices, credit notes and ledgers for your CA" },
+      { label: "Billing", value: "GST bills", detail: "GST bills made from the order, with a login for your CA" },
+      { label: "Payments", value: "Razorpay and PhonePe", detail: "Online payments matched to orders on the Complete plan" },
+      { label: "Lead Sources", value: "Website forms and JustDial", detail: "Leads arrive in the CRM with their source" },
       { label: "Security", value: "Role-based logins", detail: "Secure sessions, separate staff roles and daily backups" }
     ],
     codeSamples: [
@@ -651,52 +667,44 @@ async function getNextInvoiceNumber(financialYear) {
         label: "Staff Time Saved (at ₹150/hr)"
       }),
       insight: (inv) =>
-        `Making ${inv} invoices a month by hand means typing every order twice, once in the sales sheet and again in the bill. Business CRM makes the GST invoice, TDS entry and vendor ledger entry from the order itself, so your team types it once.`
+        `Making ${inv} invoices a month by hand means typing every order twice, once in the sales sheet and again in the bill. Business CRM makes the GST bill from the order itself, so your team types it once.`
     },
     faqs: [
       {
         q: "What is Business CRM?",
-        a: "Business CRM is a lead management CRM with GST billing built in. Your team tracks every enquiry from the first WhatsApp message to a closed deal, then makes the GST invoice, records TDS and settles vendor payouts from the same order. Owners see sales and real profit on one dashboard."
+        a: "Business CRM is a lead management CRM with GST billing built in. Lead se lekar GST bill tak, ek hi jagah: leads are assigned to your staff with reminders, and orders, payments and GST bills sit in the same dashboard."
       },
       {
-        q: "Can it make GST invoices?",
-        a: "Yes, on the Plus and Pro plans. It makes B2B tax invoices with the buyer's GSTIN and B2C bills as PDFs. Invoice numbers come from one locked counter, so they run in order with no gaps or duplicates, even when several staff are billing at once."
+        q: "How much does Business CRM cost?",
+        a: "Lead is ₹999/mo, Sales + Billing ₹1,499/mo and Complete ₹1,999/mo. Extra users cost ₹999 per 2 users per month. Prices exclude 18% GST. It is an annual agreement: pay the year in advance and get one month free, or pay quarterly at 10% more."
       },
       {
-        q: "Does it handle TDS for business buyers?",
-        a: "Yes. When a business buyer deducts TDS (for example 1% or 2%), you record it on the order. The CRM adjusts the amount to collect and keeps track of the pending TDS certificate in accounts."
+        q: "Is there a setup fee?",
+        a: "Yes. Business CRM has a one-time setup fee that we quote after a free demo, based on your data and workflow. You pay 50% at the start and 50% at go-live."
       },
       {
-        q: "Can my sales staff see vendor rates or profit margins?",
-        a: "No. Each staff member gets a role-based login. Sales staff see customer prices only. Vendor purchase rates, payout ledgers and profit figures are visible only to the owner and accounts roles."
+        q: "Where do leads come from?",
+        a: "Leads from your website form and JustDial come in automatically. On Sales + Billing and Complete, the Gallabox WhatsApp integration and ad campaign reports are included too."
       },
       {
-        q: "What happens when a customer cancels or asks for a part refund?",
-        a: "The CRM issues a credit note linked to the original GST invoice, so the invoice series stays intact and your sales and tax totals stay correct."
+        q: "Can it make GST bills?",
+        a: "Yes. Orders, payments and GST billing are on every plan, and your CA gets their own login to see the bills."
       },
       {
-        q: "Can I export data for GST filing?",
-        a: "Yes. Export invoices and credit notes to Excel, split into B2B (with buyer GSTIN) and B2C, so your CA can prepare GSTR-1 and GSTR-3B without retyping anything."
+        q: "What is not included?",
+        a: "Business CRM does not include a mobile app, calling or call recording, government e-invoicing, or Tally sync. Tell us if you need any of these and we will suggest the best way."
       },
       {
-        q: "Does it replace Tally or my accounting software?",
-        a: "Business CRM covers leads, orders, sales invoices, credit notes and vendor ledgers. Many businesses keep Tally or their CA's software for full books of accounts and use the Excel export to move sales data across."
+        q: "Who pays for WhatsApp, SMS and payment gateway charges?",
+        a: "You pay these directly to the provider. For example, a WhatsApp marketing message costs about ₹1 at Meta's rates. AI charges, if any, are also paid directly."
       },
       {
-        q: "Can leads come in from WhatsApp automatically?",
-        a: "Yes. Enquiries from your website, from ChatBox (our WhatsApp team inbox) and from the AI Sales Bot can be added as leads automatically and assigned to a salesperson, with a WhatsApp alert to them on the Plus plan."
-      },
-      {
-        q: "How many staff can use it?",
-        a: "Basic CRM includes up to 3 staff logins, Plus CRM up to 10, and Pro ERP has unlimited staff logins. There are no extra per-user charges within a plan."
+        q: "How does setup work?",
+        a: "We start with a 45-minute demo, then note your requirements. We set up the CRM, move your existing data and train your staff. After go-live we monitor everything for 7 days."
       },
       {
         q: "Is my data safe, and can I take it with me?",
-        a: "Your data is backed up automatically every day. You can export your leads, invoices and ledgers to Excel at any time, and the Pro plan runs on your own private database."
-      },
-      {
-        q: "How long does setup take?",
-        a: "Basic CRM is usually ready within 48 hours. Plus and Pro take a little longer because we first set up your products, tax rates, invoice format and staff roles. We share a timeline before we start."
+        a: "Your data is on our server with a daily backup. The data is yours, and if you ever leave we give you an export."
       }
     ]
   },
@@ -892,47 +900,47 @@ export function filterCatalogByPattern(items: Product[], query: string, filters:
   "ai-customer-bot": {
     painPoints: [
       {
-        without: "Late-night customer inquiries going cold and lost forever because human sales staff are offline from 8 PM to 10 AM.",
-        with: "Instant 2-second reply 24 hours a day, 365 days a year — greets night-time shoppers, qualifies intent, and captures deals."
+        without: "Late-night customer questions go cold because your team is offline from 8 PM to 10 AM.",
+        with: "Vani replies any time of day, so night-time shoppers get an answer."
       },
       {
-        without: "Sales reps wasting 3+ hours daily answering the exact same 5 basic questions ('Rate kya hai?', 'Delivery kab hogi?').",
-        with: "AI autonomously resolves 80%+ of repetitive customer inquiries with verified catalog knowledge."
+        without: "Your team spends hours answering the same questions: 'Rate kya hai?', 'Delivery kab hogi?'.",
+        with: "Vani answers repeat questions from your business details, offers and catalogue."
       },
       {
-        without: "Generic bot scripts that sound robotic and frustrate customers with dead-end menus ('Press 1, Press 2').",
-        with: "Natural conversational AI that understands casual Indian English, Hindi, and Hinglish with warm context awareness."
+        without: "Customers ask for a product and wait while someone searches the catalogue.",
+        with: "Vani searches your catalogue and shares the product with its price."
       },
       {
-        without: "AI hallucinating wrong prices or promising unauthorized discounts that the business cannot honor.",
-        with: "Guardrailed knowledge engine — AI only quotes verified database prices and strictly respects company discount boundaries."
+        without: "A bot keeps replying even when your team wants to take over.",
+        with: "Pause Vani, switch it off, or whitelist numbers it should never reply to."
       },
       {
-        without: "High-intent buyers dropping off when complex technical or custom negotiation is required.",
-        with: "Autonomous escalation — AI detects ready-to-buy customers and seamlessly hands over the conversation to a human closer."
+        without: "Serious buyers drop off when they need a person.",
+        with: "On Growth and Pro, Vani forwards the chat to your team and creates a lead in your CRM."
       }
     ],
     keyBenefits: [
-      { stat: "24/7", label: "Active Availability", desc: "Never miss an after-hours buyer or high-intent weekend lead" },
-      { stat: "< 1.2s", label: "Response Speed", desc: "Ultra-fast neural inference on official Meta WhatsApp Cloud API" },
-      { stat: "Hinglish", label: "Natural Fluency", desc: "Understands casual Indian mixed English and Hindi text effortlessly" },
-      { stat: "Zero", label: "Hallucinated Rates", desc: "Strict database grounding prevents unauthorized pricing or promises" }
+      { stat: "24/7", label: "Always On", desc: "Customers get a reply at night and on holidays too" },
+      { stat: "Hinglish", label: "Natural Replies", desc: "Understands casual Hindi, English and Hinglish" },
+      { stat: "Your Data", label: "Catalogue Answers", desc: "Replies come from your own catalogue and offers" },
+      { stat: "₹0", label: "Setup Fee", desc: "No setup fee on any Vani AI plan" }
     ],
     useCases: [
       {
-        title: "E-Commerce & High-SKU Catalogs",
-        description: "Recommends products based on buyer budget and preferences, checks live stock, and sends direct payment links.",
-        badge: "Sales Conversions"
+        title: "Shops & D2C Brands",
+        description: "Customers ask for a product, Vani finds it in your catalogue with the price, and shares offers and coupons on Pro.",
+        badge: "Product Search"
       },
       {
-        title: "Clinics, Consultancies & Service Firms",
-        description: "Qualifies client requirements, answers service pricing queries, and schedules calendar appointments.",
-        badge: "Appointment Booking"
+        title: "Service Businesses",
+        description: "Answer pricing and timing questions from your business details, and forward ready buyers to your team.",
+        badge: "Lead Capture"
       },
       {
-        title: "Real Estate & Auto Dealerships",
-        description: "Captures buyer budget, preferred circle/locality, and buying timeline before alerting senior sales executives.",
-        badge: "Lead Triage"
+        title: "Busy Sales Teams",
+        description: "Vani handles repeat questions so your team spends time on customers who are ready to buy.",
+        badge: "Team Time"
       }
     ],
     workflowSteps: [
@@ -957,7 +965,7 @@ export function filterCatalogByPattern(items: Product[], query: string, filters:
       {
         step: "04",
         title: "Automated CRM Lead Provisioning",
-        desc: "New contact is created in your CRM with intent tags, conversation summary, and lead score in under 50ms.",
+        desc: "A new lead is created in your CRM with the chat details, and existing customers are recognised.",
         badge: "CRM Webhook Sync"
       },
       {
@@ -968,11 +976,11 @@ export function filterCatalogByPattern(items: Product[], query: string, filters:
       }
     ],
     techSpecs: [
-      { label: "LLM Engine", value: "Groq LLaMA 3.3 70B (Primary)", detail: "Ultra-fast ~380ms inference with OpenAI GPT-4o-mini Fallback" },
-      { label: "Dialect Support", value: "English, Hindi & Hinglish", detail: "Natural understanding of conversational Indian vernacular" },
-      { label: "Guardrail Framework", value: "Semantic Price Boundary Locks", detail: "Zero hallucinated discounts or unverified claims" },
-      { label: "API Connectivity", value: "Meta Cloud API / Baileys Gateway", detail: "Connects to official green-tick numbers or sovereign lines" },
-      { label: "CRM Integration", value: "REST Webhook Dispatcher", detail: "Auto-pushes leads into MongoDB, HubSpot, or custom CRM" }
+      { label: "Languages", value: "English, Hindi & Hinglish", detail: "Replies in the language the customer uses" },
+      { label: "Knowledge", value: "Your business info and catalogue", detail: "Catalogue upload or feed, with product search" },
+      { label: "Team Control", value: "Pause, on/off and whitelist", detail: "Your team decides when Vani replies" },
+      { label: "WhatsApp", value: "Your business number", detail: "Vani replies from your own WhatsApp number" },
+      { label: "Usage", value: "AI credits", detail: "See credits used in the usage view" }
     ],
     codeSamples: [
       {
@@ -1006,44 +1014,52 @@ You are the official VIP Sales Assistant for Techwale.
       }
     ],
     calculatorMetric: {
-      title: "After-Hours Inquiries & Lead Capture",
-      label: "Monthly After-Hours Chats",
+      title: "Time Saved on Repeat Questions",
+      label: "Customer Chats per Month",
       unit: "Chats",
       min: 100,
       max: 5000,
       step: 50,
       defaultVal: 600,
       calcStat1: (chats) => ({
-        value: `+${Math.round(chats * 0.35)} Deals`,
-        label: "Estimated Hot Leads Rescued / Mo"
+        value: `${Math.round((chats * 3) / 60)} hrs`,
+        label: "Typing Time Saved / Mo (at 3 min a chat)"
       }),
       calcStat2: (_chats) => ({
-        value: `< 2.0s`,
-        label: "Instant Night-Time Response"
+        value: "24/7",
+        label: "Replies at Any Hour"
       }),
       insight: (chats) =>
-        `With ${chats} after-hours inquiries, having an autonomous AI agent reply in 2 seconds rescues ~${Math.round(chats * 0.35)} hot leads every month that would otherwise purchase from a competitor by morning.`
+        `If ${chats} chats a month each take about 3 minutes to answer, that is ${Math.round((chats * 3) / 60)} hours of typing. Vani answers the repeat questions so your team can focus on buyers. AI credits depend on how long the replies are, so ask us for a free trial with 50 credits to see your usage.`
     },
     faqs: [
       {
-        q: "Does the AI assistant understand natural Hindi and Hinglish?",
-        a: "Yes! The bot is specifically fine-tuned for Indian e-commerce conversations. Whether the customer types 'Price kitna hai bhai?', '786 wala number chahiye', or 'Is discount available?', it understands context and replies warmly."
+        q: "What is Vani AI?",
+        a: "Vani AI is TechWale's WhatsApp AI sales assistant. It answers customers from your business details, offers and catalogue, searches products, and on higher plans forwards chats to your team and creates leads in your CRM."
       },
       {
-        q: "Can the AI hallucinate wrong prices or promise unauthorized discounts?",
-        a: "No. The AI operates within strict Retrieval-Augmented Generation (RAG) guardrails. It can only quote prices retrieved from your live database, and cannot exceed your preset discount thresholds."
+        q: "How much does Vani AI cost?",
+        a: "Starter is ₹1,299/mo, Growth ₹1,799/mo and Pro ₹2,299/mo on yearly billing. AI credits are added on top: ₹200/mo for 2,000 credits on Starter, ₹500/mo for 5,000 on Growth and ₹1,000/mo for 10,000 on Pro. There is no setup fee."
       },
       {
-        q: "What happens when a customer wants to speak with a human agent?",
-        a: "The AI recognizes intent triggers like 'talk to human' or 'call me' and immediately tags the conversation in your shared team inbox, notifying your on-duty sales closers to step in."
+        q: "Is one AI credit the same as one reply?",
+        a: "No. A short reply may use one credit and a long reply can use more. The usage view shows how many credits you have used."
       },
       {
-        q: "Can we update the bot's knowledge base as our catalog changes?",
-        a: "Yes! The bot queries your live database directly, so whenever you add new inventory, change prices, or edit FAQs in the admin dashboard, the AI updates its answers instantly."
+        q: "Can I try it first?",
+        a: "Yes. Ask us on WhatsApp for a free trial with 50 AI credits to test Vani on your own questions."
       },
       {
-        q: "Does it work on our official Meta WhatsApp number?",
-        a: "Yes, it integrates directly with your verified Meta WhatsApp Business Cloud API number, operating under your official brand name."
+        q: "Does it understand Hindi and Hinglish?",
+        a: "Yes. Customers can write 'Price kitna hai?' or 'Delivery kab hogi?' and Vani replies in the same style."
+      },
+      {
+        q: "Can my team take over a chat?",
+        a: "Yes. Your team can pause Vani, switch it off, or whitelist numbers it should not reply to. On Growth and Pro, Vani forwards chats to an agent when a customer needs a person."
+      },
+      {
+        q: "Is there a custom plan?",
+        a: "Yes. For industry rules, custom lead pipelines or other integrations, talk to us and we will make a custom plan."
       }
     ]
   },
@@ -1226,31 +1242,31 @@ function autofillCustomerForm(customerData) {
   chatbox: {
     painPoints: [
       {
-        without: "High per-agent SaaS subscription fees that aggressively penalize you every time your team grows.",
-        with: "Lean per-agent economics and lower per-message rates designed for fast-scaling sales and support teams."
+        without: "WhatsApp and Instagram messages come in on different phones and apps, and some never get a reply.",
+        with: "WhatsApp and Instagram chats land in one shared inbox your whole team works from."
       },
       {
-        without: "Staff stepping on each other's toes and sending conflicting responses to the same customer simultaneously.",
-        with: "Real-time collision detection showing live typing indicators and badge alerts when a colleague is viewing a chat."
+        without: "Two staff members reply to the same customer with different answers.",
+        with: "Assign each chat to one person and leave private notes for colleagues."
       },
       {
-        without: "No internal collaboration channel, forcing staff to screenshot WhatsApp chats and discuss on Slack or external groups.",
-        with: "Built-in private internal notes and dedicated team chat groups (#General, #SalesClosers) right inside the inbox."
+        without: "Your team types the same answers to the same questions all day.",
+        with: "A chatbot and auto-replies answer common questions, and the product catalogue is shared in chat."
       },
       {
-        without: "Losing incoming leads because chats sit unassigned during busy promotional campaigns.",
-        with: "Automated round-robin lead routing and department triage (Sales, Support, Accounts) distributing chats instantly."
+        without: "Follow-ups depend on someone remembering to send them.",
+        with: "Drip campaigns send timed follow-ups to opted-in customers on Growth and Pro."
       },
       {
-        without: "Third-party WhatsApp software marking up Meta's official conversation charges by 20% to 50%.",
-        with: "Direct Meta Cloud API billing with 0% markup. Replies inside the 24-hour customer service window stay free."
+        without: "Third-party WhatsApp software marks up Meta's official conversation charges.",
+        with: "Meta's charges at official rates with 0% markup. Replies inside the 24-hour customer service window stay free."
       }
     ],
     keyBenefits: [
-      { stat: "50+ Staff", label: "Concurrent Agents", desc: "Entire team works from a single verified WhatsApp number simultaneously" },
-      { stat: "₹1.6L/yr", label: "Average Savings", desc: "Eliminates per-seat licensing penalties charged by traditional SaaS" },
-      { stat: "Meta Cloud", label: "Official API", desc: "Verified Meta Cloud API onboarding with green-tick assistance and high throughput" },
-      { stat: "Sub-50ms", label: "Webhook Sync", desc: "Instant automated push of customer inquiries and contacts to your CRM database" }
+      { stat: "2 in 1", label: "WhatsApp + Instagram", desc: "Both channels in one shared inbox" },
+      { stat: "₹0", label: "Setup Fee", desc: "No setup fee on any ChatBox plan" },
+      { stat: "Meta Cloud", label: "Official API", desc: "Official Meta Cloud API with green-tick help" },
+      { stat: "Up to 10", label: "Team Members", desc: "Plans for 5, 7 or 10 members, custom beyond that" }
     ],
     useCases: [
       {
@@ -1269,8 +1285,8 @@ function autofillCustomerForm(customerData) {
         badge: "Education"
       },
       {
-        title: "Omnichannel Customer Support & Sales",
-        description: "Handle incoming customer queries across WhatsApp, email, and live website chat in a single unified dashboard.",
+        title: "Customer Support & Sales",
+        description: "Handle customer questions from WhatsApp and Instagram in one dashboard, with chats assigned to the right person.",
         badge: "Customer Care"
       },
       {
@@ -1299,9 +1315,9 @@ function autofillCustomerForm(customerData) {
       },
       {
         step: "03",
-        title: "Collision-Free Multi-Agent Chat",
-        desc: "50+ agents respond simultaneously from separate computers with live typing alerts preventing duplicate replies.",
-        badge: "Collision Detection"
+        title: "Team Replies from One Number",
+        desc: "Your team replies from separate computers on the same number, with each chat assigned to one person.",
+        badge: "Shared Inbox"
       },
       {
         step: "04",
@@ -1312,13 +1328,13 @@ function autofillCustomerForm(customerData) {
       {
         step: "05",
         title: "Real-Time CRM Synchronization",
-        desc: "Sub-50ms webhooks push customer details, message history, and tags into your private database.",
-        badge: "Sub-50ms Webhook"
+        desc: "Webhooks and APIs push customer details, messages and tags into your CRM or database.",
+        badge: "Webhook Sync"
       }
     ],
     techSpecs: [
       { label: "Core Architecture", value: "Dockerized Multi-Tenant Engine", detail: "Built on high-performance message processing architecture" },
-      { label: "Asynchronous Queue", value: "Redis + Sidekiq Workers", detail: "Sub-50ms message queue processing during high broadcast spikes" },
+      { label: "Asynchronous Queue", value: "Redis + Sidekiq Workers", detail: "Messages are queued so busy campaigns never slow down replies" },
       { label: "Database", value: "PostgreSQL with Citus Indexing", detail: "Scales to millions of historical customer chat threads easily" },
       { label: "Meta API Version", value: "Meta Graph Cloud API v21.0", detail: "Latest official Meta Cloud API with high message throughput" },
       { label: "Whitelabeling", value: "Custom Subdomain & Branding", detail: "Deploy on chat.yourcompany.com with your logo and colors" }
@@ -1366,32 +1382,36 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
       }
     ],
     calculatorMetric: {
-      title: "Agent Seat Cost & Per-User Savings",
-      label: "Support & Sales Agents",
-      unit: "Agents",
-      min: 3,
-      max: 50,
+      title: "Your ChatBox Price",
+      label: "Team Members",
+      unit: "Members",
+      min: 1,
+      max: 10,
       step: 1,
-      defaultVal: 12,
-      calcStat1: (agents) => ({
-        value: `₹${((agents * 1200) - 1299).toLocaleString("en-IN")}/mo`,
-        label: "Net Monthly Seat Savings"
+      defaultVal: 6,
+      calcStat1: (members) => ({
+        value: `₹${chatboxPlan(members).yearly.toLocaleString("en-IN")}/mo`,
+        label: `${chatboxPlan(members).name} Plan, Billed Yearly`
       }),
-      calcStat2: (agents) => ({
-        value: `₹${(((agents * 1200) - 1299) * 12).toLocaleString("en-IN")}/yr`,
-        label: "Annual Bottom-Line Savings"
+      calcStat2: (members) => ({
+        value: `₹${((chatboxPlan(members).monthly - chatboxPlan(members).yearly) * 12).toLocaleString("en-IN")}/yr`,
+        label: "Saved vs Monthly Billing"
       }),
-      insight: (_agents) =>
-        `Standard WhatsApp SaaS platforms charge heavy increments for each additional agent. ChatBox delivers lean per-agent pricing and lower per-message rates, saving your business significantly as your team expands.`
+      insight: (members) =>
+        `A team of ${members} fits the ${chatboxPlan(members).name} plan (up to ${chatboxPlan(members).seats} members): ₹${chatboxPlan(members).yearly.toLocaleString("en-IN")}/mo yearly or ₹${chatboxPlan(members).monthly.toLocaleString("en-IN")}/mo monthly, with no setup fee. More than 10 members? We make a custom plan.`
     },
     faqs: [
       {
         q: "What is ChatBox and how is it different from normal WhatsApp Web?",
-        a: "Normal WhatsApp Web only allows limited linked devices, has no team collision detection, no lead assignment, and no private internal notes. ChatBox is an enterprise-grade shared inbox where 50+ staff members can log in simultaneously, get assigned specific tickets, leave internal notes, and manage customer conversations professionally."
+        a: "Normal WhatsApp Web only allows limited linked devices, has no team collision detection, no lead assignment, and no private internal notes. ChatBox is a shared inbox for WhatsApp and Instagram where your whole team can log in at the same time, get assigned specific tickets, leave internal notes, and manage customer conversations professionally."
       },
       {
-        q: "How does ChatBox's pricing compare as our team expands?",
-        a: "ChatBox is built with lean per-agent economics and lower per-message rates than traditional platforms, ensuring your communication stack scales affordably without exorbitant seat-penalties."
+        q: "How much does ChatBox cost?",
+        a: "Plans go by team size. Starter (5 members) is ₹1,199/mo, Growth (7 members) ₹1,499/mo and Pro (10 members) ₹1,899/mo on yearly billing. Quarterly and monthly billing cost a little more per month. There is no setup fee, and teams above 10 members get a custom plan."
+      },
+      {
+        q: "Can ChatBox handle Instagram messages too?",
+        a: "Yes. Instagram DMs come into the same inbox as WhatsApp. Starter includes one channel (WhatsApp or Instagram), and Growth and Pro include multiple WhatsApp and Instagram channels."
       },
       {
         q: "What is the WhatsApp Business API?",
@@ -1403,7 +1423,7 @@ const response = await fetch("https://chat.yourcompany.com/api/v1/accounts/1/con
       },
       {
         q: "How much does the WhatsApp Business API cost?",
-        a: "There are two parts. Meta charges for template messages by category (marketing, utility and authentication) at its official India rates, and replies within 24 hours of a customer's message are free. ChatBox adds one flat plan price (₹699/month for 2 agents, ₹1,299 for 5, ₹2,199 for 15), with 0% markup on Meta charges and no per-user fees."
+        a: "There are two parts. Meta charges for template messages by category (marketing, utility and authentication) at its official India rates, and replies within 24 hours of a customer's message are free. ChatBox adds your plan price, from ₹1,199/month on yearly billing, with 0% markup on Meta charges and no setup fee."
       },
       {
         q: "How do I get the WhatsApp green tick?",
