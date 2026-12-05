@@ -5,6 +5,7 @@ import { companyContact } from "@/data/company";
 import { servicesData } from "@/data/services";
 import { WhatsAppIcon } from "@/components/Icons";
 import { appLogins } from "@/data/appLogins";
+import { solutionMetas, industryMetas, guideMetas } from "@/data/seo-pages";
 
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -77,6 +78,27 @@ export const Footer: React.FC = () => (
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="mt-14 pt-10 border-t border-ink/10 grid grid-cols-1 sm:grid-cols-3 gap-10">
+        {[
+          { title: "WhatsApp solutions", hub: undefined, docs: solutionMetas },
+          { title: "Industries", hub: "/industries", docs: industryMetas },
+          { title: "Guides", hub: "/guides", docs: guideMetas },
+        ].map((col) => (
+          <div key={col.title}>
+            <h2 className={head}>
+              {col.hub ? <Link to={col.hub} className="hover:underline decoration-haldi decoration-2 underline-offset-4">{col.title}</Link> : col.title}
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {col.docs.map((d) => (
+                <li key={d.path}>
+                  <Link to={d.path} className={link}>{d.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-ink/60">

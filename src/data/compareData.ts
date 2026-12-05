@@ -17,7 +17,7 @@ export const toolsFaqs = [
   {
     question: "How much does the WhatsApp Business API cost in India?",
     answer:
-      "Meta charges per template message by category (marketing, utility or authentication), and replies within the 24-hour customer service window are free. With TechWale ChatBox, you pay Meta's official rates with 0% markup, plus a plan from ₹1,199/month on yearly billing, with no setup fee.",
+      "Meta charges per template message by category (marketing, utility or authentication), and the first 1,000 customer-service replies per number each month are free (Meta charges for replies beyond that since 1 October 2026). With TechWale ChatBox, you pay Meta's official rates with 0% markup, plus a plan from ₹1,199/month on yearly billing, with no setup fee.",
   },
 ];
 

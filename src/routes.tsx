@@ -1,5 +1,6 @@
 /* Code-split pages that can also be loaded up front, so prerendered HTML hydrates without a flash. */
 import { lazy, type ComponentType } from "react";
+import { SEO_DOC_PATHS } from "@/seo/meta";
 
 function page<P extends object>(load: () => Promise<ComponentType<P>>) {
   let Ready: ComponentType<P> | null = null;
@@ -23,6 +24,7 @@ export const ServiceDetailPage = page(() => import("@/pages/ServiceDetailPage").
 export const ToolsPage = page(() => import("@/pages/ToolsPage").then((m) => m.ToolsPage));
 export const CustomSoftwarePage = page(() => import("@/pages/CustomSoftwarePage").then((m) => m.CustomSoftwarePage));
 export const AdminLeadsPage = page(() => import("@/pages/AdminLeadsPage").then((m) => m.AdminLeadsPage));
+export const SeoDocPage = page(() => import("@/pages/SeoDocPage").then((m) => m.SeoDocPage));
 
 const all = [
   ServicesPage,
@@ -35,6 +37,7 @@ const all = [
   ToolsPage,
   CustomSoftwarePage,
   AdminLeadsPage,
+  SeoDocPage,
 ];
 
 export const preloadAll = () => Promise.all(all.map((p) => p.preload()));
@@ -54,6 +57,7 @@ export const preloadRoute = (pathname: string): Promise<void> => {
   const path = pathname.replace(/(.)\/+$/, "$1");
   if (byPath[path]) return byPath[path].preload();
   if (path.startsWith("/legal/")) return LegalPage.preload();
+  if (SEO_DOC_PATHS.has(path)) return SeoDocPage.preload();
   const isService = path.startsWith("/services/") || ["/chatbox", "/chatsy", "/vendorflow", "/crm-erp", "/storefront", "/ai-customer-bot", "/browser-extension"].includes(path);
   return isService ? ServiceDetailPage.preload() : Promise.resolve();
 };

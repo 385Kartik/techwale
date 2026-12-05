@@ -1,5 +1,6 @@
 import { servicesData } from "@/data/services";
 import { legalDocuments } from "@/data/legal";
+import { catalog, getMeta, hubs, isHub } from "@/data/seo-pages";
 
 /** Public origin used for canonicals, social cards, structured data and the sitemap. */
 export const SITE_URL = "https://techwale.in";
@@ -104,10 +105,14 @@ export const ALIASES: Record<string, string> = Object.fromEntries(
 
 export const LEGAL_PATHS = Object.keys(legalDocuments).map((slug) => `/legal/${slug}`);
 
+/** Search landing pages, guides and their hubs, all rendered by SeoDocPage. */
+export const SEO_DOC_PATHS = new Set<string>([...Object.keys(hubs), ...catalog.map((d) => d.path)]);
+
 /** Every page that should be prerendered and listed in the sitemap. */
 export const INDEXABLE_PATHS: string[] = [
   ...Object.keys(staticPages),
   ...servicesData.map((s) => `/services/${s.id}`),
+  ...SEO_DOC_PATHS,
   ...LEGAL_PATHS,
 ];
 
@@ -122,6 +127,15 @@ export const getSeo = (pathname: string): Seo => {
   const serviceId = path.startsWith("/services/") ? path.slice("/services/".length) : "";
   if (serviceSeo[serviceId]) {
     return { path, ...serviceSeo[serviceId], image: og(serviceId) };
+  }
+
+  if (isHub(path)) {
+    return { path, title: hubs[path].metaTitle, description: hubs[path].metaDescription, image: og("default") };
+  }
+
+  const doc = getMeta(path);
+  if (doc) {
+    return { path, title: doc.metaTitle, description: doc.metaDescription, image: og(doc.og ?? "default") };
   }
 
   const legal = path.startsWith("/legal/") ? legalDocuments[path.slice("/legal/".length)] : undefined;
