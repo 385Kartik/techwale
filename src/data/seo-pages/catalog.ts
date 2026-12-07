@@ -120,8 +120,8 @@ export const catalog: DocMeta[] = [
     path: "/guides/whatsapp-business-api-pricing-india",
     name: "WhatsApp Business API pricing in India",
     metaTitle: "WhatsApp Business API Pricing in India (2026 Rates)",
-    metaDescription: "Meta's per-message WhatsApp rates for India in rupees: marketing ₹0.8631, utility and authentication ₹0.1150, plus GST. What changed on 1 October 2026, with examples.",
-    updated: UPDATED,
+    metaDescription: "Meta's WhatsApp rates for India in rupees: marketing ₹0.8631, utility ₹0.1150, plus GST. The 1 October 2026 changes and the 31 December INR billing deadline.",
+    updated: "2026-12-07",
   },
   {
     kind: "guide",
