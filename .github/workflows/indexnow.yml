@@ -1,0 +1,69 @@
+# Tells Bing (via IndexNow) about pages that are new or changed in each push to main.
+# It builds the site before and after the push, compares each page's visible content, waits until
+# the live site serves the new version, then submits only the changed URLs.
+# Run it by hand ("Run workflow") to submit every page in the sitemap.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "seo/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Submit every page (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow.mjs all
+
+      - name: Fingerprint pages before this push
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          cp scripts/indexnow.mjs "$RUNNER_TEMP/indexnow.mjs"
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git checkout -q "$BEFORE"
+            if npm ci && npm run build; then
+              node "$RUNNER_TEMP/indexnow.mjs" fingerprint > "$RUNNER_TEMP/before.json"
+            else
+              echo "Previous commit did not build; every page counts as changed."
+              echo '{}' > "$RUNNER_TEMP/before.json"
+            fi
+            git checkout -q "$GITHUB_SHA"
+            git clean -fdq -e node_modules
+          else
+            echo '{}' > "$RUNNER_TEMP/before.json"
+          fi
+
+      - name: Fingerprint pages after this push
+        if: github.event_name == 'push'
+        run: |
+          npm ci
+          npm run build
+          node scripts/indexnow.mjs fingerprint > "$RUNNER_TEMP/after.json"
+
+      - name: Submit changed pages once they are live
+        if: github.event_name == 'push'
+        run: node scripts/indexnow.mjs changed "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --wait
