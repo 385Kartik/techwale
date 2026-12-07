@@ -5,7 +5,7 @@ export const guides: GuideContent[] = [
     path: "/guides/whatsapp-business-api-pricing-india",
     h1: "WhatsApp Business API pricing in India:",
     accent: "2026 rates in rupees",
-    sub: "What Meta charges per message, what is free, what changed on 1 October 2026 and how to estimate your monthly bill.",
+    sub: "What Meta charges per message, what is free, what changed on 1 October 2026, the 31 December 2026 deadline for rupee billing and how to estimate your monthly bill.",
     answer:
       "Meta charges WhatsApp Business API messages per delivered message, by category. For India, a marketing message costs ₹0.8631 and a utility or authentication message ₹0.1150, plus 18% GST. Since 1 October 2026, customer-service replies are free for the first 1,000 per number each month and charged after that. Your software plan is a separate cost.",
     products: ["chatbox"],
@@ -25,7 +25,7 @@ export const guides: GuideContent[] = [
           "**GST:** 18% is added on Meta's invoice.",
         ],
         body: [
-          "These are the rates on Meta's India rate card as of December 2026. Meta has said India rates do not change on 1 January 2027. Utility and authentication get volume discounts at high monthly volumes; marketing does not. Always check the current [Meta rate card](https://business.whatsapp.com/products/platform-pricing) before budgeting.",
+          "These are the rates on Meta's India rate card as of December 2026. Meta has said India rates do not change on 1 January 2027. Utility and authentication get volume discounts at high monthly volumes; marketing does not. Always check the current [Meta rate card](https://whatsappbusiness.com/products/platform-pricing/) before budgeting.",
         ],
       },
       {
@@ -33,6 +33,13 @@ export const guides: GuideContent[] = [
         body: [
           "Customer-service replies, the free-form messages you send inside 24 hours of a customer's last message, used to be free without limit. From **1 October 2026**, Meta charges them after the first **1,000 per business phone number per month**.",
           "For most small and mid-size businesses, 1,000 free replies a month still covers daily support. High-volume support teams should now count service replies in their budget.",
+        ],
+      },
+      {
+        heading: "Billing in rupees: the 31 December 2026 deadline",
+        body: [
+          "Since **1 January 2026**, Meta bills India-based businesses and solution providers in rupees. If Meta bills you directly and your Sold-To country in Billing Hub is India, every WhatsApp messaging account in your business portfolio must move to INR by **31 December 2026**. From **1 January 2027**, Meta stops delivering messages from those accounts if they are still on another currency, such as USD.",
+          "An account's currency cannot be changed after it is created, so Meta moves it with a Currency Migration API: it creates a new INR account, and you then add a payment method to it in Business Manager. If a provider handles your WhatsApp billing, ask them in writing to confirm that your account is on INR before the deadline. Running broadcasts or [order updates](/industries/ecommerce-d2c)? A blocked account in the first week of January means missed messages, so check now.",
         ],
       },
       {
@@ -84,6 +91,11 @@ export const guides: GuideContent[] = [
       {
         question: "Do I pay for messages customers send me?",
         answer: "No. Meta never charges for messages a customer sends to your business.",
+      },
+      {
+        question: "What happens if my WhatsApp account is not moved to INR billing by 31 December 2026?",
+        answer:
+          "For businesses billed by Meta whose Sold-To country is India, Meta stops delivering messages from accounts that are not on INR from 1 January 2027. Move every messaging account in your business portfolio to INR before then, or get your provider to confirm it is done.",
       },
     ],
     related: ["/whatsapp-business-api", "/whatsapp-broadcast", "/guides/whatsapp-message-templates", "/guides/click-to-whatsapp-ads", "/pricing"],

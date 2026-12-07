@@ -37,10 +37,10 @@ One page per search intent. Before writing a page, check its keyword is not alre
 ## Competitors to watch (sitemaps)
 
 - https://gallabox.com/sitemap.xml
-- https://www.wati.io/sitemap.xml
+- https://www.wati.io/geo/sitemap.xml (the main /sitemap.xml and robots.txt's /sitemap-index.xml return 404 as of 2026-12-07)
 - https://www.interakt.shop/sitemap.xml
 - https://aisensy.com/sitemap.xml
-- https://www.zoho.com/crm/whatsapp-integration.html (Zoho's WhatsApp page, for feature changes; returned 404 on 2026-12-05, find the new URL)
+- https://help.zoho.com/portal/en/kb/crm/integrations/whatsapp/articles/whatsapp-integration (Zoho CRM's WhatsApp docs, for feature changes; the old zoho.com/crm/whatsapp-integration.html is 404)
 
 ## Backlog (write top first; move to the table above when published)
 
@@ -61,6 +61,8 @@ Guides
 14. WhatsApp drip campaigns: follow-ups that don't annoy (Gallabox, Interakt; ChatBox Growth has drip)
 15. WhatsApp payment reminders and collections for Indian SMBs (Gallabox, Interakt)
 16. WhatsApp voice calling for business (Interakt covers it; ChatBox Pro has voice calls)
+17. WhatsApp and Instagram DMs in one team inbox (Wati's /geo FAQ hub targets it; ChatBox has Instagram DMs)
+18. WhatsApp template examples for Indian businesses, by use case (AiSensy runs a large template library)
 
 Industries
 1. Automobile dealers (Gallabox has /industry/automotive)
