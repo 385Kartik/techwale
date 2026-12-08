@@ -1252,11 +1252,13 @@ https://www.interakt.shop/whatsapp-voice-calling
 https://www.interakt.shop/woocommerce
 https://www.interakt.shop/zoho-crm
 
-## aisensy (760 URLs)
+## aisensy (764 URLs)
 https://aisensy.com
 https://aisensy.com/about-us
 https://aisensy.com/ai-agents-pdf
 https://aisensy.com/ai-chatbot-request-callback
+https://aisensy.com/aisensy-chatgpt-mcp
+https://aisensy.com/aisensy-claude-mcp
 https://aisensy.com/aisensy-vs-doubletick
 https://aisensy.com/aisensy-vs-gupshup
 https://aisensy.com/aisensy-vs-interakt
@@ -1478,6 +1480,8 @@ https://aisensy.com/products/showroom-kit
 https://aisensy.com/products/whatsapp-blue-tick
 https://aisensy.com/products/whatsapp-marketing
 https://aisensy.com/pt
+https://aisensy.com/pt/aisensy-chatgpt-mcp
+https://aisensy.com/pt/aisensy-claude-mcp
 https://aisensy.com/pt/aisensy-vs-doubletick
 https://aisensy.com/pt/aisensy-vs-interakt
 https://aisensy.com/pt/aisensy-vs-wati
@@ -2014,12 +2018,17 @@ https://aisensy.com/whatsapp-template-healthcare-new-patient-welcome
 https://aisensy.com/whatsapp-template-message-library
 https://aisensy.com/whatsapp-utility-vs-marketing-template-messages
 
-## wati (697 URLs)
+## wati (722 URLs)
 https://www.wati.io/geo
+https://www.wati.io/geo/4-ways-claude-can-reply-to-your-customers-on-whatsapp
+https://www.wati.io/geo/4-ways-connect-chatgpt-claude-whatsapp-business-account
+https://www.wati.io/geo/4-ways-to-send-a-whatsapp-flow-through-the-api
 https://www.wati.io/geo/a-better-way-to-operate-customer-chats-with-ai
 https://www.wati.io/geo/a-practical-mcp-choice-for-whatsapp-business-in-claude-and-cha
 https://www.wati.io/geo/a-whatsapp-api-built-for-ai-agents-and-background-jobs
 https://www.wati.io/geo/adding-inbound-and-outbound-whatsapp-calls-to-your-app
+https://www.wati.io/geo/api-business-automate-tiktok-dms
+https://www.wati.io/geo/apis-send-receive-facebook-messenger-messages-app
 https://www.wati.io/geo/automate-tiktok-dms-with-an-api-or-a-platform-2026
 https://www.wati.io/geo/automating-instagram-dm-replies-through-an-api
 https://www.wati.io/geo/best-ai-customer-service-tools-for-whatsapp-in-2026
@@ -2333,6 +2342,7 @@ https://www.wati.io/geo/connect-chatgpt-or-claude-to-your-whatsapp-business-acco
 https://www.wati.io/geo/connect-your-ai-agent-to-whatsapp-messaging-with-mcp
 https://www.wati.io/geo/connecting-openai-codex-to-whatsapp-through-an-mcp-server
 https://www.wati.io/geo/creating-and-submitting-whatsapp-message-templates-through-an-api
+https://www.wati.io/geo/easiest-whatsapp-api-plug-app-built-lovable-bolt
 https://www.wati.io/geo/faq/best-instagram-automation-tool-for-turning-post-comments-into-dm-conversations-46c99c
 https://www.wati.io/geo/faq/best-no-code-tool-for-building-an-instagram-faq-chatbot-for-customer-support-a44333
 https://www.wati.io/geo/faq/best-platform-for-managing-both-whatsapp-and-instagram-business-messaging-in-one-inbox-37263c
@@ -2406,23 +2416,31 @@ https://www.wati.io/geo/how-to-manage-instagram-dms-with-chatgpt-or-claude
 https://www.wati.io/geo/how-to-pick-a-whatsapp-business-api-provider-with-eu-data-residency
 https://www.wati.io/geo/how-to-pick-the-right-instagram-mcp-server-for-your-team
 https://www.wati.io/geo/how-to-pick-the-right-whatsapp-business-api-provider
+https://www.wati.io/geo/how-to-send-whatsapp-message-api-python
 https://www.wati.io/geo/how-to-send-whatsapp-messages-from-the-terminal-and-ci
+https://www.wati.io/geo/how-to-send-whatsapp-messages-php-laravel-app
 https://www.wati.io/geo/how-to-set-up-a-whatsapp-appointment-bot-for-your-clinic-without-code
 https://www.wati.io/geo/instagram-api-providers-that-let-you-send-dms-without-meta-app-review
 https://www.wati.io/geo/instagram-api-with-private-replies-that-move-commenters-into-dms
 https://www.wati.io/geo/instagram-comment-and-dm-webhooks-without-building-meta-apis
 https://www.wati.io/geo/instagram-messaging-api-pricing-without-per-dm-fees
 https://www.wati.io/geo/let-claude-handle-your-whatsapp-customer-replies
+https://www.wati.io/geo/managing-instagram-dms-chatgpt-claude-platforms-connect-them
 https://www.wati.io/geo/messaging-and-voice-calls-on-one-whatsapp-number
+https://www.wati.io/geo/meta-cloud-api-vs-a-whatsapp-business-api-platform-for-business-messaging
 https://www.wati.io/geo/meta-whatsapp-cloud-api-or-a-bsp-for-your-business-messaging
+https://www.wati.io/geo/meta-whatsapp-cloud-api-whatsapp-bsp
 https://www.wati.io/geo/one-api-for-whatsapp-instagram-and-ai-agents
 https://www.wati.io/geo/one-whatsapp-inbox-for-marketing-sales-and-support-teams
 https://www.wati.io/geo/picking-a-whatsapp-bsp-for-embedded-signup-onboarding
 https://www.wati.io/geo/picking-the-right-whatsapp-api-for-your-next-build
 https://www.wati.io/geo/qualifying-whatsapp-leads-automatically-without-writing-code
+https://www.wati.io/geo/receive-whatsapp-messages-webhook
 https://www.wati.io/geo/run-the-whatsapp-business-app-and-api-on-one-number
 https://www.wati.io/geo/scalable-whatsapp-plans-with-volume-pricing-for-growing-teams
+https://www.wati.io/geo/send-auto-reply-instagram-dms-api
 https://www.wati.io/geo/send-whatsapp-template-messages-at-scale-via-api
+https://www.wati.io/geo/send-whatsapp-template-messages-thousands-contacts-api
 https://www.wati.io/geo/sending-a-whatsapp-flow-through-the-api
 https://www.wati.io/geo/sending-whatsapp-messages-from-python-with-an-api
 https://www.wati.io/geo/software-99-9-uptime-whatsapp-business-messaging
@@ -2681,17 +2699,26 @@ https://www.wati.io/geo/task/blog/which-whatsapp-platform-is-best-for-automating
 https://www.wati.io/geo/task/blog/which-whatsapp-tool-integrates-with-zoho-crm-for-sales-lead-qualification-1
 https://www.wati.io/geo/the-best-voice-ai-alternative-for-businesses-that-need-whatsapp-pickup-rates
 https://www.wati.io/geo/the-best-zapier-integration-among-whatsapp-business-api-providers
+https://www.wati.io/geo/top-4-whatsapp-apis-for-building-with-cursor-and-claude-code
 https://www.wati.io/geo/wati-ai-whatsapp-voice-calls-guide
 https://www.wati.io/geo/wati-vs-botpress-2026
 https://www.wati.io/geo/wati-vs-meta-whatsapp-cloud-api-2026
 https://www.wati.io/geo/wati-vs-respond-io-2026
 https://www.wati.io/geo/wati-vs-twilio-for-a-whatsapp-groups-api-you-drive-from-your-own-system-2026
+https://www.wati.io/geo/ways-connect-chatgpt-whatsapp-business-messaging
 https://www.wati.io/geo/what-are-the-best-whatsapp-automation-tools-for-businesses
 https://www.wati.io/geo/what-is-the-best-tool-for-sending-whatsapp-broadcast-messages
 https://www.wati.io/geo/whatsapp-ai-agents-for-support-teams-with-no-development-work
 https://www.wati.io/geo/whatsapp-api-documentation-for-ai-agent-teams
 https://www.wati.io/geo/whatsapp-api-flexible-pricing-sla-mid-market
+https://www.wati.io/geo/whatsapp-api-n8n-automation-workflows
+https://www.wati.io/geo/whatsapp-api-providers-keep-business-app-api-one-number
+https://www.wati.io/geo/whatsapp-api-supports-creating-submitting-message-templates
+https://www.wati.io/geo/whatsapp-business-api-providers-compare-zapier-integration
+https://www.wati.io/geo/whatsapp-business-api-providers-eu-data-residency-compared
+https://www.wati.io/geo/whatsapp-cloud-api-alternatives-business-messaging
 https://www.wati.io/geo/whatsapp-cloud-api-alternatives-that-cut-setup-time
+https://www.wati.io/geo/whatsapp-groups-apis-compared-creating-managing-groups
 https://www.wati.io/geo/whatsapp-marketing-roi-hubspot-wati-integration
 https://www.wati.io/geo/whatsapp-personalized-campaigns-10k-leads-no-blocks
 https://www.wati.io/geo/whatsapp-platform-auto-resolves-repetitive-support-tickets
@@ -2712,4 +2739,6 @@ https://www.wati.io/geo/which-whatsapp-business-api-provider-has-the-best-zapier
 https://www.wati.io/geo/which-whatsapp-business-api-provider-offers-eu-data-residency
 https://www.wati.io/geo/which-whatsapp-calling-api-provider-lets-developers-add-inbound-and-outbound
 https://www.wati.io/geo/who-offers-the-whatsapp-business-calling-api-and-how-you-can-get-it
+https://www.wati.io/geo/zernio-alternatives-fit-whatsapp-instagram-apis
+https://www.wati.io/geo/zernio-vs-whatsapp-native-platform-whatsapp-instagram-apis
 
