@@ -462,7 +462,7 @@ export const solutions: SolutionContent[] = [
       {
         question: "How long does verification take?",
         answer:
-          "Meta business verification often takes a few working days once documents are in order. The Official Business Account decision is Meta's and can take longer.",
+          "Meta says a business verification decision may take up to 14 working days; see our guide to [Meta business verification documents](/guides/meta-business-verification-india). The Official Business Account decision is Meta's and can take longer.",
       },
       {
         question: "Can a small business get the badge?",
@@ -471,7 +471,7 @@ export const solutions: SolutionContent[] = [
       },
     ],
     products: ["chatbox"],
-    related: ["/whatsapp-business-api", "/whatsapp-crm", "/guides/whatsapp-business-app-vs-api"],
+    related: ["/whatsapp-business-api", "/whatsapp-crm", "/guides/whatsapp-business-app-vs-api", "/guides/meta-business-verification-india"],
     waText: "Hi TechWale! I want help with the WhatsApp green tick / verified badge.",
   },
 ];

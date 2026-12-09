@@ -530,4 +530,119 @@ export const guides: GuideContent[] = [
     published: "2026-12-05",
     readMinutes: 6,
   },
+  {
+    path: "/guides/meta-business-verification-india",
+    h1: "Meta business verification in India:",
+    accent: "documents you need",
+    sub: "Which documents Meta accepts, what they must show, how long a decision takes and why applications get rejected, checked on Meta's own help pages in December 2026.",
+    answer:
+      "Meta business verification proves your business is a registered legal entity. You upload an official document that shows your legal business name and address or phone number: a certificate of incorporation, a business registration or licence, a government-issued tax document or a business bank statement. Meta says a decision can take up to 14 working days.",
+    products: ["chatbox"],
+    sections: [
+      {
+        heading: "What business verification is, and why the API needs it",
+        body: [
+          "Meta asks some businesses to verify before they can use certain advertising, developer and billing features. Verification confirms that your business is a legal entity registered with the local authorities and that you are allowed to act for it. For the [WhatsApp Business API](/whatsapp-business-api), it is one of the first steps on the Meta side, along with your display name and your first templates.",
+          "It is not the same thing as the badge. Meta's help centre says verifying your business in Meta Business Suite is different from Meta Verified for businesses and does not give you a verified badge. For that, see our [WhatsApp green tick guide](/whatsapp-green-tick).",
+        ],
+      },
+      {
+        heading: "Documents Meta accepts",
+        body: [
+          "According to Meta's [list of official documents](https://www.facebook.com/business/help/159334372093366) (checked December 2026), the documents must prove the legal name of your business and its official postal address or phone number. The supported types are:",
+        ],
+        bullets: [
+          "**Certificate or articles of incorporation.**",
+          "**Business registration or licence document.**",
+          "**Government-issued business tax document,** such as a tax certificate. Self-filed tax documents are not accepted.",
+          "**Business bank statement.**",
+          "**Utility bill,** only to prove your address or phone number. The legal business name must be on it, and a utility bill cannot prove your legal name.",
+        ],
+      },
+      {
+        heading: "What this usually means for an Indian business",
+        body: [
+          "Meta does not publish a separate India list, so the reviewer decides whether your document fits one of the types above. In practice, Indian businesses usually look at these:",
+        ],
+        bullets: [
+          "**Company or LLP:** the certificate of incorporation.",
+          "**Shop, trader or proprietor:** a GST registration certificate, or a shop and establishment or Udyam registration, whichever carries your business name and address.",
+          "**Address or phone proof:** a recent business bank statement or utility bill in the business's name.",
+        ],
+      },
+      {
+        heading: "Rules that decide approval",
+        bullets: [
+          "The name and address you type in must **exactly match** the details on your document.",
+          "Documents must not be expired and must be issued by the relevant authority.",
+          "Cover any personal details the document does not need to verify the business, such as a personal ID number.",
+          "Documents must be in a language Meta supports. Hindi and English are on the list; for other languages use an English translation with an official translating-agency stamp.",
+          "Your website must load and use HTTPS, because Meta may ask you to confirm you own it.",
+          "If you edit your business details later, you have to complete verification again.",
+        ],
+      },
+      {
+        heading: "How verification works, step by step",
+        steps: [
+          { title: "Check you have full control", body: "Only someone with full control of the business portfolio can start verification in Meta Business Suite." },
+          { title: "Start verification in Security Centre", body: "Open Security Centre in Meta Business Suite and choose Start verification." },
+          { title: "Enter your business details", body: "Add the legal business name, address, phone number and website exactly as they appear on your legal documents." },
+          { title: "Confirm or upload documents", body: "Meta may find a matching record. If not, choose that your business isn't listed and upload an official document." },
+          { title: "Confirm your connection", body: "Choose how to prove you represent the business: email, phone, text message, WhatsApp message or domain verification." },
+        ],
+        body: [
+          "Meta says a decision may take up to 14 working days, and you get a notification when the review is done.",
+        ],
+      },
+      {
+        heading: "Common reasons for rejection",
+        bullets: [
+          "Business name or address on the form differs from the document, even slightly (for example, a trade name versus the registered name).",
+          "A document that is expired, self-filed or unreadable.",
+          "Using a utility bill to prove the legal name.",
+          "A website that does not load or has no HTTPS.",
+          "Details copied from a different entity, such as the owner's personal name instead of the company's.",
+        ],
+        body: [
+          "If you are rejected, fix the mismatch and resubmit. Meta's help centre has a troubleshooting article for verification that fails. Do not submit the same documents again without changing anything.",
+        ],
+      },
+      {
+        heading: "How TechWale helps",
+        body: [
+          "With [ChatBox](/services/chatbox), we prepare your Meta business verification, display name approval and first templates, and connect your number. Our usual timeline is 24 to 48 hours once your documents are ready, though Meta's own review time is outside our control. Keep your registration document and a matching address proof ready, and the rest is quick.",
+          "After verification, protect your number by following the rules in our guide on [why WhatsApp blocks business numbers](/guides/whatsapp-business-number-banned).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which documents are accepted for Meta business verification in India?",
+        answer:
+          "Meta accepts a certificate of incorporation, a business registration or licence, a government-issued business tax document, a business bank statement, or a utility bill for address and phone only. The document must show your legal business name and not be expired.",
+      },
+      {
+        question: "Is a GST certificate enough for Meta business verification?",
+        answer:
+          "A GST registration certificate is a government-issued business tax document, which is one of the accepted types, as long as the name and address match what you entered. Meta's reviewer makes the final decision.",
+      },
+      {
+        question: "How long does Meta business verification take?",
+        answer: "Meta says a decision may take up to 14 working days. You are notified when the review is complete.",
+      },
+      {
+        question: "Does business verification give me the green or blue tick?",
+        answer:
+          "No. Meta says business verification is different from Meta Verified for businesses and does not give you a verified badge. It is a separate step.",
+      },
+      {
+        question: "Can I use a utility bill to verify my business?",
+        answer: "Only to prove your business address or phone number. The legal business name must appear on it, and it cannot prove your legal name by itself.",
+      },
+    ],
+    related: ["/whatsapp-business-api", "/whatsapp-green-tick", "/guides/whatsapp-business-app-vs-api", "/guides/whatsapp-business-number-banned", "/guides/whatsapp-message-templates"],
+    waText: "Hi TechWale! I want help with Meta business verification for the WhatsApp Business API.",
+    published: "2026-12-09",
+    readMinutes: 6,
+  },
 ];
