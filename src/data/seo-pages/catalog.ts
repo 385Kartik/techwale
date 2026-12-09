@@ -22,7 +22,7 @@ export const catalog: DocMeta[] = [
     name: "WhatsApp Business API",
     metaTitle: "WhatsApp Business API Provider in India | TechWale",
     metaDescription: "Get the official WhatsApp Business API with setup, Meta verification and template approval done for you. Team inbox, chatbot and broadcasts. No setup fee.",
-    updated: UPDATED,
+    updated: "2026-12-08",
     og: "chatbox",
   },
   {
@@ -121,7 +121,7 @@ export const catalog: DocMeta[] = [
     name: "WhatsApp Business API pricing in India",
     metaTitle: "WhatsApp Business API Pricing in India (2026 Rates)",
     metaDescription: "Meta's WhatsApp rates for India in rupees: marketing ₹0.8631, utility ₹0.1150, plus GST. The 1 October 2026 changes and the 31 December INR billing deadline.",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
   },
   {
     kind: "guide",
@@ -129,7 +129,7 @@ export const catalog: DocMeta[] = [
     name: "WhatsApp Business app vs API",
     metaTitle: "WhatsApp Business App vs API: Which Do You Need?",
     metaDescription: "The real differences between the free WhatsApp Business app and the WhatsApp Business API: users, broadcasts, chatbots, cost and when to switch. Plain English.",
-    updated: UPDATED,
+    updated: "2026-12-08",
   },
   {
     kind: "guide",

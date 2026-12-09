@@ -126,7 +126,7 @@ export const solutions: SolutionContent[] = [
       {
         heading: "What you need to get started",
         bullets: [
-          "A phone number that can receive an SMS or call for verification. It must not be active on the WhatsApp app at the time of connection.",
+          "A phone number that can receive an SMS or call for verification. For a standard setup it must not be active on the WhatsApp app at the time of connection.",
           "A Meta Business Portfolio (earlier called Business Manager). We help you create one if you don't have it.",
           "Business documents for verification, such as GST certificate, Udyam registration or utility bill in the business name.",
           "A website or public page that shows the business name.",
@@ -172,7 +172,7 @@ export const solutions: SolutionContent[] = [
       {
         question: "Can I keep using my number on the WhatsApp app after moving to the API?",
         answer:
-          "No. Once a number is on the WhatsApp Business API it can't be used in the WhatsApp or WhatsApp Business app at the same time. Your team uses it through ChatBox on computers and phones instead.",
+          "With a standard setup, no: the number leaves the app and your team uses it through ChatBox on computers and phones. Meta also has a Coexistence option for numbers already on the WhatsApp Business app, which not every setup supports. Ask us about your number before you move it.",
       },
       {
         question: "How many messages can I send a day?",

@@ -7,7 +7,7 @@ export const guides: GuideContent[] = [
     accent: "2026 rates in rupees",
     sub: "What Meta charges per message, what is free, what changed on 1 October 2026, the 31 December 2026 deadline for rupee billing and how to estimate your monthly bill.",
     answer:
-      "Meta charges WhatsApp Business API messages per delivered message, by category. For India, a marketing message costs ₹0.8631 and a utility or authentication message ₹0.1150, plus 18% GST. Since 1 October 2026, customer-service replies are free for the first 1,000 per number each month and charged after that. Your software plan is a separate cost.",
+      "Meta charges WhatsApp Business API messages per delivered message, by category. For India, a marketing message costs ₹0.8631 and a utility or authentication message ₹0.1150, plus 18% GST. Since 1 October 2026, customer-service replies are free for the first 1,000 per number each month and cost ₹0.1150 each after that. Your software plan is a separate cost.",
     products: ["chatbox"],
     sections: [
       {
@@ -22,16 +22,19 @@ export const guides: GuideContent[] = [
           "**Marketing:** ₹0.8631 per delivered message. Offers, launches, cart reminders, re-engagement.",
           "**Utility:** ₹0.1150 per delivered message. Order updates, payment receipts, appointment and fee reminders.",
           "**Authentication:** ₹0.1150 per delivered message. One-time passwords and login codes.",
+          "**Service:** your team's or chatbot's own replies. First 1,000 per number each month free, then ₹0.1150 per delivered message.",
           "**GST:** 18% is added on Meta's invoice.",
         ],
         body: [
-          "These are the rates on Meta's India rate card as of December 2026. Meta has said India rates do not change on 1 January 2027. Utility and authentication get volume discounts at high monthly volumes; marketing does not. Always check the current [Meta rate card](https://whatsappbusiness.com/products/platform-pricing/) before budgeting.",
+          "These are the rates on Meta's India rate card as of December 2026. Meta has said India rates do not change on 1 January 2027. Utility and authentication get volume discounts at high monthly volumes; marketing does not. Always check the current [Meta rate card](https://developers.facebook.com/docs/whatsapp/pricing) before budgeting.",
         ],
       },
       {
         heading: "What changed on 1 October 2026",
         body: [
-          "Customer-service replies, the free-form messages you send inside 24 hours of a customer's last message, used to be free without limit. From **1 October 2026**, Meta charges them after the first **1,000 per business phone number per month**.",
+          "Customer-service replies, the free-form messages you send inside 24 hours of a customer's last message, used to be free without limit. From **1 October 2026**, Meta charges ₹0.1150 for each one after the first **1,000 per business phone number per month**. Unused free replies do not carry over to the next month.",
+          "Utility templates changed too. From July 2025 to September 2026 they were free when sent inside an open 24-hour window, such as an order confirmation right after a customer's message. Since 1 October 2026 they are charged at the utility rate there as well.",
+          "Add a payment method for your WhatsApp account in Meta's Billing Hub. Without one, Meta delivers the first 1,000 service replies of the month and nothing after them.",
           "For most small and mid-size businesses, 1,000 free replies a month still covers daily support. High-volume support teams should now count service replies in their budget.",
         ],
       },
@@ -47,7 +50,7 @@ export const guides: GuideContent[] = [
         bullets: [
           "Every message a customer sends you.",
           "The first 1,000 customer-service replies per number each month.",
-          "Messages inside a free entry point window, which opens when a customer messages you from a Click-to-WhatsApp ad or a Facebook Page button.",
+          "Messages inside a free entry point window. It can last up to 7 days and opens when a customer messages you from a Click-to-WhatsApp ad on the Android or iPhone app and you reply within 24 hours.",
         ],
       },
       {
@@ -56,6 +59,7 @@ export const guides: GuideContent[] = [
           "**Festive offer to 5,000 customers:** 5,000 × ₹0.8631 = ₹4,316, plus GST ₹777, total about ₹5,093.",
           "**2,000 order updates a month:** 2,000 × ₹0.1150 = ₹230, plus GST ₹41, total about ₹271.",
           "**Clinic with 600 appointment reminders and 800 replies a month:** 600 × ₹0.1150 = ₹69 plus GST. The 800 replies fall inside the free 1,000.",
+          "**Support team with 3,000 replies a month on one number:** 3,000 − 1,000 free = 2,000 × ₹0.1150 = ₹230, plus GST ₹41, total about ₹271.",
         ],
       },
       {
@@ -70,7 +74,8 @@ export const guides: GuideContent[] = [
           "Keep order and payment messages strictly informational so they stay in the utility category.",
           "Send marketing to segments that bought or engaged recently, not your whole list.",
           "Use [Click-to-WhatsApp ads](/guides/click-to-whatsapp-ads) for acquisition; the free entry point window makes those conversations free for up to 7 days.",
-          "Reply fast, so conversations stay inside the customer service window.",
+          "Reply inside the 24-hour window. A service reply there can use your free 1,000; after the window closes, only a paid template can reach the customer.",
+          "Answer in one complete message instead of five short ones. Past the free 1,000, every delivered reply is charged.",
         ],
       },
     ],
@@ -82,7 +87,7 @@ export const guides: GuideContent[] = [
       {
         question: "Are WhatsApp customer service replies free?",
         answer:
-          "The first 1,000 customer-service replies per business number each month are free. Since 1 October 2026, Meta charges replies beyond that.",
+          "The first 1,000 customer-service replies per business number each month are free. Since 1 October 2026, Meta charges ₹0.1150 plus GST for each reply beyond that in India, as of December 2026.",
       },
       {
         question: "Is GST charged on WhatsApp Business API messages?",
@@ -125,12 +130,27 @@ export const guides: GuideContent[] = [
       {
         heading: "What you give up when you move",
         bullets: [
-          "The number can no longer be used in the WhatsApp or WhatsApp Business app.",
+          "With a standard API setup, the number can no longer be used in the WhatsApp or WhatsApp Business app. Meta's Coexistence option, explained below, is the exception.",
           "You start new conversations with approved templates, not free text, outside the 24-hour window.",
           "There is a monthly cost.",
         ],
         body: [
           "For most growing teams the trade is worth it, but if one person comfortably handles every chat, the app is fine.",
+        ],
+      },
+      {
+        heading: "Can one number stay on the app and the API? (Coexistence)",
+        body: [
+          "Yes, in some cases. Meta lets a number that is already on the WhatsApp Business app connect to the API and stay on the app too. It is often called **Coexistence**. It works only through a Meta partner whose signup supports it, so ask before your number is moved. These points are from Meta's [onboarding guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users), checked in December 2026.",
+        ],
+        bullets: [
+          "You need WhatsApp Business app version 2.24.17 or higher.",
+          "One-to-one chats show in both places, and up to 6 months of chat history can be copied across.",
+          "Group chats are not copied to the API side.",
+          "Broadcast lists on the app are switched off, and old lists become read-only.",
+          "Disappearing messages, view once and live location are turned off in one-to-one chats.",
+          "Linked devices are logged out and can be linked again, except WhatsApp for Windows and WearOS.",
+          "Messages you send from the app stay free. Messages sent through the API follow [Meta's API rates](/guides/whatsapp-business-api-pricing-india).",
         ],
       },
       {
@@ -149,7 +169,7 @@ export const guides: GuideContent[] = [
       {
         question: "Can I use the WhatsApp Business app and API on the same number?",
         answer:
-          "Not at the same time through the standard API. Once the number moves to the API, the team uses it through software like ChatBox. Use a different number on the app if you need one.",
+          "Not with a standard API setup: the number leaves the app and the team uses it through software like ChatBox. Meta also has a Coexistence option that keeps a WhatsApp Business app number on both, with some app features switched off. It depends on the partner who connects you, so ask first.",
       },
       {
         question: "Is the WhatsApp Business API better than the app?",
