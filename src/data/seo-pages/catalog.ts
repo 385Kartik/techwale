@@ -172,4 +172,13 @@ export const catalog: DocMeta[] = [
     updated: UPDATED,
     og: "chatbox",
   },
+  {
+    kind: "guide",
+    path: "/guides/meta-business-verification-india",
+    name: "Meta business verification in India",
+    metaTitle: "Meta Business Verification India: Documents | TechWale",
+    metaDescription: "Which documents Meta accepts for business verification, what they must show, how long it takes and why applications are rejected. Checked December 2026.",
+    updated: "2026-12-09",
+    og: "chatbox",
+  },
 ];
