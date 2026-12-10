@@ -459,7 +459,7 @@ export const servicesData: ServiceItem[] = [
     title: "Vani AI — WhatsApp AI Sales Bot & Chatbot",
     shortName: "Vani AI",
     category: "bot",
-    categoryLabel: "AI Customer Agent",
+    categoryLabel: "AI Sales Bot",
     tagline: "An AI sales assistant on your WhatsApp. Answers customers from your catalogue and offers, day and night, and passes hot leads to your team.",
     description: "Vani AI is a WhatsApp AI chatbot for Indian businesses. Upload your catalogue and business details, and Vani answers customer questions, searches products and shares offers in Hindi, Hinglish or English. When a chat needs a person, it forwards it to your team and creates a lead in your CRM. Your team can pause Vani any time and reply themselves.",
     tags: ["WhatsApp AI Chatbot", "AI Sales Bot", "Catalogue Search", "Lead Capture", "Hinglish AI", "Human Handoff"],
