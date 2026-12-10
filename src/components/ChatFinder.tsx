@@ -60,7 +60,7 @@ export const ChatFinder: React.FC = () => {
 
           <div className="self-start max-w-[85%] rounded-lg rounded-tl-sm bg-white px-3 py-2 text-[14px] leading-snug shadow-sm">
             Namaste 🙏 What is slowing your business down? Pick one and I will show you the right tool.
-            <span className="ml-2 text-[10px] text-slate-400">{time}</span>
+            <span className="ml-2 text-[10px] text-slate-500">{time}</span>
           </div>
 
           {!picked && (
@@ -108,7 +108,7 @@ export const ChatFinder: React.FC = () => {
                 <>
                   <div className="self-start max-w-[85%] rounded-lg rounded-tl-sm bg-white px-3 py-2 text-[14px] leading-snug shadow-sm chat-pop">
                     You need <strong>{service.shortName}</strong>. {copy.short}
-                    <span className="ml-2 text-[10px] text-slate-400">{time}</span>
+                    <span className="ml-2 text-[10px] text-slate-500">{time}</span>
                   </div>
                   <div className="self-start w-[85%] rounded-lg rounded-tl-sm bg-white overflow-hidden shadow-sm chat-pop">
                     <img

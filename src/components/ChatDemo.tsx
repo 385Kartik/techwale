@@ -58,7 +58,7 @@ export const ChatDemo: React.FC = () => {
                 }`}
               >
                 {m.text}
-                <span className="ml-2 inline-flex items-center gap-0.5 text-[10px] text-slate-400 align-bottom">
+                <span className="ml-2 inline-flex items-center gap-0.5 text-[10px] text-slate-500 align-bottom">
                   {m.time}
                   {m.kind === "out" && <CheckCheck className="w-3 h-3 text-sky-500" />}
                 </span>

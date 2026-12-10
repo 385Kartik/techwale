@@ -15,6 +15,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://techwale.in%{REQUEST_URI} [R=301,L]
 
+  # The home page has one URL
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
   # Short links and old URLs
   # WaveConnect (later Sampark) is now ChatBox: keep old links and rankings pointing at the new page
   RewriteRule ^(services/)?(waveconnect|wave-connect|sampark)/?$ /services/chatbox [R=301,L]
@@ -43,7 +47,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml application/ld+json image/svg+xml application/manifest+json
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/x-javascript application/json application/xml application/ld+json image/svg+xml image/x-icon application/manifest+json font/ttf font/otf
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -64,6 +68,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
   AddType image/webp .webp
   AddType application/manifest+json .webmanifest
 </IfModule>

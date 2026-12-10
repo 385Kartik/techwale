@@ -10,6 +10,8 @@ import { FluidGradientBackground } from "@/components/FluidGradientBackground";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { Reveal } from "@/components/Reveal";
+import { catalog } from "@/data/seo-pages";
+import imageSizes from "@/data/imageSizes.json";
 import {
   ArrowLeft,
   ArrowRight,
@@ -112,7 +114,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
 
           <div className="min-w-0 lg:col-span-7">
             {isPhone ? (
-              <img src={service.image} alt={`${service.shortName} preview`} className="mx-auto w-full max-w-[380px] rounded-2xl shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)]" />
+              <img src={service.image} width={imageSizes[service.image as keyof typeof imageSizes]?.[0]} height={imageSizes[service.image as keyof typeof imageSizes]?.[1]} alt={`${service.shortName} preview`} className="mx-auto w-full h-auto max-w-[380px] rounded-2xl shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)]" />
             ) : (
               <BrowserFrame priority src={service.image} alt={`${service.title} dashboard screenshot`} url={service.previewSubtitle} />
             )}
@@ -390,6 +392,33 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId:
           </div>
         </div>
       </section>
+
+      {/* ═══════ 11b. Guides and use cases that feature this platform ═══════ */}
+      {(() => {
+        const docs = catalog.filter((d) => d.products.includes(service.id));
+        if (!docs.length) return null;
+        const kind = { solution: "Solution", industry: "Industry", guide: "Guide" } as const;
+        return (
+          <section className="px-4 sm:px-8 pt-20 sm:pt-24">
+            <div className="max-w-[1200px] mx-auto">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.1]">
+                Guides and use cases for {service.shortName}
+              </h2>
+              <ul className="mt-8 border-t-2 border-ink">
+                {docs.map((d) => (
+                  <li key={d.path} className="border-b border-ink/15">
+                    <Link to={d.path} className="group flex items-center gap-4 py-5 px-2 -mx-2 rounded-lg hover:bg-haldi/35 transition-colors">
+                      <span className="w-24 shrink-0 text-sm text-slate-500">{kind[d.kind]}</span>
+                      <span className="font-display text-xl sm:text-2xl font-bold">{d.name}</span>
+                      <ArrowUpRight className="ml-auto w-6 h-6 shrink-0 transition-transform group-hover:rotate-45" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ═══════ 12. CTA ═══════ */}
       <section className="px-4 sm:px-8 py-20 sm:py-24">

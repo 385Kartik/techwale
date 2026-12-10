@@ -22,10 +22,15 @@ export const hubs = {
     name: "Industries",
     metaTitle: "WhatsApp CRM & Automation by Industry | TechWale",
     metaDescription:
-      "How real estate, education, D2C, wholesale, clinics and travel businesses in India use WhatsApp to reply faster, follow up and sell more.",
+      "How real estate, education, D2C, auto dealers, jewellers, insurance, wholesale, clinics and travel businesses use WhatsApp to reply faster and sell more.",
     h1: "WhatsApp, set up for",
     accent: "how your trade sells",
     sub: "Every business uses WhatsApp differently. Pick yours to see the setup that works for it.",
+    intro: [
+      "Indian customers ask for prices, send photos, confirm orders and complain on WhatsApp. What changes from trade to trade is the rhythm: a property buyer needs a site visit, a parent needs the fee structure, a D2C shopper needs their COD order confirmed, and a distributor's vendors need their stock updated without anyone typing it in.",
+      "Each page here shows the everyday problems of that trade, the WhatsApp setup that fixes them, and which TechWale platforms do the work: [ChatBox](/services/chatbox) for the shared inbox on the official API, [ChatSy](/services/chatsy) for sales teams on company phones, [Business CRM](/services/crm-erp) for follow-ups and GST billing, [Vani AI](/services/ai-customer-bot) for replies at any hour and [VendorFlow](/services/vendorflow) for supplier stock.",
+      "Don't see your trade? The [WhatsApp CRM overview](/whatsapp-crm) covers the setup most businesses start with, or message us and we'll map it to how you sell.",
+    ],
     docs: industryMetas,
   },
   "/guides": {
@@ -36,6 +41,10 @@ export const hubs = {
     h1: "WhatsApp Business guides,",
     accent: "in plain English",
     sub: "Pricing, templates, verification and setup, written by the team that runs WhatsApp systems for Indian businesses every day.",
+    intro: [
+      "Every guide starts with a short answer and then the detail. Meta's rules and prices change often, so each guide shows the date its facts were last checked against Meta's own documentation.",
+      "New to the API? Read them in this order: [app vs API](/guides/whatsapp-business-app-vs-api), [business verification](/guides/meta-business-verification-india), [pricing in rupees](/guides/whatsapp-business-api-pricing-india), then [message templates](/guides/whatsapp-message-templates) and [messaging limits](/guides/whatsapp-messaging-limits) before your first campaign.",
+    ],
     docs: guideMetas,
   },
 } as const;

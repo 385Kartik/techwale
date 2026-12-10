@@ -9,13 +9,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fbf6ec" />
 
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6757NF6C0"></script>
+    <!-- Google Analytics (GA4). Calls queue in dataLayer at once; the 180 KB gtag library loads after the
+         page has painted (first interaction or 2 s after load), so it never competes with the page itself. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-P6757NF6C0');
+      (function () {
+        var done = false, evts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function load() {
+          if (done) return; done = true;
+          evts.forEach(function (e) { removeEventListener(e, load, true); });
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P6757NF6C0';
+          document.head.appendChild(s);
+        }
+        evts.forEach(function (e) { addEventListener(e, load, { capture: true, once: true, passive: true }); });
+        addEventListener('load', function () { setTimeout(load, 2000); });
+      })();
     </script>
     <!--seo-head-->
     <title>WhatsApp Team Inbox, CRM &amp; Automation Software in India | TechWale</title>

@@ -97,7 +97,6 @@ export const solutions: SolutionContent[] = [
           "Meta charges per delivered template message by category, and from 1 October 2026 for customer-service replies beyond 1,000 per number each month. With ChatBox you pay these at Meta's official rates with 0% markup, on top of your plan.",
       },
     ],
-    products: ["chatbox", "crm-erp", "ai-customer-bot", "chatsy"],
     related: ["/whatsapp-team-inbox", "/whatsapp-business-api", "/guides/how-to-choose-a-whatsapp-crm", "/guides/zoho-crm-whatsapp-integration", "/industries/real-estate"],
     waText: "Hi TechWale! I want a WhatsApp CRM for my team. Please share a demo.",
   },
@@ -145,7 +144,7 @@ export const solutions: SolutionContent[] = [
           "Message only people who opted in to hear from you on WhatsApp.",
           "Send marketing templates people actually want. Blocks and reports lower your quality rating.",
           "Reply quickly. Fast replies keep the conversation inside the customer service window.",
-          "Start with smaller sends and grow. Meta raises your messaging limit as quality stays high.",
+          "Start with smaller sends and grow. Meta raises your [messaging limit](/guides/whatsapp-messaging-limits) as quality stays high.",
         ],
         body: ["More on this in [why WhatsApp blocks business numbers and how to avoid it](/guides/whatsapp-business-number-banned)."],
       },
@@ -177,7 +176,7 @@ export const solutions: SolutionContent[] = [
       {
         question: "How many messages can I send a day?",
         answer:
-          "Meta sets a messaging limit on how many unique customers you can start conversations with in 24 hours. New numbers start low and the limit rises automatically as you send good-quality messages that customers don't block.",
+          "Meta sets a messaging limit: how many unique customers your business can send templates to in a moving 24 hours, shared across all your numbers. New businesses start at 250, reach 2,000 once Meta business verification is done, and then rise automatically to 10,000, 100,000 and unlimited as you send high-quality messages.",
       },
       {
         question: "Do I get the green tick with the API?",
@@ -185,7 +184,6 @@ export const solutions: SolutionContent[] = [
           "Not automatically. The verified badge (earlier a green tick, now blue) is granted by Meta to notable businesses. We prepare and submit the application, and Meta decides.",
       },
     ],
-    products: ["chatbox"],
     related: ["/whatsapp-crm", "/whatsapp-green-tick", "/guides/whatsapp-business-api-pricing-india", "/guides/whatsapp-business-app-vs-api", "/whatsapp-broadcast"],
     waText: "Hi TechWale! I want the official WhatsApp Business API for my business.",
   },
@@ -257,7 +255,6 @@ export const solutions: SolutionContent[] = [
           "Nothing is lost. Chats belong to the business number, not the employee. You remove their login and reassign their customers to someone else.",
       },
     ],
-    products: ["chatbox", "chatsy"],
     related: ["/whatsapp-crm", "/whatsapp-chatbot", "/whatsapp-business-api", "/industries/education"],
     waText: "Hi TechWale! I want a WhatsApp team inbox so my team can reply from one number.",
   },
@@ -328,7 +325,6 @@ export const solutions: SolutionContent[] = [
         answer: "Usually 24 to 48 hours once we have your catalogue, prices and common questions.",
       },
     ],
-    products: ["ai-customer-bot", "chatbox"],
     related: ["/whatsapp-team-inbox", "/whatsapp-crm", "/industries/ecommerce-d2c", "/industries/wholesale-distribution"],
     waText: "Hi TechWale! I want a WhatsApp chatbot for my business.",
   },
@@ -386,7 +382,7 @@ export const solutions: SolutionContent[] = [
       {
         question: "How many messages can I send in a broadcast?",
         answer:
-          "Meta sets a daily limit on unique customers you can message, which starts lower for new numbers and rises as your quality rating stays high.",
+          "Meta's messaging limit caps how many unique customers you can send templates to in 24 hours: 250 for a new business, 2,000 after business verification, then 10,000, 100,000 and unlimited as quality stays high. Replies inside an open customer service window don't count.",
       },
       {
         question: "Can I send images and buttons in a broadcast?",
@@ -398,7 +394,6 @@ export const solutions: SolutionContent[] = [
           "Yes. Meta charges per delivered marketing message, ₹0.8631 per message plus GST as of December 2026. Utility and authentication messages are cheaper.",
       },
     ],
-    products: ["chatbox"],
     related: ["/whatsapp-business-api", "/guides/whatsapp-message-templates", "/guides/whatsapp-business-api-pricing-india", "/guides/click-to-whatsapp-ads", "/industries/ecommerce-d2c"],
     waText: "Hi TechWale! I want to run WhatsApp broadcast campaigns from my official number.",
   },
@@ -470,7 +465,6 @@ export const solutions: SolutionContent[] = [
           "It's harder, because Meta looks for independent press coverage of the brand. Small businesses can still verify their business and get an approved display name, which customers see in every chat.",
       },
     ],
-    products: ["chatbox"],
     related: ["/whatsapp-business-api", "/whatsapp-crm", "/guides/whatsapp-business-app-vs-api", "/guides/meta-business-verification-india"],
     waText: "Hi TechWale! I want help with the WhatsApp green tick / verified badge.",
   },

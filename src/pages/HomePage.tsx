@@ -20,7 +20,7 @@ const featured = ["chatbox", "chatsy", "vendorflow", "crm-erp"];
 const cardTheme = [
   { bg: "bg-leaf", text: "text-white", sub: "text-white/80", tick: "text-leaf-bright", btn: "bg-white text-leaf hover:bg-haldi hover:text-ink", dark: true },
   { bg: "bg-haldi", text: "text-ink", sub: "text-ink/75", tick: "text-ink", btn: "bg-ink text-white hover:bg-leaf", dark: false },
-  { bg: "bg-chili", text: "text-ink", sub: "text-ink/80", tick: "text-ink", btn: "bg-ink text-white hover:bg-leaf", dark: false },
+  { bg: "bg-chili", text: "text-ink", sub: "text-ink", tick: "text-ink", btn: "bg-ink text-white hover:bg-leaf", dark: false },
   { bg: "bg-paper-2", text: "text-ink", sub: "text-slate-600", tick: "text-leaf", btn: "bg-ink text-white hover:bg-leaf", dark: false },
 ];
 

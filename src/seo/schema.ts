@@ -16,6 +16,8 @@ import { plainText } from "@/components/RichText";
 type Node = Record<string, unknown>;
 
 const ORG_ID = `${SITE_URL}/#organization`;
+/** The business's own public profiles (Google Business Profile, LinkedIn page, Instagram). */
+const SAME_AS: string[] = [];
 const url = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 const rupees = (fee: string) => fee.split("/")[0].replace(/[^\d]/g, "");
 
@@ -37,7 +39,8 @@ const organization: Node = {
     "WhatsApp AI Chatbots",
     "Vendor Inventory Automation",
   ],
-  sameAs: [companyContact.socials.linkedin, companyContact.socials.github].filter(Boolean),
+  // Only real profiles of this business belong here; placeholder links (linkedin.com, github.com) confuse Google's entity match.
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mumbai",
