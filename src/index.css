@@ -15,6 +15,8 @@
   --color-chili: #f2551d;
   --color-chili-ink: #b8410e;
   --color-bubble: #d9fdd3;
+  /* Darker than Tailwind's slate-500 so small grey text passes WCAG AA on paper, paper-2 and haldi */
+  --color-slate-500: #4f5a6b;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);

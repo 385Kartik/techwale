@@ -281,6 +281,15 @@ const Hub: React.FC<{ path: keyof typeof hubs }> = ({ path }) => {
   return (
     <div className="w-full bg-paper text-ink">
       <PageHero title={hub.h1} accent={hub.accent} sub={hub.sub} />
+      <section className="px-4 sm:px-8 pb-12">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="max-w-[820px] space-y-5">
+            {hub.intro.map((p, i) => (
+              <p key={i} className="text-lg text-slate-700 leading-relaxed"><RichText text={p} /></p>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="pb-8">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-8">
           <ul className="border-t-2 border-ink">
@@ -290,7 +299,7 @@ const Hub: React.FC<{ path: keyof typeof hubs }> = ({ path }) => {
                   to={d.path}
                   className="group grid grid-cols-12 gap-x-6 gap-y-3 items-center py-8 px-2 -mx-2 rounded-lg hover:bg-haldi/35 transition-colors"
                 >
-                  <span className="col-span-12 lg:col-span-1 font-mono text-sm text-slate-500">0{i + 1}</span>
+                  <span className="col-span-12 lg:col-span-1 font-mono text-sm text-slate-500">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="col-span-12 lg:col-span-5 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">{d.name}</h2>
                   <p className="col-span-11 lg:col-span-5 text-slate-700 leading-relaxed">{d.metaDescription}</p>
                   <ArrowUpRight className="col-span-1 justify-self-end w-8 h-8 transition-transform group-hover:rotate-45" />

@@ -81,7 +81,7 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-6">
         <Link to="/" className="shrink-0 py-1" aria-label="TechWale Home">
-          <img src="/brand/techwale-logo.png?v=2" alt="TechWale — Building Business with Technology" className="h-9 sm:h-11 w-auto object-contain" />
+          <img src="/brand/techwale-logo.webp" width={239} height={88} alt="TechWale — Building Business with Technology" className="h-9 sm:h-11 w-auto object-contain" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">

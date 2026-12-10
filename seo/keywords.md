@@ -34,6 +34,14 @@ One page per search intent. Before writing a page, check its keyword is not alre
 | whatsapp link generator | /tools |
 | click to whatsapp ads | /guides/click-to-whatsapp-ads |
 | meta business verification india | /guides/meta-business-verification-india |
+| move whatsapp number to business api | /guides/move-whatsapp-number-to-api |
+| whatsapp coexistence | /guides/move-whatsapp-number-to-api |
+| whatsapp messaging limit | /guides/whatsapp-messaging-limits |
+| whatsapp quality rating | /guides/whatsapp-messaging-limits |
+| cod order confirmation whatsapp | /guides/whatsapp-cod-order-confirmation |
+| whatsapp for car dealers | /industries/automobile-dealers |
+| whatsapp crm for insurance agents | /industries/insurance-loans |
+| whatsapp for jewellers | /industries/jewellers |
 
 ## Competitors to watch (sitemaps)
 
@@ -46,30 +54,24 @@ One page per search intent. Before writing a page, check its keyword is not alre
 ## Backlog (write top first; move to the table above when published)
 
 Guides
-1. How to move an existing number to the WhatsApp Business API
-2. WhatsApp opt-in: how to collect it the right way
-3. WhatsApp quality rating and messaging limits explained
-4. WhatsApp display name rejected: why and how to fix
-5. WhatsApp catalogue for business: setup and selling tips
-6. WhatsApp Flows: forms inside WhatsApp, with examples
-7. Is employee WhatsApp monitoring legal in India? (DPDP Act, 2023)
-8. JustDial lead management: stop losing JustDial enquiries
-9. WhatsApp marketing ideas for Diwali and festive sales
-10. WhatsApp abandoned cart recovery for Indian D2C stores
-11. COD order confirmation on WhatsApp: cut RTO for Indian D2C (Interakt covers it, 2026-12-05)
-12. Facebook lead ads to WhatsApp: reply to form leads instantly (Gallabox, Interakt cover it)
-13. WhatsApp drip campaigns: follow-ups that don't annoy (Gallabox, Interakt; ChatBox Growth has drip)
-14. WhatsApp payment reminders and collections for Indian SMBs (Gallabox, Interakt)
-15. WhatsApp voice calling for business (Interakt covers it; ChatBox Pro has voice calls)
-16. WhatsApp and Instagram DMs in one team inbox (Wati's /geo FAQ hub targets it; ChatBox has Instagram DMs)
-17. WhatsApp template examples for Indian businesses, by use case (AiSensy runs a large template library)
+1. WhatsApp opt-in: how to collect it the right way
+2. WhatsApp display name rejected: why and how to fix
+3. WhatsApp catalogue for business: setup and selling tips
+4. WhatsApp Flows: forms inside WhatsApp, with examples
+5. Is employee WhatsApp monitoring legal in India? (DPDP Act, 2023)
+6. JustDial lead management: stop losing JustDial enquiries
+7. WhatsApp marketing ideas for Diwali and festive sales
+8. WhatsApp abandoned cart recovery for Indian D2C stores
+9. Facebook lead ads to WhatsApp: reply to form leads instantly (Gallabox, Interakt cover it)
+10. WhatsApp drip campaigns: follow-ups that don't annoy (Gallabox, Interakt; ChatBox Growth has drip)
+11. WhatsApp payment reminders and collections for Indian SMBs (Gallabox, Interakt)
+12. WhatsApp voice calling for business (Interakt covers it; ChatBox Pro has voice calls)
+13. WhatsApp and Instagram DMs in one team inbox (Wati's /geo FAQ hub targets it; ChatBox has Instagram DMs)
+14. WhatsApp template examples for Indian businesses, by use case (AiSensy runs a large template library)
 
 Industries
-1. Automobile dealers (Gallabox has /industry/automotive)
-2. Insurance and loan agents (NBFC / DSA) (Gallabox has /industry/finance)
-3. Jewellers
-4. Restaurants and cloud kitchens
-5. Salons and spas
-6. Interior designers
-7. Logistics and transport (Gallabox has /industry/logistics-transportation)
+1. Restaurants and cloud kitchens
+2. Salons and spas
+3. Interior designers
+4. Logistics and transport (Gallabox has /industry/logistics-transportation)
 

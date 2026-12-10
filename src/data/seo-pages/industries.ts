@@ -20,7 +20,6 @@ export const industries: IndustryContent[] = [
       { title: "Every broker's phone visible", desc: "ChatSy shows every sales executive's WhatsApp chats and calls on one screen, with alerts for words like discount or cash." },
       { title: "Lead to booking amount", desc: "Business CRM tracks the lead, follow-ups, payment schedule and GST invoices." },
     ],
-    products: ["chatbox", "chatsy", "crm-erp", "ai-customer-bot"],
     sections: [
       {
         heading: "Why speed decides real estate leads",
@@ -77,7 +76,6 @@ export const industries: IndustryContent[] = [
       { title: "Demo class booking", desc: "Book trial classes and campus visits in the chat (appointments on ChatBox Pro)." },
       { title: "Counsellor follow-up tracking", desc: "ChatSy shows counsellors' company-phone chats and calls, so no enquiry goes cold." },
     ],
-    products: ["chatbox", "ai-customer-bot", "chatsy", "crm-erp"],
     sections: [
       {
         heading: "Admission season without missed enquiries",
@@ -130,7 +128,6 @@ export const industries: IndustryContent[] = [
       { title: "Festive and launch campaigns", desc: "Approved marketing templates with images and a Shop now button." },
       { title: "A store that loads instantly", desc: "WebCraft storefront with instant search, UPI checkout and WhatsApp order alerts." },
     ],
-    products: ["chatbox", "ai-customer-bot", "storefront"],
     sections: [
       {
         heading: "Where WhatsApp earns its keep for D2C",
@@ -182,7 +179,6 @@ export const industries: IndustryContent[] = [
       { title: "Ledgers on request", desc: "Vendors type Statement and get a PDF ledger on WhatsApp." },
       { title: "Retailer orders to GST bill", desc: "Business CRM records orders, payments and GST invoices; Vani AI answers rate queries." },
     ],
-    products: ["vendorflow", "crm-erp", "ai-customer-bot", "chatsy"],
     sections: [
       {
         heading: "Built on a live distribution network",
@@ -237,7 +233,6 @@ export const industries: IndustryContent[] = [
       { title: "Reports from the clinic number", desc: "Share documents from the official number, not personal phones." },
       { title: "Health camp updates", desc: "Announcements to opted-in patients with approved templates." },
     ],
-    products: ["chatbox", "ai-customer-bot"],
     sections: [
       {
         heading: "Keep patient data on the clinic's number",
@@ -280,7 +275,6 @@ export const industries: IndustryContent[] = [
       { title: "Travel updates", desc: "Tickets, vouchers and day-before reminders as utility templates." },
       { title: "Season campaigns", desc: "Holiday offers to past travellers who opted in." },
     ],
-    products: ["chatbox", "crm-erp", "ai-customer-bot"],
     sections: [
       {
         heading: "Turn quotes into bookings",
@@ -302,5 +296,155 @@ export const industries: IndustryContent[] = [
     ],
     related: ["/whatsapp-crm", "/whatsapp-broadcast", "/whatsapp-chatbot"],
     waText: "Hi TechWale! I run a travel agency and want WhatsApp CRM for enquiries.",
+  },
+  {
+    path: "/industries/automobile-dealers",
+    h1: "WhatsApp for car and bike dealers:",
+    accent: "enquiry to test drive",
+    sub: "Buyers ask for on-road price, offers and EMI on WhatsApp before they visit. Reply first, book the test drive and keep every salesperson's follow-up visible.",
+    pains: [
+      "On-road price enquiries come in at night and get answered next afternoon.",
+      "Every sales executive quotes from their own phone, with their own discount.",
+      "Service reminders are made by phone calls nobody has time for.",
+      "Leads from ads, OEM portals and walk-ins sit in different notebooks.",
+    ],
+    plays: [
+      { title: "First reply in seconds", desc: "The chatbot asks model, variant, city and budget, shares the brochure and assigns a sales executive." },
+      { title: "Test drive booking", desc: "Book the slot in the chat and send a reminder (appointments on ChatBox Pro)." },
+      { title: "Every quote on record", desc: "ChatSy shows sales executives' company-phone chats and calls on one dashboard, with alerts for words like discount." },
+      { title: "Service reminders", desc: "Approved utility templates for service due dates, insurance renewal and PUC." },
+      { title: "Launch and festive offers", desc: "Broadcasts to opted-in enquiries when a new model or a Navratri offer goes live." },
+      { title: "Lead to booking", desc: "Business CRM tracks each enquiry, follow-up and booking amount, with GST invoices." },
+    ],
+    sections: [
+      {
+        heading: "Showroom sales start on WhatsApp now",
+        body: [
+          "Most buyers shortlist on their phone. They message two or three dealers for the on-road price and the current offer, and visit the one that answers clearly and quickly. A [shared WhatsApp inbox](/whatsapp-team-inbox) with a first-reply chatbot means every enquiry is answered at once and has an owner by morning.",
+        ],
+      },
+      {
+        heading: "After the sale",
+        body: [
+          "Service, insurance renewal and accessories are where dealers earn steadily. Reminders as **utility** templates cost ₹0.1150 each plus GST in India, much less than marketing messages. Keep them free of offers so they stay utility; see our [template guide](/guides/whatsapp-message-templates).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do car dealers use WhatsApp Business API?",
+        answer:
+          "To answer price and offer enquiries from one official number, share brochures, book test drives, follow up on quotes, and send service and insurance renewal reminders to customers who opted in.",
+      },
+      {
+        question: "Can I see what my sales executives tell buyers on WhatsApp?",
+        answer:
+          "Yes, for company-owned phones. ChatSy links each phone by QR scan and shows chats and call logs on one dashboard. Use it with employee notice and a written policy.",
+      },
+      {
+        question: "Can service reminders go out automatically?",
+        answer: "Yes, as approved utility templates sent on the due date from your official number.",
+      },
+    ],
+    related: ["/whatsapp-crm", "/whatsapp-team-inbox", "/whatsapp-broadcast", "/industries/real-estate"],
+    waText: "Hi TechWale! I run a car / bike dealership and want WhatsApp for enquiries and service reminders.",
+  },
+  {
+    path: "/industries/insurance-loans",
+    h1: "WhatsApp for insurance and loan agents:",
+    accent: "faster follow-ups, clean records",
+    sub: "Customers send documents, ask about premiums and EMIs, and wait for updates on WhatsApp. Handle it from one official number, with every agent's conversations on record.",
+    pains: [
+      "Leads from ads and referrals go cold because nobody followed up in time.",
+      "KYC documents arrive on agents' personal phones.",
+      "Renewal and EMI due dates are tracked in Excel.",
+      "You can't see what an agent promised a customer.",
+    ],
+    plays: [
+      { title: "Lead qualification bot", desc: "Collects product interest, city and basic details, then assigns an agent." },
+      { title: "Documents to the business number", desc: "Customers send KYC documents to the official number, not an agent's personal phone." },
+      { title: "Renewal and due-date reminders", desc: "Utility templates for premium renewals and EMI due dates." },
+      { title: "Agent conversations on record", desc: "ChatSy shows agents' company-phone chats and calls, with keyword alerts." },
+      { title: "Follow-ups that happen", desc: "Business CRM assigns leads, sets reminders and reshuffles untouched ones." },
+      { title: "Answers after hours", desc: "Vani AI answers common questions in Hindi, Hinglish and English." },
+    ],
+    sections: [
+      {
+        heading: "Trust is the product",
+        body: [
+          "In insurance and lending, customers worry about fraud. An official business number on the [WhatsApp Business API](/whatsapp-business-api), with a verified business and approved display name, tells them they are talking to the real company, not a random agent's phone.",
+        ],
+      },
+      {
+        heading: "Be careful with what goes on WhatsApp",
+        bullets: [
+          "Never ask customers to send OTPs, card numbers or passwords on WhatsApp.",
+          "Collect only the documents you need, and delete them on your retention schedule under the DPDP Act, 2023.",
+          "Keep promotional offers to customers who opted in, and follow your regulator's rules on what you may claim.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can insurance agents use WhatsApp Business API?",
+        answer:
+          "Yes. Agencies and brokers use one official number to answer enquiries, collect documents, send renewal reminders and keep agents' conversations on record, with opt-in for promotional messages.",
+      },
+      {
+        question: "Is it safe to collect KYC documents on WhatsApp?",
+        answer:
+          "WhatsApp encrypts messages in transit. Collect them on the business's official number, not personal phones, ask only for what you need, and follow the DPDP Act for consent and retention.",
+      },
+    ],
+    related: ["/whatsapp-crm", "/whatsapp-chatbot", "/whatsapp-business-api", "/industries/healthcare"],
+    waText: "Hi TechWale! I'm an insurance / loan agency and want WhatsApp for leads and renewals.",
+  },
+  {
+    path: "/industries/jewellers",
+    h1: "WhatsApp for jewellers:",
+    accent: "show designs, close in store",
+    sub: "Customers ask for today's gold rate, new designs and prices on WhatsApp. Share them from one official number, follow up every enquiry and invite them in for the festive season.",
+    pains: [
+      "The same question all day: aaj ka gold rate kya hai?",
+      "Design photos are sent from the owner's or salesmen's personal phones.",
+      "A customer who asked for a bridal set in March is forgotten by the wedding season.",
+      "Festive offers go out to broadcast lists that only reach people who saved the number.",
+    ],
+    plays: [
+      { title: "Designs in the chat", desc: "Share collections from the product catalogue inside WhatsApp." },
+      { title: "Quick answers", desc: "Saved replies and a chatbot for timings, location, making charges policy and today's rate." },
+      { title: "Every enquiry has an owner", desc: "The shared inbox assigns each customer to one salesperson, with notes on budget and occasion." },
+      { title: "Occasion follow-ups", desc: "Tag enquiries by occasion and date, and follow up before the wedding or festival." },
+      { title: "Festive campaigns", desc: "Akshaya Tritiya, Dhanteras and wedding-season invites to opted-in customers." },
+      { title: "Store visit booking", desc: "Book a visit for a private viewing (appointments on ChatBox Pro)." },
+    ],
+    sections: [
+      {
+        heading: "WhatsApp is the jeweller's window display",
+        body: [
+          "Customers browse designs on their phone long before they step into the store. Sharing collections and answering quickly from a [WhatsApp team inbox](/whatsapp-team-inbox) keeps that conversation with your store, not a salesman's personal phone, and every enquiry stays with the business.",
+        ],
+      },
+      {
+        heading: "Campaigns that bring people in",
+        body: [
+          "Festive and wedding-season messages work best when they are personal: the collection the customer asked about, an invitation to see it, and a simple way to book a visit. Send them as approved templates to people who opted in; see [WhatsApp broadcast campaigns](/whatsapp-broadcast).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How can jewellers use WhatsApp Business?",
+        answer:
+          "To share designs from a catalogue, answer rate and price questions, assign every enquiry to a salesperson, follow up before weddings and festivals, and invite opted-in customers to festive collections.",
+      },
+      {
+        question: "Can I send gold rate updates on WhatsApp every day?",
+        answer:
+          "Only to customers who asked for them. Daily promotional messages are marketing templates, charged per message by Meta, and too many can hurt your number's quality rating.",
+      },
+    ],
+    related: ["/whatsapp-team-inbox", "/whatsapp-broadcast", "/whatsapp-chatbot", "/industries/ecommerce-d2c"],
+    waText: "Hi TechWale! I'm a jeweller and want WhatsApp for designs, enquiries and festive campaigns.",
   },
 ];

@@ -3,13 +3,13 @@ import { Database, Globe, Bot, Zap } from "lucide-react";
 import { plainCopy, defaultCopy } from "@/data/plainCopy";
 
 const logos: Record<string, string> = {
-  chatbox: "/brand/chatbox-logo.jpg?v=2",
-  chatsy: "/brand/chatsy-logo.jpg?v=2",
-  vendorflow: "/brand/vendorflow-logo.jpg?v=2",
-  "crm-erp": "/brand/crm-erp-logo.jpg?v=2",
-  storefront: "/brand/webcraft-logo.jpg?v=2",
-  "ai-customer-bot": "/brand/ai-sales-bot-logo.jpg?v=2",
-  "browser-extension": "/brand/price-checker-logo.jpg?v=2",
+  chatbox: "/brand/chatbox-logo-96.webp",
+  chatsy: "/brand/chatsy-logo-96.webp",
+  vendorflow: "/brand/vendorflow-logo-96.webp",
+  "crm-erp": "/brand/crm-erp-logo-96.webp",
+  storefront: "/brand/webcraft-logo-96.webp",
+  "ai-customer-bot": "/brand/ai-sales-bot-logo-96.webp",
+  "browser-extension": "/brand/price-checker-logo-96.webp",
 };
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -29,7 +29,7 @@ export const ProductIcon: React.FC<{ id: string }> = ({ id }) => {
         logos[id] ? "bg-white ring-1 ring-black/10 p-1" : ring
       }`}
     >
-      {logos[id] ? <img src={logos[id]} alt="" className="w-full h-full object-contain" /> : <Icon className="w-5 h-5" />}
+      {logos[id] ? <img src={logos[id]} width={96} height={96} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" /> : <Icon className="w-5 h-5" />}
     </span>
   );
 };

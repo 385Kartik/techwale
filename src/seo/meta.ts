@@ -19,9 +19,9 @@ const og = (name: string) => `${SITE_URL}/og/${name}.jpg`;
 
 const staticPages: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "WhatsApp Business API, Team Inbox & CRM Software in India | TechWale",
+    title: "WhatsApp Business API, Team Inbox & CRM in India | TechWale",
     description:
-      "Official WhatsApp Business API with shared team inbox and bulk broadcasts, employee chat monitoring, vendor automation, AI sales bot and GST-ready CRM for Indian businesses. Clear plans, no setup fee on most.",
+      "Official WhatsApp Business API with a shared team inbox, chatbot and broadcasts, plus employee chat monitoring and a GST-ready CRM for Indian businesses.",
   },
   "/services": {
     title: "WhatsApp & Business Software Platforms | TechWale",
@@ -29,24 +29,24 @@ const staticPages: Record<string, { title: string; description: string }> = {
       "Seven ready-to-use platforms: team inbox, sales monitoring, vendor stock bot, CRM & ERP, online store, AI chatbot and Chrome extension. Clear monthly plans.",
   },
   "/pricing": {
-    title: "Pricing: WhatsApp, AI Bot & CRM Plans from ₹499/mo | TechWale",
+    title: "WhatsApp, AI Bot & CRM Pricing from ₹499/mo | TechWale",
     description:
       "Compare TechWale plans for ChatBox, ChatSy, VendorFlow, Vani AI and Business CRM. Yearly, quarterly and monthly prices, no setup fee on most platforms.",
   },
   "/tools": {
-    title: "Free WhatsApp Link Generator, QR Code & Widget Tool | TechWale",
+    title: "Free WhatsApp Link Generator, QR Code & Widget | TechWale",
     description:
       "Generate free wa.me click-to-chat WhatsApp links, scannable QR codes and website chat buttons in seconds. No sign-up required.",
   },
   "/custom-software": {
-    title: "Custom Software, CRM & ERP Development Company in Mumbai | TechWale",
+    title: "Custom CRM & ERP Software Development in Mumbai | TechWale",
     description:
       "Custom CRM, GST ERP, WhatsApp automation bots and e-commerce software built in Mumbai. Launch in 24–48 hours on your own private database.",
   },
   "/integrations": {
     title: "Tech Stack & Integrations | TechWale",
     description:
-      "The proven frameworks, databases, WhatsApp APIs and cloud tools behind every TechWale platform.",
+      "The frameworks, databases, WhatsApp Cloud API and cloud tools behind every TechWale platform, and how they connect to your CRM, store and billing.",
   },
   "/about": {
     title: "About TechWale: Software Company in Mumbai",
@@ -67,12 +67,12 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
       "Official WhatsApp Business API and Instagram DMs in one team inbox, with chatbot, campaigns and lead tools. A Wati and Gallabox alternative from ₹1,199/mo.",
   },
   chatsy: {
-    title: "Employee WhatsApp Monitoring Software for Sales Teams | ChatSy",
+    title: "Employee WhatsApp Monitoring Software for Sales | ChatSy",
     description:
       "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, get keyword alerts. From ₹699/mo.",
   },
   vendorflow: {
-    title: "WhatsApp Inventory & Vendor Stock Management Bot | VendorFlow",
+    title: "WhatsApp Inventory & Vendor Stock Management | VendorFlow",
     description:
       "Vendors send stock, price lists or Excel sheets on WhatsApp and your inventory updates itself. Mark items sold in chat, send vendor ledgers. From ₹1,999/mo.",
   },
@@ -82,17 +82,17 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
       "Lead management CRM with auto-assignment, reminders, JustDial and website leads, orders, payments and GST billing in one dashboard. From ₹999/mo.",
   },
   storefront: {
-    title: "WebCraft: Fast E-Commerce Website with UPI Payments | TechWale",
+    title: "WebCraft: Fast Online Store with UPI Checkout | TechWale",
     description:
       "WebCraft builds a quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. From ₹2,999 per year.",
   },
   "ai-customer-bot": {
     title: "Vani AI: WhatsApp AI Sales Bot in Hindi & English | TechWale",
     description:
-      "Vani AI answers customers on WhatsApp 24/7 from your catalogue and offers, and passes hot leads to your team. Hindi, Hinglish and English. From ₹1,299/mo plus AI credits.",
+      "Vani AI answers customers on WhatsApp 24/7 in Hindi, Hinglish and English from your catalogue and offers, and passes hot leads to your team. From ₹1,299/mo.",
   },
   "browser-extension": {
-    title: "PriceChecker: Marketplace Price Comparison Extension | TechWale",
+    title: "PriceChecker: Price Comparison Chrome Extension | TechWale",
     description:
       "PriceChecker compares prices on Amazon, Flipkart and Croma in one click, captures product data and auto-fills forms with a custom Chrome extension.",
   },
@@ -143,7 +143,7 @@ export const getSeo = (pathname: string): Seo => {
     return {
       path,
       title: `${legal.title} | ${SITE_NAME}`,
-      description: `${legal.title} for ${SITE_NAME} products and services. Last updated ${legal.lastUpdated}.`,
+      description: `${legal.title} for ${SITE_NAME} WhatsApp, CRM and business software platforms in India, in plain English. Last updated ${legal.lastUpdated}.`,
       image: og("default"),
     };
   }

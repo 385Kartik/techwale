@@ -8,7 +8,6 @@ export const guides: GuideContent[] = [
     sub: "What Meta charges per message, what is free, what changed on 1 October 2026, the 31 December 2026 deadline for rupee billing and how to estimate your monthly bill.",
     answer:
       "Meta charges WhatsApp Business API messages per delivered message, by category. For India, a marketing message costs ₹0.8631 and a utility or authentication message ₹0.1150, plus 18% GST. Since 1 October 2026, customer-service replies are free for the first 1,000 per number each month and cost ₹0.1150 each after that. Your software plan is a separate cost.",
-    products: ["chatbox"],
     sections: [
       {
         heading: "Per message, not per conversation",
@@ -115,7 +114,6 @@ export const guides: GuideContent[] = [
     sub: "The app is free and simple. The API is built for teams and scale. Here is exactly what changes and how to know it's time.",
     answer:
       "The WhatsApp Business app is free and built for one owner on one phone, with a few linked devices. The WhatsApp Business API is used through software, lets a whole team share one number, and adds chatbots, campaigns to opted-in customers and reports, with Meta charging per template message. Switch when more than one or two people handle chats or you need to message customers at scale.",
-    products: ["chatbox"],
     sections: [
       {
         heading: "Side by side",
@@ -189,7 +187,6 @@ export const guides: GuideContent[] = [
     sub: "The questions to ask any WhatsApp CRM provider before you sign, from a team that builds and runs one.",
     answer:
       "Choose a WhatsApp CRM that runs on Meta's official WhatsApp Business API, lets you export your data, passes Meta's charges at cost, prices fairly for your team size, supports Hindi or Hinglish if your customers use it, bills in INR with GST, and helps with verification and template approval. Then test it with your real team for a week.",
-    products: ["chatbox", "crm-erp"],
     sections: [
       {
         heading: "The checklist",
@@ -248,7 +245,6 @@ export const guides: GuideContent[] = [
     sub: "If your sales team lives in Zoho CRM but your customers live on WhatsApp, here are the options and who each one suits.",
     answer:
       "You can connect WhatsApp to Zoho CRM in three ways: Zoho's own WhatsApp business messaging channel, set up by a Zoho admin; a WhatsApp provider's extension from the Zoho Marketplace; or a separate WhatsApp team inbox that syncs contacts and chats to Zoho through APIs and webhooks. All three need a number on the official WhatsApp Business API.",
-    products: ["chatbox", "crm-erp"],
     sections: [
       {
         heading: "Before you start",
@@ -314,7 +310,6 @@ export const guides: GuideContent[] = [
     sub: "Ready examples for Indian businesses, plus the rules that decide whether Meta approves a template and which price category it lands in.",
     answer:
       "A WhatsApp message template is a pre-approved message you use to start a conversation on the WhatsApp Business API. Meta reviews each template and puts it in a category: marketing, utility or authentication, which also sets its price. Clear, specific templates with correct variables and no promotional content in utility messages get approved fastest.",
-    products: ["chatbox"],
     sections: [
       {
         heading: "Why templates exist",
@@ -384,7 +379,6 @@ export const guides: GuideContent[] = [
     sub: "Most bans come from the same few mistakes. Here is how WhatsApp decides, and how to keep your business number healthy.",
     answer:
       "WhatsApp bans or restricts business numbers mainly for using unofficial bulk-sending tools, messaging people who didn't opt in, and getting blocked or reported by many recipients. On the official WhatsApp Business API, a quality rating and messaging limits warn you before a ban. Send only to opted-in customers, use approved templates and grow volume gradually.",
-    products: ["chatbox"],
     sections: [
       {
         heading: "The usual causes",
@@ -398,8 +392,8 @@ export const guides: GuideContent[] = [
       {
         heading: "How the official API warns you first",
         body: [
-          "On the [WhatsApp Business API](/whatsapp-business-api), each number has a **quality rating** based on how customers react to your messages, and a **messaging limit** on how many unique customers you can start conversations with in a day.",
-          "If quality drops, Meta flags the number and may lower the limit before anything worse happens. Good quality raises the limit automatically. That feedback loop is what the app and grey-market tools don't give you.",
+          "On the [WhatsApp Business API](/whatsapp-business-api), each number has a **quality rating** based on how customers react to your messages, and your business has a **messaging limit**: how many unique customers you can send templates to in a moving 24 hours, shared by all your numbers.",
+          "High-quality sending raises the limit automatically, from 250 up to unlimited. Low quality stops it from rising, and numbers that keep getting blocked and reported can still be restricted. That feedback loop is what the app and grey-market tools don't give you. Details in our guide to [messaging limits and quality rating](/guides/whatsapp-messaging-limits).",
         ],
       },
       {
@@ -430,7 +424,7 @@ export const guides: GuideContent[] = [
       {
         question: "What is the WhatsApp quality rating?",
         answer:
-          "A rating Meta gives each API number based on recent customer feedback such as blocks and reports. Low quality can lower your messaging limit.",
+          "A rating Meta gives each API number based on recent customer feedback such as blocks and reports. Only high-quality sending lets your messaging limit grow, so a low rating keeps you stuck at your current limit.",
       },
     ],
     related: ["/whatsapp-broadcast", "/whatsapp-business-api", "/guides/whatsapp-message-templates"],
@@ -445,7 +439,6 @@ export const guides: GuideContent[] = [
     sub: "How to run Facebook and Instagram ads that open a WhatsApp chat, what Meta does not charge for afterwards, and how to answer every ad lead before it goes cold.",
     answer:
       "Click-to-WhatsApp ads are Facebook and Instagram ads that open a WhatsApp chat with your business instead of a website. You create them in Meta Ads Manager by choosing Messaging Apps, then WhatsApp, as the conversion location. When you reply to a customer who came from one of these ads on the WhatsApp phone app, Meta opens a free entry point window of up to 7 days in which your messages are not charged.",
-    products: ["chatbox", "ai-customer-bot"],
     sections: [
       {
         heading: "What a Click-to-WhatsApp ad is",
@@ -557,7 +550,6 @@ export const guides: GuideContent[] = [
     sub: "Which documents Meta accepts, what they must show, how long a decision takes and why applications get rejected, checked on Meta's own help pages in December 2026.",
     answer:
       "Meta business verification proves your business is a registered legal entity. You upload an official document that shows your legal business name and address or phone number: a certificate of incorporation, a business registration or licence, a government-issued tax document or a business bank statement. Meta says a decision can take up to 14 working days.",
-    products: ["chatbox"],
     sections: [
       {
         heading: "What business verification is, and why the API needs it",
@@ -664,5 +656,239 @@ export const guides: GuideContent[] = [
     waText: "Hi TechWale! I want help with Meta business verification for the WhatsApp Business API.",
     published: "2026-12-09",
     readMinutes: 6,
+  },
+  {
+    path: "/guides/move-whatsapp-number-to-api",
+    h1: "Move your WhatsApp number",
+    accent: "to the Business API",
+    sub: "Two ways to bring a number you already use on WhatsApp to the official API: start fresh, or keep the app running alongside it. What you keep, what you lose and the exact steps.",
+    answer:
+      "You can move a number that is on the WhatsApp or WhatsApp Business app to the WhatsApp Business API in two ways. Delete the WhatsApp account on the phone and register the number on the API, which loses the app's chat history. Or, for a WhatsApp Business app number, use Meta's Coexistence onboarding through a partner, which keeps the app working and can sync the last 6 months of chats.",
+    sections: [
+      {
+        heading: "Option 1: a clean move (delete from the app)",
+        body: [
+          "This is the standard route. The number leaves the phone app completely and lives only on the API, where your team uses it through software like [ChatBox](/services/chatbox).",
+        ],
+        steps: [
+          { title: "Back up your chats", body: "Meta warns that your existing messaging history will be lost. Export the chats you need from the app first." },
+          { title: "Delete the WhatsApp account", body: "In the app, go to Settings > Account > Delete my account. Meta says the number can take up to 3 minutes to become available." },
+          { title: "Register the number on the API", body: "Your provider adds the number to your WhatsApp Business Account and verifies it with a code sent by SMS or call." },
+          { title: "Set the display name and profile", body: "Submit the display name for approval and add your logo, description, address and website." },
+        ],
+      },
+      {
+        heading: "Option 2: Coexistence (keep the WhatsApp Business app)",
+        body: [
+          "Meta lets a number that is already on the **WhatsApp Business app** connect to the API and keep working on the app. Messages sent and received are mirrored between the two. Meta calls this onboarding WhatsApp Business app users; most people call it Coexistence.",
+        ],
+        bullets: [
+          "Chats from the last 6 months and your WhatsApp contacts can be synced to the API side, if you approve sharing. Group chats are not synced.",
+          "The app must be WhatsApp Business version 2.24.17 or higher.",
+          "It only works through a Meta partner whose signup flow supports it.",
+          "Some app features change: disappearing messages, view-once messages and live location are turned off for one-to-one chats, and broadcast lists become read-only.",
+          "Messages you send from the app stay free; messages sent through the API follow Meta's API pricing.",
+          "Linked devices are unlinked when you connect, and you link them again afterwards.",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        bullets: [
+          "**Clean move** if several people will reply from the number, you want every chat in one shared inbox and nobody needs the phone app.",
+          "**Coexistence** if the owner still wants to chat from the phone, or the number has years of customer history you don't want to lose.",
+          "**A new number** if you'd rather keep your current number personal and start the business line fresh. Many businesses do this.",
+        ],
+      },
+      {
+        heading: "Before you start",
+        bullets: [
+          "Finish [Meta business verification](/guides/meta-business-verification-india) or have your documents ready.",
+          "Decide your display name. It should match your brand and website.",
+          "Tell regular customers the number is moving, especially if you choose a clean move.",
+          "Read the [app vs API guide](/guides/whatsapp-business-app-vs-api) if you're unsure you need the API at all.",
+        ],
+        body: [
+          "TechWale handles the move as part of the [WhatsApp Business API setup](/whatsapp-business-api). Tell us which option you want and we'll confirm it fits your number before anything is changed.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I move my existing WhatsApp number to the Business API?",
+        answer:
+          "Yes. Either delete the WhatsApp account on the phone and register the number on the API, or, for a WhatsApp Business app number, connect it through a partner that supports Meta's Coexistence onboarding so it works on both.",
+      },
+      {
+        question: "Will I lose my WhatsApp chats when moving to the API?",
+        answer:
+          "With a clean move, yes: Meta warns the app's messaging history is lost, so back it up first. With Coexistence, chats from the last 6 months can be synced and the app keeps its history.",
+      },
+      {
+        question: "Can I use the WhatsApp Business app and API on the same number?",
+        answer:
+          "Yes, through Meta's Coexistence onboarding, if your partner supports it and the app is version 2.24.17 or later. Some app features, such as broadcast lists and disappearing messages, are limited after connecting.",
+      },
+      {
+        question: "How long does moving a number take?",
+        answer:
+          "Deleting the account frees the number within about 3 minutes, according to Meta. Registration and the display name usually follow the same day; business verification can take longer.",
+      },
+    ],
+    related: ["/whatsapp-business-api", "/guides/whatsapp-business-app-vs-api", "/guides/meta-business-verification-india", "/whatsapp-team-inbox"],
+    waText: "Hi TechWale! I want to move my existing WhatsApp number to the Business API.",
+    published: "2026-12-10",
+    readMinutes: 5,
+  },
+  {
+    path: "/guides/whatsapp-messaging-limits",
+    h1: "WhatsApp messaging limits",
+    accent: "and quality rating, explained",
+    sub: "How many customers your business can message in a day on the WhatsApp Business API, how the limit grows from 250 to unlimited, and what quality rating has to do with it.",
+    answer:
+      "On the WhatsApp Business API, the messaging limit is the number of unique customers your business can send template messages to in a moving 24 hours, shared by all your numbers. A new business starts at 250, reaches 2,000 after Meta business verification, and then rises automatically to 10,000, 100,000 and unlimited when you send high-quality messages and use at least half your limit.",
+    sections: [
+      {
+        heading: "What the limit counts",
+        body: [
+          "Meta counts **unique customers you message outside a customer service window** in a moving 24-hour period. Replies to a customer who messaged you in the last 24 hours don't count, and neither does sending several messages to the same person.",
+          "Since 7 October 2025 the limit belongs to your **business portfolio**, not to each phone number. If you have three numbers, they share one limit.",
+        ],
+      },
+      {
+        heading: "The tiers",
+        bullets: [
+          "**250** unique customers a day for a new business.",
+          "**2,000** once you verify your business with Meta, or after sending 2,000 messages outside service windows to unique customers in 30 days with high-quality templates.",
+          "**10,000**, then **100,000**, then **unlimited**, by automatic scaling.",
+        ],
+        body: [
+          "Automatic scaling happens when you send high-quality messages across all your numbers and templates and have used at least half of your current limit in the last 7 days. Meta says the next level arrives within 6 hours.",
+        ],
+      },
+      {
+        heading: "What quality rating means",
+        body: [
+          "Each number has a quality rating based on how customers react to your messages recently: blocks, reports and the reasons people give. Only **high** quality lets your limit keep growing.",
+          "Meta removed the old flagged state in October 2025, so a quality drop no longer cuts your limit by itself. It does stop you from growing, and numbers that keep getting blocked and reported can still be restricted. See [why business numbers get banned](/guides/whatsapp-business-number-banned).",
+        ],
+      },
+      {
+        heading: "How to grow your limit faster",
+        steps: [
+          { title: "Verify your business", body: "It's the fastest way from 250 to 2,000. See our [Meta business verification guide](/guides/meta-business-verification-india)." },
+          { title: "Send to people who opted in", body: "Customers who asked to hear from you rarely block. Bought lists are the fastest way to low quality." },
+          { title: "Use your limit steadily", body: "Scaling needs you to use at least half your current limit over 7 days, so send regularly rather than one huge blast." },
+          { title: "Write templates people want", body: "Personal, specific and useful. See [template examples that get approved](/guides/whatsapp-message-templates)." },
+        ],
+      },
+      {
+        heading: "Planning a big campaign",
+        body: [
+          "If you need to reach 20,000 customers for a festive sale and your limit is 2,000, split the send across days or segments, and start warming up a few weeks earlier. Every [ChatBox](/services/chatbox) campaign shows delivery and read reports, so you can see quality before you scale. Costs per message are in our [pricing guide](/guides/whatsapp-business-api-pricing-india).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the WhatsApp Business API messaging limit?",
+        answer:
+          "The maximum number of unique customers your business can send messages to outside a customer service window in a moving 24-hour period. It is set for your whole business portfolio and shared by all your numbers.",
+      },
+      {
+        question: "How do I increase my WhatsApp messaging limit from 250?",
+        answer:
+          "Complete Meta business verification, which takes you to 2,000. After that the limit rises automatically to 10,000, 100,000 and unlimited when your messages are high quality and you use at least half your limit over 7 days.",
+      },
+      {
+        question: "Does a low quality rating reduce my messaging limit?",
+        answer:
+          "Not by itself since October 2025, when Meta removed the flagged state. But only high-quality sending lets the limit grow, and numbers with many blocks and reports can still be restricted.",
+      },
+      {
+        question: "Do replies to customers count towards the limit?",
+        answer: "No. The limit counts unique customers you message outside an open customer service window.",
+      },
+    ],
+    related: ["/whatsapp-broadcast", "/guides/whatsapp-business-number-banned", "/guides/meta-business-verification-india", "/guides/whatsapp-message-templates"],
+    waText: "Hi TechWale! I want help growing my WhatsApp messaging limit safely.",
+    published: "2026-12-10",
+    readMinutes: 5,
+  },
+  {
+    path: "/guides/whatsapp-cod-order-confirmation",
+    h1: "COD order confirmation on WhatsApp:",
+    accent: "fewer fake orders, fewer returns",
+    sub: "How Indian D2C brands confirm cash-on-delivery orders on WhatsApp before shipping, with a template that gets approved and a simple flow for no-replies.",
+    answer:
+      "COD order confirmation on WhatsApp sends the customer an approved utility template right after they order, asking them to confirm or cancel with one tap. Orders confirmed on WhatsApp ship; cancelled ones never leave the warehouse; unanswered ones get a reminder or a call. In India a utility message costs ₹0.1150 plus GST, far less than a failed delivery.",
+    sections: [
+      {
+        heading: "Why COD orders need confirming",
+        body: [
+          "Cash on delivery is still how many Indian shoppers prefer to pay, especially for a brand they haven't bought from before. It also attracts impulse orders, fake addresses and people who are not home. Every one of those that ships comes back as a return-to-origin (RTO): two shipping fees and stock stuck in transit.",
+          "A WhatsApp confirmation filters those out before you pay to ship, and it reaches people on the app they already check.",
+        ],
+      },
+      {
+        heading: "The flow",
+        steps: [
+          { title: "Order placed", body: "Your store sends the order details to your WhatsApp system the moment a COD order comes in." },
+          { title: "Confirmation template goes out", body: "A utility template with the order number, items, amount and two buttons: Confirm order and Cancel order." },
+          { title: "Customer taps a button", body: "Confirmed orders are tagged for dispatch. Cancelled orders are cancelled, with no shipping cost." },
+          { title: "No reply", body: "Send one reminder a few hours later. Still nothing? A quick call from your team, or hold the order by your own policy." },
+        ],
+      },
+      {
+        heading: "A template that gets approved",
+        bullets: [
+          "Hi {{1}}, thanks for your order {{2}} of ₹{{3}} on {{4}}. It will be paid by cash on delivery. Please confirm so we can ship it.",
+          "Buttons: **Confirm order** and **Cancel order**.",
+        ],
+        body: [
+          "Keep it purely about the order. Add a discount or a 'shop more' line and Meta can treat it as marketing, which costs about seven times more in India. More examples in our [template guide](/guides/whatsapp-message-templates).",
+        ],
+      },
+      {
+        heading: "Ask for prepaid, politely",
+        body: [
+          "Some brands add a second message after confirmation offering a UPI payment link to pay now. If you do, send it as its own message and keep the confirmation clean. A prepaid order can't turn into an RTO for non-payment.",
+        ],
+      },
+      {
+        heading: "How to set it up with TechWale",
+        bullets: [
+          "**On a WebCraft store:** order updates on WhatsApp are built in. See [WebCraft](/services/storefront).",
+          "**On another store:** [ChatBox](/services/chatbox) sends the templates and collects the button replies, and its REST API connects it to your store or order system. Our engineers set up the connection.",
+          "Replies land in the shared [team inbox](/whatsapp-team-inbox), so customers who ask \"can I change the address?\" get a person.",
+        ],
+        body: ["The bigger D2C picture is on our [WhatsApp for D2C brands](/industries/ecommerce-d2c) page."],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I confirm COD orders on WhatsApp automatically?",
+        answer:
+          "Connect your store to a WhatsApp Business API system that sends an approved utility template with Confirm and Cancel buttons when a COD order is placed, then ships only confirmed orders.",
+      },
+      {
+        question: "How much does a WhatsApp COD confirmation message cost?",
+        answer:
+          "It is a utility message: ₹0.1150 per delivered message plus 18% GST in India, as listed on Meta's rate card in December 2026.",
+      },
+      {
+        question: "What should I do if the customer doesn't reply?",
+        answer:
+          "Send one reminder a few hours later, then call or hold the order according to your policy. Don't send repeated reminders; it hurts your quality rating.",
+      },
+      {
+        question: "Can I send a payment link to convert COD to prepaid?",
+        answer:
+          "Yes, as a separate message after the confirmation. Keep the confirmation template itself free of offers so it stays in the utility category.",
+      },
+    ],
+    related: ["/industries/ecommerce-d2c", "/guides/whatsapp-message-templates", "/guides/whatsapp-business-api-pricing-india", "/whatsapp-business-api"],
+    waText: "Hi TechWale! I want COD order confirmation on WhatsApp for my store.",
+    published: "2026-12-10",
+    readMinutes: 5,
   },
 ];

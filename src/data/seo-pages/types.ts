@@ -30,6 +30,8 @@ export interface DocMeta {
   updated: string;
   /** Platform whose social card image the page uses; the default card when absent. */
   og?: string;
+  /** Platforms that solve this, by service id, best match first. Platform pages link back to these. */
+  products: string[];
 }
 
 /** The page copy. Lives in solutions.ts, industries.ts and guides.ts, joined to the catalog by path. */
@@ -39,8 +41,6 @@ interface BaseContent {
   h1: string;
   accent: string;
   sub: string;
-  /** Platforms that solve this, by service id, best match first. */
-  products: string[];
   sections: DocSection[];
   faqs: DocFaq[];
   /** Other search pages to link from this one. */
