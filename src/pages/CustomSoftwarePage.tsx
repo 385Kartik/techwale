@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCheck, Code2, Cpu, Database, Layers } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { ManagedPricing } from "@/components/ManagedPricing";
 import { WhatsAppIcon } from "@/components/Icons";
 import { companyContact } from "@/data/company";
 import { customSoftwareFaqs } from "@/data/compareData";
@@ -79,6 +80,12 @@ export const CustomSoftwarePage: React.FC = () => {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-paper-2 px-4 sm:px-8 pb-20 sm:pb-24">
+        <div className="max-w-[1200px] mx-auto">
+          <ManagedPricing />
         </div>
       </section>
 

@@ -84,7 +84,7 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
   storefront: {
     title: "WebCraft: Fast Online Store with UPI Checkout | TechWale",
     description:
-      "WebCraft builds a quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. From ₹2,999 per year.",
+      "WebCraft builds a quick online store with instant product search, Razorpay and PhonePe checkout and WhatsApp order updates. Monthly plans from ₹4,999.",
   },
   "ai-customer-bot": {
     title: "Vani AI: WhatsApp AI Sales Bot in Hindi & English | TechWale",
