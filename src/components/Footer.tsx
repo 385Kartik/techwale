@@ -45,6 +45,7 @@ export const Footer: React.FC = () => (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
             <a href={companyContact.socials.linkedin} target="_blank" rel="noreferrer" className={link}>LinkedIn</a>
             <a href={companyContact.socials.instagram} target="_blank" rel="noreferrer" className={link}>Instagram</a>
+            <a href={companyContact.socials.facebook} target="_blank" rel="noreferrer" className={link}>Facebook</a>
             <a href={companyContact.socials.google} target="_blank" rel="noreferrer" className={link}>Google reviews</a>
           </p>
         </div>

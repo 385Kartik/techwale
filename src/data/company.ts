@@ -51,6 +51,7 @@ export const companyContact = {
   socials: {
     linkedin: "https://www.linkedin.com/company/techwale",
     instagram: "https://www.instagram.com/techwale.in/",
+    facebook: "https://www.facebook.com/profile.php?id=61597139175721",
     /** Google Business Profile (Maps listing), by its stable CID. */
     google: "https://www.google.com/maps?cid=16973104830523664459",
     whatsapp: "https://wa.me/917417484184"
