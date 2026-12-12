@@ -46,7 +46,7 @@ export const industries: IndustryContent[] = [
       {
         question: "Can I see what my brokers say to buyers on WhatsApp?",
         answer:
-          "Yes, for company-owned phones. ChatSy links each phone by QR scan and shows chats and call logs on one dashboard, with keyword alerts. Use it with employee notice and a written policy.",
+          "Yes, for company-owned phones. ChatSy links each phone by QR scan and shows chats and call logs on one dashboard. Use it with employee notice and a written policy.",
       },
       {
         question: "Can I send property brochures to many buyers at once?",
@@ -364,7 +364,7 @@ export const industries: IndustryContent[] = [
       { title: "Lead qualification bot", desc: "Collects product interest, city and basic details, then assigns an agent." },
       { title: "Documents to the business number", desc: "Customers send KYC documents to the official number, not an agent's personal phone." },
       { title: "Renewal and due-date reminders", desc: "Utility templates for premium renewals and EMI due dates." },
-      { title: "Agent conversations on record", desc: "ChatSy shows agents' company-phone chats and calls, with keyword alerts." },
+      { title: "Agent conversations on record", desc: "ChatSy shows agents' company-phone chats and calls." },
       { title: "Follow-ups that happen", desc: "Business CRM assigns leads, sets reminders and reshuffles untouched ones." },
       { title: "Answers after hours", desc: "Vani AI answers common questions in Hindi, Hinglish and English." },
     ],

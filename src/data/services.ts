@@ -135,13 +135,13 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "chatsy",
-    title: "ChatSy — Employee WhatsApp Monitoring & Call Tracking Software",
+    title: "ChatSy — WhatsApp Team Inbox & Employee Chat Monitoring",
     shortName: "ChatSy",
     category: "whatsapp",
-    categoryLabel: "WhatsApp Team Monitoring",
-    tagline: "Employee WhatsApp monitoring for sales teams. Every chat and call on your company phones, in one manager dashboard.",
-    description: "ChatSy is WhatsApp monitoring software for business owners and sales managers. Each sales executive links their company phone with a QR scan, and you get one dashboard with every customer chat, call log, deleted message and keyword alert across your team, so leads stop leaking and follow-ups stop getting missed.",
-    tags: ["Employee WhatsApp Monitoring", "WhatsApp Team Monitor", "Sales Team Tracking", "Call Log Tracking", "Deleted Message Backup", "Keyword Alerts", "Multiple WhatsApp Numbers"],
+    categoryLabel: "WhatsApp Team Inbox",
+    tagline: "One inbox for your team's WhatsApp numbers and groups, with call logs and a manager view.",
+    description: "ChatSy is WhatsApp monitoring software for business owners and sales managers. Each sales executive links their company phone with a QR scan, and you get one dashboard with every customer chat, call log, deleted message and group conversation across your team, so leads stop leaking and follow-ups stop getting missed.",
+    tags: ["Employee WhatsApp Monitoring", "WhatsApp Team Monitor", "Sales Team Tracking", "Call Log Tracking", "Deleted Message Backup", "Multiple WhatsApp Numbers"],
     image: "/showcase/chatsy-dashboard.webp",
     mockupType: "browser",
     previewSubtitle: "techwale.in/chatsy",
@@ -180,9 +180,8 @@ export const servicesData: ServiceItem[] = [
           "Every chat and call log in one dashboard",
           "QR link to connect each employee phone",
           "Deleted message backup",
-          "Keyword alerts",
           "Department and team tags",
-          "Media viewer and chat export"
+          "Media viewer"
         ]
       },
       {
@@ -195,9 +194,8 @@ export const servicesData: ServiceItem[] = [
           "Every chat and call log in one dashboard",
           "QR link to connect each employee phone",
           "Deleted message backup",
-          "Keyword alerts",
           "Department and team tags",
-          "Media viewer and chat export"
+          "Media viewer"
         ]
       },
       {
@@ -209,9 +207,8 @@ export const servicesData: ServiceItem[] = [
           "Every chat and call log in one dashboard",
           "QR link to connect each employee phone",
           "Deleted message backup",
-          "Keyword alerts",
           "Department and team tags",
-          "Media viewer and chat export"
+          "Media viewer"
         ]
       }
     ],
