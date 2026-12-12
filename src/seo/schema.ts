@@ -17,7 +17,7 @@ type Node = Record<string, unknown>;
 
 const ORG_ID = `${SITE_URL}/#organization`;
 /** The business's own public profiles (Google Business Profile, LinkedIn page, Instagram). */
-const SAME_AS: string[] = [];
+const SAME_AS: string[] = ["https://www.linkedin.com/company/techwale"];
 const url = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 const rupees = (fee: string) => fee.split("/")[0].replace(/[^\d]/g, "");
 

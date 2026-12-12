@@ -49,8 +49,7 @@ export const companyContact = {
     numberwaleWeb: "https://numberwale.com"
   },
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/company/techwale",
     whatsapp: "https://wa.me/917417484184"
   }
 };
