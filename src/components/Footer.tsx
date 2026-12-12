@@ -42,6 +42,11 @@ export const Footer: React.FC = () => (
             <br />
             <a href={`mailto:${companyContact.email}`} className="hover:text-ink">{companyContact.email}</a>
           </p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+            <a href={companyContact.socials.linkedin} target="_blank" rel="noreferrer" className={link}>LinkedIn</a>
+            <a href={companyContact.socials.instagram} target="_blank" rel="noreferrer" className={link}>Instagram</a>
+            <a href={companyContact.socials.google} target="_blank" rel="noreferrer" className={link}>Google reviews</a>
+          </p>
         </div>
 
         <div className="md:col-span-3">
