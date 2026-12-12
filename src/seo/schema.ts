@@ -141,7 +141,6 @@ const softwareDescriptors: Record<string, { alternateName?: string[]; applicatio
       "WhatsApp call log tracking",
       "WhatsApp call recording",
       "deleted WhatsApp message backup",
-      "WhatsApp keyword alerts",
       "lead leakage",
       "sales team accountability",
       "DPDP Act employee monitoring",

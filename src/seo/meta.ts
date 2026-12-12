@@ -69,7 +69,7 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
   chatsy: {
     title: "Employee WhatsApp Monitoring Software for Sales | ChatSy",
     description:
-      "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, get keyword alerts. From ₹699/mo.",
+      "Monitor every sales team WhatsApp chat and call log on one dashboard. Link company phones by QR scan, keep deleted messages, reply from one inbox. From ₹699/mo.",
   },
   vendorflow: {
     title: "WhatsApp Inventory & Vendor Stock Management | VendorFlow",

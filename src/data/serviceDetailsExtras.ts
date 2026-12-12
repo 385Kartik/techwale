@@ -73,12 +73,12 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
   chatsy: {
     painPoints: [
       {
-        without: "Sales reps communicate on individual office phones with zero boss visibility or record retention.",
-        with: "Centralized real-time command dashboard streaming all client conversations across all office phones simultaneously."
+        without: "Customer chats and groups are spread across separate phones, so nobody sees what is still waiting for a reply.",
+        with: "One inbox shows chats and groups from every linked work number, and your team can reply from the dashboard where allowed."
       },
       {
-        without: "Employees delete WhatsApp chats, hide unauthorized discounts, or take high-value deals offline.",
-        with: "Automated persistent archival in private database — deleted messages, audio notes, and media stay saved forever."
+        without: "A message gets deleted or a phone changes, and nobody knows what was promised to the customer.",
+        with: "Messages already received stay on record, including ones later deleted on the phone."
       },
       {
         without: "Hidden spy apps that need APK installs on the phone, get flagged as malware and put you on the wrong side of employee privacy law.",
@@ -159,7 +159,7 @@ export const serviceDetailsExtras: Record<string, ServiceExtra> = {
       {
         step: "05",
         title: "Owner Audit Stream",
-        desc: "Management console displays live multi-line tickers, sensitive keyword flags (e.g., 'UPI', 'cash'), and call playback.",
+        desc: "Management console displays live multi-line tickers, group and one-to-one chats, and call playback.",
         badge: "Live Oversight"
       }
     ],
