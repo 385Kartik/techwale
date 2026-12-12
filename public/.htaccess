@@ -39,6 +39,15 @@ ErrorDocument 404 /404.html
   RewriteRule ^legal/terms-of-service/?$ /legal/terms-and-conditions [R=301,L]
   RewriteRule ^legal/(cookie-policy|acceptable-use-policy|data-processing-agreement)/?$ /legal/privacy-policy [R=302,L]
 
+  # Old WordPress site: pages that have a new home
+  RewriteRule ^home/?$ / [R=301,L]
+  RewriteRule ^login/?$ https://chats.techwale.in/app/login [R=301,L]
+  RewriteRule ^(chat1|chatbot|chatbotv[0-9]+)/?$ /whatsapp-chatbot [R=301,L]
+  # Old WordPress junk (spam pages, RSS feeds) is gone for good: 410 drops it from Google faster than 404
+  RewriteRule ^aui_ - [G,L]
+  RewriteRule ^(.+/)?feed/?$ - [G,L]
+  RewriteRule ^affiliate-disclosure/?$ - [G,L]
+
   # No trailing slashes
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_URI} !^/$
