@@ -31,6 +31,10 @@ ErrorDocument 404 /404.html
   # Compare page removed
   RewriteRule ^compare/?$ /pricing [R=301,L]
   RewriteRule ^team(/.*)?$ /about [R=301,L]
+  # Page names from the older site that search engines and AI answers still carry
+  RewriteRule ^about-us/?$ /about [R=301,L]
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+  RewriteRule ^our-services/?$ /services [R=301,L]
   RewriteRule ^legal/?$ /legal/privacy-policy [R=301,L]
   RewriteRule ^legal/terms-of-service/?$ /legal/terms-and-conditions [R=301,L]
   RewriteRule ^legal/(cookie-policy|acceptable-use-policy|data-processing-agreement)/?$ /legal/privacy-policy [R=302,L]
