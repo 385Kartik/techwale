@@ -41,6 +41,58 @@ export interface ServiceItem {
   targetAudience: string;
 }
 
+/** Custom website and CRM on a monthly subscription. Also the WebCraft plans. */
+export const managedPlans: PricingTier[] = [
+  {
+    name: "Launch",
+    setupFee: "Free",
+    monthlyFee: "₹4,999 / mo",
+    extra: "Best for: new businesses, service providers and small teams",
+    features: [
+      "Custom website designed around your business",
+      "CRM to track leads and customers",
+      "Admin panel, no coding needed",
+      "Automatic emails for signup, login, orders and offers",
+      "Hosting, maintenance and security managed by us",
+      "Regular updates as your business grows"
+    ]
+  },
+  {
+    name: "Automate",
+    setupFee: "Free",
+    monthlyFee: "₹8,999 / mo",
+    recommended: true,
+    extra: "Best for: businesses that sell online or get many WhatsApp messages",
+    features: [
+      "Everything in Launch",
+      "Online store with online payment (Razorpay / PhonePe)",
+      "WhatsApp automation for auto-replies and updates",
+      "Capacity set up to fit you, so you never overpay",
+      "Priority support",
+      "Optional add-on: SMS (TRAI-DLT fee at actuals, 0% commission)"
+    ]
+  },
+  {
+    name: "Scale",
+    setupFee: "Free",
+    monthlyFee: "₹14,999 / mo",
+    extra: "Best for: growing businesses ready to let AI answer repeat questions",
+    features: [
+      "Everything in Automate",
+      "Custom AI WhatsApp assistant, 24/7",
+      "Optional add-on: SMS (TRAI-DLT fee at actuals, 0% commission)",
+      "High-capacity servers for growth",
+      "A dedicated point of contact"
+    ]
+  }
+];
+
+export const managedNotes = [
+  "This is a subscription: you pay monthly and we run the software on our servers. Source code is not included.",
+  "If you leave, we export your data for you.",
+  "Need something else? Ask us for a custom monthly plan."
+];
+
 export const servicesData: ServiceItem[] = [
   {
     id: "chatbox",
@@ -422,34 +474,8 @@ export const servicesData: ServiceItem[] = [
     demoNote: "Live benchmark: Handles thousands of concurrent buyers with real-time numerology filtering.",
     architectureNotes: "Static edge rendering with client-side indexing delivers sub-50ms search latency across 50,000+ items.",
     targetAudience: "D2C brands, VIP number brokers, catalog retailers, wholesalers, and modern service businesses.",
-    plans: [
-      {
-        name: "Basic Storefront",
-        setupFee: "₹6,999",
-        monthlyFee: "₹2,999 / yr",
-        periodLabel: "/year",
-        features: [
-          "5-Page Fast Business Showcase & Catalog",
-          "Direct WhatsApp 'Enquire / Order' Button",
-          "Mobile Responsive Layout & Dark/Light Styling",
-          "High-Speed Cloud Hosting & Free SSL Certificate",
-          "Yearly Domain & Server Maintenance Included"
-        ]
-      },
-      {
-        name: "Pro E-Commerce",
-        setupFee: "₹14,999",
-        monthlyFee: "₹999 / mo",
-        recommended: true,
-        features: [
-          "Full E-Commerce Portal (Cart, Live Inventory Search)",
-          "Razorpay & PhonePe Gateway Integration (UPI/Cards)",
-          "Automated DB Stock Sync & Admin Catalog CRUD",
-          "Automated WhatsApp Transaction Receipts",
-          "Continuous DevOps Updates, CDN Edge Hosting & SSL"
-        ]
-      }
-    ]
+    plans: managedPlans,
+    pricingNotes: managedNotes
   },
   {
     id: "ai-customer-bot",

@@ -2,7 +2,7 @@
 export const homeFaqs = [
   {
     question: "Is there a setup fee?",
-    answer: "No setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Business CRM has a one-time setup fee that we quote after a free demo, based on your data and workflow.",
+    answer: "No setup fee on ChatBox, ChatSy, VendorFlow, WebCraft and Vani AI. Business CRM has a one-time setup fee that we quote after a free demo, based on your data and workflow.",
   },
   {
     question: "How fast can we go live?",
@@ -26,7 +26,7 @@ export const pricingFaqs = [
   {
     question: "Is there a setup fee?",
     answer:
-      "No setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Business CRM has a one-time setup fee quoted after a free demo, paid 50% at the start and 50% at go-live.",
+      "No setup fee on ChatBox, ChatSy, VendorFlow, WebCraft and Vani AI. Business CRM has a one-time setup fee quoted after a free demo, paid 50% at the start and 50% at go-live.",
   },
   {
     question: "Is it cheaper to pay yearly?",

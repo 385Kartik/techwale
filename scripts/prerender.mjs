@@ -140,6 +140,9 @@ Business CRM is TechWale's lead management CRM with GST billing for Indian busin
 Pricing: Lead ₹999 per month, Sales + Billing ₹1,499, Complete ₹1,999. Extra users ₹999 per 2 users per month. Prices exclude 18% GST. Annual agreement with one month free on annual advance payment; quarterly billing is 10% higher. One-time setup fee quoted after a demo, paid 50% at start and 50% at go-live.
 Not included: mobile app, calling or call recording, government e-invoicing and Tally sync.
 
+## WebCraft and custom CRM prices
+Monthly subscription for a custom website and CRM, hosting included, no setup fee: Launch ₹4,999, Automate ₹8,999 (adds an online store with online payment, and WhatsApp automation), Scale ₹14,999 (adds an AI WhatsApp assistant). Source code is not included.
+
 ## WhatsApp solutions
 ${solutions.map((d) => `- [${d.name}](${SITE_URL}${d.path}): ${d.metaDescription}`).join("\n")}
 

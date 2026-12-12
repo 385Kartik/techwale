@@ -23,7 +23,7 @@ export const PricingPage: React.FC = () => {
       <PageHero
         title="Simple, honest pricing."
         accent="No surprises"
-        sub="Plans by team size or usage, with no setup fee on ChatBox, ChatSy, VendorFlow and Vani AI. Pay yearly for the lowest price."
+        sub="Plans by team size or usage, with no setup fee on ChatBox, ChatSy, VendorFlow, WebCraft and Vani AI. Pay yearly for the lowest price."
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
           {[["#platforms", "All platforms"], ["#faq", "Questions"]].map(([href, label]) => (
